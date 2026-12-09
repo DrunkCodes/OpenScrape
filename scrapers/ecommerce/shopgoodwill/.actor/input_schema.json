@@ -1,0 +1,265 @@
+{
+    "title": "ShopGoodwill Real Time Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search for thrift brands, streetwear, and vintage finds. On by default — prefilled so you can click Start immediately.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live auctions and Buy-It-Now deals by keyword, brand, size, condition, and price.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms (e.g. carhartt detroit jacket, levis 501 jeans, patagonia fleece). Keep phrases short — 2–3 words match best. Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt detroit jacket", "levis 501 jeans", "patagonia fleece"],
+            "prefill": ["carhartt detroit jacket", "levis 501 jeans", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200). Defaults to 10 for fast instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results.",
+            "default": "newest",
+            "prefill": "newest",
+            "editor": "select",
+            "enum": ["relevance", "newest", "ending-soonest", "price-low", "price-high", "most-bids"],
+            "enumTitles": ["Relevance", "Newest first", "Ending soonest", "Price: Low to High", "Price: High to Low", "Most bids"]
+        },
+        "searchBrand": {
+            "title": "Brand filter (optional)",
+            "type": "string",
+            "description": "Limit results to a brand name (e.g. Carhartt, Levi's, Patagonia, Nike).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchSize": {
+            "title": "Size filter (optional)",
+            "type": "string",
+            "description": "e.g. M, L, XL, 32x32, 9.5.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchCondition": {
+            "title": "Condition filter (optional)",
+            "type": "string",
+            "description": "Only keep listings whose stated condition matches one of these words (e.g. New, Like New, Excellent, Good, Fair, Used).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum current price in USD.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum current price in USD.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchBuyNowOnly": {
+            "title": "Buy It Now only",
+            "type": "boolean",
+            "description": "Only return fixed-price Buy-It-Now listings (skip pure auctions).",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result is one row with full fields merged in (description, fabric/material tags, style tags, full image gallery, shipping discounts). Still featureType listing_search — not a second row. Adds a little extra time per listing to enrich full product details.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch full product data for specific listing IDs or ShopGoodwill URLs.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, gallery, item specifics, shipping, and seller context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs",
+            "type": "array",
+            "description": "Numeric ShopGoodwill listing IDs (e.g. 90001) or full item URLs (https://shopgoodwill.com/item/90001).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableClosetListings": {
+            "title": "Closet Listings",
+            "type": "boolean",
+            "description": "Scrape a Goodwill region's full live inventory to track competitor stock and source in bulk.",
+            "sectionCaption": "👕 Closet Listings",
+            "sectionDescription": "Live inventory for one or more Goodwill regions (sellers), with category and price filters.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerIds": {
+            "title": "Seller / region IDs",
+            "type": "array",
+            "description": "ShopGoodwill seller (Goodwill region) IDs. Used by Closet Listings, Seller Profile, and Sold Comps. Find the ID in any shopgoodwill.com seller page URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "closetMaxListings": {
+            "title": "Max listings per closet",
+            "type": "integer",
+            "description": "Maximum live inventory items to collect per seller (1–1000).",
+            "default": 50,
+            "prefill": 50,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "closetCategories": {
+            "title": "Closet category IDs (optional)",
+            "type": "array",
+            "description": "Optional ShopGoodwill category IDs to narrow the closet inventory (e.g. clothing categories). Leave empty for everything.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract Goodwill region stats: items listed, live inventory size, seller rating, location, and bio details.",
+            "sectionCaption": "🏪 Seller Profile",
+            "sectionDescription": "Uses the same Seller / region IDs list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldComps": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Collect completed auctions for real market comps, resale margins, and sell-through analysis.",
+            "sectionCaption": "🧾 Sold Item Comps",
+            "sectionDescription": "Completed auctions from the last N days, market-wide or filtered to the sellers above.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldKeywords": {
+            "title": "Sold comp keywords",
+            "type": "array",
+            "description": "Optional keywords to narrow completed auctions (e.g. carhartt jacket, levis 501). Leave empty for all completed auctions in your price/category range.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "soldDaysBack": {
+            "title": "Days back",
+            "type": "integer",
+            "description": "How many days of completed-auction history to scan (1–30).",
+            "default": 7,
+            "prefill": 7,
+            "minimum": 1,
+            "maximum": 30,
+            "editor": "number"
+        },
+        "soldMaxItems": {
+            "title": "Max sold comps",
+            "type": "integer",
+            "description": "Maximum completed listings to collect (1–1000).",
+            "default": 50,
+            "prefill": 50,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any ShopGoodwill URL — item, search, seller, or category.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects page type and returns structured data.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "ShopGoodwill URLs",
+            "type": "array",
+            "description": "Any ShopGoodwill item, search, seller, or category URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://shopgoodwill.com/search?q=vintage+levis"]
+        },
+        "scrapeMaxPages": {
+            "title": "Max pages per URL",
+            "type": "integer",
+            "description": "How many result batches to collect per search and closet URL (1–20).",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "editor": "textfield",
+            "default": "",
+            "sectionCaption": "⚙️ Delivery",
+            "sectionDescription": "Optional real-time webhooks — result volume is controlled by each feature's own limits."
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match country to your target market (US default).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential proxies deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

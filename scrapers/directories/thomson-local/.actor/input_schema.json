@@ -1,0 +1,172 @@
+{
+    "title": "Thomson Local Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Business search",
+            "type": "boolean",
+            "description": "Live keyword + location search across the Thomson Local UK directory. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Business Search",
+            "sectionDescription": "Find live UK businesses by trade/keyword and location. Great for plumbers in Bristol, electricians in London, restaurants in Manchester.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "One row per search: a trade/keyword plus a UK location. Required when Business search is on.",
+            "editor": "schemaBased",
+            "default": [
+                { "keyword": "plumbers", "location": "Bristol", "maxResults": 10 },
+                { "keyword": "electricians", "location": "London", "maxResults": 10 }
+            ],
+            "prefill": [{ "keyword": "plumbers", "location": "Bristol", "maxResults": 10 }],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": { "title": "Keyword / trade", "type": "string", "description": "e.g. plumbers, electricians, restaurants, solicitors", "editor": "textfield" },
+                    "location": { "title": "Location", "type": "string", "description": "UK town or city, e.g. Bristol, London, Manchester", "editor": "textfield" },
+                    "maxResults": { "title": "Max results", "type": "integer", "description": "Max businesses for this row (1–200).", "minimum": 1, "maximum": 200, "default": 10, "editor": "number" }
+                }
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max results per task",
+            "type": "integer",
+            "description": "Fallback cap used when a search row has no maxResults. Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "maxPagesPerTask": {
+            "title": "Max result pages per task",
+            "type": "integer",
+            "description": "Safety cap on result pages per search row (25 results per page).",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "enableBusinessDetails": {
+            "title": "Business details enrich",
+            "type": "boolean",
+            "description": "Enrich every business with its full profile (description, opening hours, extra contacts, photos). Adds a little extra time per business — the same row is enriched, never duplicated or dropped.",
+            "sectionCaption": "📄 Business Details",
+            "sectionDescription": "Full profile enrichment applied in place to every discovered business.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enableContactDiscovery": {
+            "title": "Lead details enrich",
+            "type": "boolean",
+            "description": "Enrich each business with lead details (website, extra phones, socials) where available. Adds a little extra time per business.",
+            "sectionCaption": "📇 Lead Details",
+            "sectionDescription": "Lead enrichment applied in place — contact fields are added, never dropped.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "fetchEmails": {
+            "title": "Email discovery",
+            "type": "boolean",
+            "description": "Read each business's own website for a contact email. Runs last and adds a little extra time per business with a website.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "maxReviewsPerBusiness": {
+            "title": "Max reviews per business",
+            "type": "integer",
+            "description": "Cap on reviews kept per business profile (0–20).",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 0,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect specific Thomson Local business pages by pasting their links.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste one or more Thomson Local business page links.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Business page links",
+            "type": "array",
+            "description": "Full Thomson Local business page URLs, e.g. https://www.thomsonlocal.com/search/plumbers/bristol-avon/lloyd-s-plumbing/3294904/07968577251. Required when Scrape By URL is on.",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global safety cap for this run. Free-trial runs are capped at 2 results.",
+            "sectionCaption": "⚙️ Run Limits",
+            "sectionDescription": "Global caps and performance tuning.",
+            "default": 10000,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 1000000,
+            "editor": "number"
+        },
+        "delayBetweenRequestsMs": {
+            "title": "Delay between requests (ms)",
+            "type": "integer",
+            "description": "Politeness pause between page reads (0–5000 ms).",
+            "default": 800,
+            "prefill": 800,
+            "minimum": 0,
+            "maximum": 5000,
+            "editor": "number"
+        },
+        "concurrency": {
+            "title": "Concurrency",
+            "type": "integer",
+            "description": "Parallel detail workers (1–8). Search stays sequential for reliability.",
+            "default": 4,
+            "prefill": 4,
+            "minimum": 1,
+            "maximum": 8,
+            "editor": "number"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional https URL — every saved record is also POSTed here (JSON or Slack format). Best-effort: delivery failures never stop the run.",
+            "sectionCaption": "📣 Delivery",
+            "sectionDescription": "Stream each record to your own system as it is collected.",
+            "default": "",
+            "prefill": "",
+            "editor": "textfield"
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "Payload shape for webhook posts.",
+            "default": "json",
+            "prefill": "json",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON", "Slack"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy configuration",
+            "type": "object",
+            "description": "Connection settings. Defaults to Apify Residential (GB) — recommended for this UK directory.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "The actor uses the Apify residential connection by default (United Kingdom).",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"], "apifyProxyCountry": "GB" }
+        }
+    }
+}

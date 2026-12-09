@@ -1,0 +1,26 @@
+{
+    "actorSpecification": 1,
+    "name": "lever-boards-real-time-data",
+    "title": "Lever Boards Real-Time Data",
+    "description": "Live job openings from any company career board on Lever (jobs.lever.co): board listings, keyword search, full descriptions, departments, workplace types, and direct job links. Results stream to your dataset in real time — ready for recruiters, sourcing, and AI workflows.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 10000
+    }
+}

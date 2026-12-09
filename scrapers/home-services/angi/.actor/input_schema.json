@@ -1,0 +1,196 @@
+{
+    "title": "Angi Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableProSearch": {
+            "title": "Pro search",
+            "type": "boolean",
+            "description": "Search Angi's pro directory by trade and market. Enabled by default. Each row returns name, rating, review count, services, area served, badges, and response signals.",
+            "sectionCaption": "🔎 Pro search",
+            "sectionDescription": "One row per trade + US city. Every business found is written to the dataset as it is collected.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Add one row per search: pair a trade with a US city + state. Everyday trade names work (\"plumber\", \"ac repair\"), and they are matched to the trade Angi publishes.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "category": "roofing", "location": "Austin, TX", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "title": "Trade / service",
+                        "type": "string",
+                        "description": "Home-service trade, e.g. \"roofing\", \"plumbing\", \"hvac\", \"electricians\", \"house cleaning\", \"tree service\", \"general contractors\".",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "US city with state, e.g. \"Austin, TX\", \"Los Angeles, CA\". The state is required.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max businesses",
+                        "type": "integer",
+                        "description": "Maximum businesses for this task. Uses the global default below if omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["location"]
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max businesses per task",
+            "type": "integer",
+            "description": "Default maximum businesses per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxPagesPerTask": {
+            "title": "Max pages per task",
+            "type": "integer",
+            "description": "Maximum depth to page through per search (safety cap for very large runs).",
+            "editor": "number",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "enableProfileDetails": {
+            "title": "Profile details",
+            "type": "boolean",
+            "description": "Enrich every business with its full profile: street address, published website, complete service list, star breakdown, about text, business highlights, amenities, warranties, accepted payments, and FAQs. Enriches rows in place — it never removes businesses and never adds a second row. Adds a little extra time per business.",
+            "sectionCaption": "📋 Profile details",
+            "sectionDescription": "Full business profile fields, merged into the same row. Output count stays exactly the same as the search count.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Collect individual public reviews as their own rows: reviewer, date, star rating, verified flag, recommendation, project cost, review text, and the pro's reply. Review rows count toward the total item cap.",
+            "sectionCaption": "⭐ Reviews",
+            "sectionDescription": "One row per review, tagged with the business it belongs to. Cap the number per business below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "maxReviewsPerBusiness": {
+            "title": "Max reviews per business",
+            "type": "integer",
+            "description": "Maximum reviews to collect per business (only used when Reviews is enabled).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "enableLeadDetails": {
+            "title": "Lead details",
+            "type": "boolean",
+            "description": "Enrich every business with the contact details it publishes — verified website, email addresses, phone numbers, and social profiles — where they are publicly available. Every business is still exported even when no contact details are found. Adds a little extra time per business.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Adds verified website, email(s), phone(s), and social profiles. This ENRICHES rows — it never filters them, so output count and pricing stay predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect specific Angi business profiles directly instead of searching. Same output as search, enriched when profile details and lead details are enabled.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste Angi business profile links, one per line.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Business profile URLs",
+            "type": "array",
+            "description": "Angi business profile links (one per line). A full profile is always read for these.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features (businesses + reviews). Set high for large runs. The run also respects your maximum cost for this run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits across all enabled features.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many businesses to enrich in parallel (1–8). Higher is faster; 6 is a good default.",
+            "editor": "number",
+            "default": 6,
+            "prefill": 6,
+            "minimum": 1,
+            "maximum": 8
+        },
+        "delayBetweenRequestsMs": {
+            "title": "Delay between requests (ms)",
+            "type": "integer",
+            "description": "Polite pacing between directory reads (0–5000 ms). Higher values are slower but gentler.",
+            "editor": "number",
+            "default": 250,
+            "prefill": 250,
+            "minimum": 0,
+            "maximum": 5000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Notifications",
+            "sectionDescription": "Optional real-time delivery on top of the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

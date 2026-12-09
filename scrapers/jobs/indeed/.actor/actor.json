@@ -1,0 +1,26 @@
+{
+    "actorSpecification": 1,
+    "name": "indeed-job-real-time-data",
+    "title": "Indeed Job Real-Time Data",
+    "description": "Collect Indeed job listings at scale: keyword search with full filters, company jobs, job links, and rich descriptions. Structured JSON streamed to your dataset in real time — ready for spreadsheets, automations, and AI workflows.",
+    "version": "1.1",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 3600
+    }
+}

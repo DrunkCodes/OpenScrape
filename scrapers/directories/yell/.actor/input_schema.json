@@ -1,0 +1,197 @@
+{
+    "title": "Yell Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Business search",
+            "type": "boolean",
+            "description": "Search Yell by keyword and UK location (town, city, or postcode). Enabled by default.",
+            "sectionCaption": "🔎 Business search",
+            "sectionDescription": "Run several keyword + location pairs in one run. Every row includes business name, category, phone, area, rating, and profile link. Turn on Business details & reviews below to add the full listing.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Primary input. Add one row per search: a keyword (trade, service, or business type) plus a UK location.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "keyword": "plumbers", "location": "Bristol", "maxResults": 10 },
+                { "keyword": "electricians", "location": "London", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "Trade, service, or business type (e.g. \"plumbers\", \"electricians\", \"builders\", \"solicitors\", \"hairdressers\", \"indian restaurants\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "UK town or city (e.g. \"Bristol\", \"Leeds\", \"Manchester\"), or a postcode / postcode area (e.g. \"BS1\", \"KT1\").",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max businesses",
+                        "type": "integer",
+                        "description": "Maximum businesses for this task. Uses the global default below when omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["keyword", "location"]
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max businesses per task",
+            "type": "integer",
+            "description": "Default maximum businesses per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxPagesPerTask": {
+            "title": "Max result pages per task",
+            "type": "integer",
+            "description": "How many result pages of the same search to collect (safety cap for very large runs).",
+            "editor": "number",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "enableBusinessDetails": {
+            "title": "Business details & reviews",
+            "type": "boolean",
+            "description": "Enrich every business in place with its full listing: overview, full address, extra phone numbers, website, categories, services, opening hours, and recent customer reviews. Every business is still exported even when a listing has little detail — this adds a little extra time per business.",
+            "sectionCaption": "🎯 Business details & reviews",
+            "sectionDescription": "Enrichment ADDS fields to each business row — it never filters rows out, so your output count and run cost stay predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "maxReviewsPerBusiness": {
+            "title": "Reviews to include per business",
+            "type": "integer",
+            "description": "How many recent customer reviews to attach to each business when business details are on (0 disables review capture).",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 0,
+            "maximum": 20
+        },
+        "enableContactDiscovery": {
+            "title": "Lead details (find website, extra socials)",
+            "type": "boolean",
+            "description": "Discovers the business's own website when the listing does not give one, then adds its publicly available emails, extra phone numbers, and social profiles where they can be verified against the business name and area. Off by default because it adds extra time per business. If you only want emails and the listing already shows a website, use Find emails instead — it is much faster.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "fetchEmails": {
+            "title": "Find emails",
+            "type": "boolean",
+            "description": "Reads each business's own website — the one already collected for the listing — and adds a publicly listed contact email where one is available. Best-effort and lightweight: a business with no address on its site is simply exported without one. Off by default.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "fetchEmails": {
+            "title": "Find emails",
+            "type": "boolean",
+            "description": "Reads each business's own website — the one already collected for the listing — and adds a publicly listed contact email where one is available. Off by default because it adds a little extra time per record.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect specific Yell business listings instead of searching.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste Yell business listing links to collect exactly those businesses — same output as search, enriched when business details are enabled.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Business listing URLs",
+            "type": "array",
+            "description": "Yell business listing links to collect (one per line), e.g. https://www.yell.com/biz/mogford-prescott-ltd-bristol-7860112/",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+). Note: the run also respects your max total charge for this run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many detail lookups to run in parallel (1–8). Higher is faster; 4 is a good default.",
+            "editor": "number",
+            "default": 4,
+            "prefill": 4,
+            "minimum": 1,
+            "maximum": 8
+        },
+        "delayBetweenRequestsMs": {
+            "title": "Delay between requests (ms)",
+            "type": "integer",
+            "description": "Polite pacing between collections (0–5000 ms). Higher values are slower but gentler.",
+            "editor": "number",
+            "default": 1200,
+            "prefill": 1200,
+            "minimum": 0,
+            "maximum": 5000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (United Kingdom) is enabled by default for reliable collection of this UK directory.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential proxy is on by default and required for reliable UK results. Change the country here only if you need a different route, or supply custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            }
+        }
+    },
+    "required": []
+}

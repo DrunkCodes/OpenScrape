@@ -1,0 +1,149 @@
+{
+    "title": "Healthgrades Real-Time Data Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Search",
+            "type": "boolean",
+            "description": "Search Healthgrades by specialty and location. Enabled by default.",
+            "sectionCaption": "🔎 Search terms & locations",
+            "sectionDescription": "Run multiple specialty + location pairs in one run. Each row includes rating, specialty, and practice location when listed. Free Apify accounts are limited to a small sample per run — upgrade to a paid plan for full, unlimited data.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Add one row per search. Pair a specialty with a city or area. Add more rows to run several searches (and several cities) in one go.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "query": "dermatologist", "location": "Miami, FL", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "title": "Specialty",
+                        "type": "string",
+                        "description": "Specialty or doctor name to search (e.g. \"dermatologist\", \"cardiologist\", \"family medicine\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "City or area for this search (e.g. \"Miami, FL\", \"Dallas, TX\"). Keep \"City, ST\" format for best precision.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max providers",
+                        "type": "integer",
+                        "description": "Maximum providers for this task. Uses the global default below if omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+        "maxResultsPerQuery": {
+            "title": "Default max providers per task",
+            "type": "integer",
+            "description": "Default maximum providers per search task. A row's own Max providers value overrides it. Raise this to collect more per task.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "enableProviderDetails": {
+            "title": "Provider Details",
+            "type": "boolean",
+            "description": "Collect full structured profiles for specific provider profile URLs.",
+            "sectionCaption": "📍 Provider Details & Lookups",
+            "sectionDescription": "Provide provider profile URLs to extract name, specialty, ratings, locations, board certifications, hospital affiliations, and insurance plans.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "providerUrls": {
+            "title": "Provider profile URLs",
+            "type": "array",
+            "description": "Healthgrades provider profile URLs.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "npiNumbers": {
+            "title": "NPI numbers",
+            "type": "array",
+            "description": "Reserved for identifier-based lookups. Currently a no-op; use profile URLs instead.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Enrich every provider with extra lead details (practice website, emails, social profiles) where they can be found. Adds a little extra time per provider. Every provider is still exported even when no extra details are found — output stays complete and predictable.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "When enabled, each provider row is enriched with practice website, emails, and social profiles where publicly listed. Providers without findable details are NOT filtered out — you always get the full list.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total rows for the whole run, across all tasks and features. Raise it for large jobs (e.g. 10000). Free Apify accounts are capped to a small sample per run regardless of this value.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "language": {
+            "title": "Language",
+            "type": "string",
+            "description": "Language for provider names and addresses (e.g. en, es).",
+            "editor": "textfield",
+            "default": "en",
+            "prefill": "en"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "A US residential connection is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "US residential proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

@@ -1,0 +1,297 @@
+{
+    "title": "ZipRecruiter Job Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Main search terms — same as the ZipRecruiter search box. Each keyword runs as a separate paginated search (up to 1,000 jobs each).",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Search ZipRecruiter like the website: keywords, title, company, skills, location, experience, job type, workplace, date posted, and volume. Results stream to your dataset in real time.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer"]
+        },
+        "jobTitle": {
+            "title": "Job title",
+            "type": "string",
+            "description": "Optional title filter combined with keywords (e.g. \"Senior Software Engineer\"). Leave empty to use keywords only.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": "Software Engineer"
+        },
+        "jobCompany": {
+            "title": "Company",
+            "type": "string",
+            "description": "Filter to a specific employer (e.g. \"Amazon\", \"Capital One\").",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobSkills": {
+            "title": "Skills",
+            "type": "array",
+            "description": "Technologies or skills to narrow results (e.g. \"Python\", \"AWS\", \"React\").",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "jobLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "City, state, or country to search in (e.g. \"New York, NY\", \"Texas\", \"United States\"). Use \"United States\" for nationwide.",
+            "editor": "textfield",
+            "default": "New York, NY",
+            "prefill": "New York, NY"
+        },
+        "radiusMiles": {
+            "title": "Search radius (miles)",
+            "type": "integer",
+            "description": "Distance around the location center. Set to 0 to search the full location without a radius cap.",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 0,
+            "maximum": 500
+        },
+        "jobExperienceLevels": {
+            "title": "Experience levels",
+            "type": "array",
+            "description": "Seniority filter sent to ZipRecruiter (internship → executive). Leave all selected for no seniority filter.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["internship", "entry", "associate", "mid_senior", "director", "executive"],
+                "enumTitles": ["Internship", "Entry level", "Associate", "Mid-Senior", "Director", "Executive"]
+            },
+            "default": ["internship", "entry", "associate", "mid_senior", "director", "executive"],
+            "prefill": ["internship", "entry", "associate", "mid_senior", "director", "executive"]
+        },
+        "jobTypes": {
+            "title": "Employment type",
+            "type": "array",
+            "description": "Full-time, contract, internship, etc. Leave all selected for any employment type.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["full_time", "part_time", "contract", "temporary", "internship"],
+                "enumTitles": ["Full-time", "Part-time", "Contract", "Temporary", "Internship"]
+            },
+            "default": ["full_time", "part_time", "contract", "temporary", "internship"],
+            "prefill": ["full_time", "part_time", "contract", "temporary", "internship"]
+        },
+        "jobRemote": {
+            "title": "Workplace type",
+            "type": "array",
+            "description": "On-site, remote, or hybrid. Leave all three selected for any workplace arrangement.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["onsite", "remote", "hybrid"],
+                "enumTitles": ["On-site", "Remote", "Hybrid"]
+            },
+            "default": ["onsite", "remote", "hybrid"],
+            "prefill": ["onsite", "remote", "hybrid"]
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only jobs posted within this window. When filtering by date, the shortest window is the past 24 hours.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "3days", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 3 days", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per keyword",
+            "type": "integer",
+            "description": "How many unique jobs to collect per keyword (1–1,000). Pagination continues automatically until this target is reached.",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "salaryMin": {
+            "title": "Minimum salary (USD/year)",
+            "type": "integer",
+            "description": "Annual pay floor. Jobs below this range are excluded. Leave empty for no minimum.",
+            "sectionCaption": "🎯 Advanced filters",
+            "sectionDescription": "Salary, industry, education, and apply-type filters. Salary and seniority narrow results at search time; industry and education are refined on each result.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 500000
+        },
+        "salaryMax": {
+            "title": "Maximum salary (USD/year)",
+            "type": "integer",
+            "description": "Annual pay ceiling. Jobs above this range are excluded. Leave empty for no maximum.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 500000
+        },
+        "industryFilter": {
+            "title": "Industry contains",
+            "type": "string",
+            "description": "Keep jobs whose industry field contains this text (e.g. \"Technology\", \"Healthcare\"). Case-insensitive partial match.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "educationLevels": {
+            "title": "Education levels",
+            "type": "array",
+            "description": "Keep jobs whose title or snippet mentions these education requirements. Leave empty for any education level.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["high_school", "associate", "bachelor", "master", "doctorate"],
+                "enumTitles": ["High school", "Associate degree", "Bachelor's degree", "Master's degree", "Doctorate"]
+            },
+            "default": [],
+            "prefill": []
+        },
+        "easyApply": {
+            "title": "ZipApply only",
+            "type": "boolean",
+            "description": "Only keep jobs with ZipRecruiter one-click apply (ZipApply).",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "externalApplyOnly": {
+            "title": "External apply only",
+            "type": "boolean",
+            "description": "Only keep jobs that redirect to the employer's career site (exclude ZipApply listings).",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "excludeListingKeys": {
+            "title": "Exclude listing keys",
+            "type": "array",
+            "description": "Skip known listing IDs from previous runs. Useful for incremental daily scrapes without duplicates.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableCompanyJobs": {
+            "title": "Company jobs",
+            "type": "boolean",
+            "description": "Also search open roles at specific employers. Runs in parallel with keyword search.",
+            "sectionCaption": "🏢 Company jobs",
+            "sectionDescription": "Collect jobs from named employers. Add one company per row — each name runs as a separate paginated search.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "companyNames": {
+            "title": "Company names",
+            "type": "array",
+            "description": "Employer names exactly as listed on ZipRecruiter (e.g. \"Amazon\", \"FedEx\", \"Capital One\").",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "jobsPerCompany": {
+            "title": "Jobs per company",
+            "type": "integer",
+            "description": "Maximum unique jobs to collect per company name (1–1,000).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "enableScrapeByUrl": {
+            "title": "Import from URL",
+            "type": "boolean",
+            "description": "Look up individual jobs by ZipRecruiter URL or listing key. Runs in addition to keyword and company search.",
+            "sectionCaption": "🔗 Import from URL",
+            "sectionDescription": "Paste ZipRecruiter job-redirect links or listing keys. Best for refreshing a known list of postings.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "scrapeUrls": {
+            "title": "Job URLs or listing keys",
+            "type": "array",
+            "description": "ZipRecruiter job-redirect URLs, /jobs/j?lvk= links, or raw listing key strings.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "fetchJobDetails": {
+            "title": "Include listing card details",
+            "type": "boolean",
+            "description": "Attach salary, benefits, job type, workplace, and apply URL on every row. Full HTML job descriptions are not included — use listing card data for fast, structured output.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Control output richness, global caps, webhooks, and market. Every record is always saved to your Apify dataset; webhook is an optional real-time push.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "includeRaw": {
+            "title": "Include extended source data",
+            "type": "boolean",
+            "description": "Attach the original source payload under the raw field. Useful for custom processing; increases dataset size.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional real-time push destination. Each new job row is POSTed here (Zapier, Make, Slack incoming webhook, CRM, Google Sheets).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "How each record is formatted for the webhook POST body.",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"],
+            "default": "json",
+            "prefill": "json"
+        },
+        "country": {
+            "title": "Country market",
+            "type": "string",
+            "description": "Routes ZipRecruiter searches to the correct country market. United States and Canada are fully supported.",
+            "editor": "select",
+            "enum": ["us", "ca", "uk"],
+            "enumTitles": ["United States", "Canada", "United Kingdom"],
+            "default": "us",
+            "prefill": "us"
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Hard cap on total job rows across all modes (keyword search + company jobs + URL import).",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy in the target country is strongly recommended for reliable, high-volume runs.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Use Apify Residential proxy (US for US jobs, CA for Canada). Rotating residential IPs prevent throttling on paginated searches.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

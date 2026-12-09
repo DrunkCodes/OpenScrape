@@ -1,0 +1,24 @@
+{
+    "actorSpecification": 1,
+    "name": "x-content-publisher",
+    "title": "X Content Publisher",
+    "description": "Publish and manage content on X (Twitter) from your own account: create posts, reply, quote, delete, like, retweet, bookmark, follow, update your profile, manage lists, and post to communities.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 256,
+        "timeoutSecs": 3600
+    }
+}

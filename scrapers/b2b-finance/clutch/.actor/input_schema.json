@@ -1,0 +1,228 @@
+{
+    "title": "Clutch Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableCompanySearch": {
+            "title": "Company search",
+            "type": "boolean",
+            "description": "Browse Clutch by service and market — a ready-to-run demo lookup is pre-filled below. NOTE: free Apify plans are limited to a 2-result sample per run — upgrade to a paid plan for full, unlimited data.",
+            "sectionCaption": "🔎 Company search",
+            "sectionDescription": "One row per lookup: a service and, optionally, a market. Each company comes back with its name, Clutch link, location, rating, review count, hourly rate, minimum project size, team size, and focus areas.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Directory lookups",
+            "type": "array",
+            "description": "One row per lookup. \"Service\" is what to browse (e.g. developers, web-designers, agencies/digital-marketing). \"Market\" narrows it to a city, state, country, industry, or ownership segment. Click \"+ Add\" for every additional lookup. \"Max results\" governs that one row.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "service": "developers", "location": "New York", "maxResults": 10 }
+            ],
+            "default": [],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "service": {
+                        "title": "Service",
+                        "type": "string",
+                        "description": "What to browse. Pick a suggestion or type any Clutch service path, e.g. \"developers\", \"web-developers\", \"web-designers\", \"seo-firms\", \"it-services/cybersecurity\", \"agencies/creative\". A full Clutch directory link works too.",
+                        "editor": "select",
+                        "enumSuggestedValues": [
+                            "developers",
+                            "web-developers",
+                            "app-developers",
+                            "web-designers",
+                            "seo-firms",
+                            "pr-firms",
+                            "hr",
+                            "accounting",
+                            "consulting",
+                            "bpo",
+                            "call-centers",
+                            "real-estate",
+                            "agencies",
+                            "agencies/creative",
+                            "agencies/digital-marketing",
+                            "agencies/digital-design",
+                            "agencies/ui-ux",
+                            "agencies/branding",
+                            "agencies/logo-designers",
+                            "agencies/graphic-designers",
+                            "agencies/social-media-marketing",
+                            "agencies/content-marketing",
+                            "agencies/ppc",
+                            "agencies/sem",
+                            "agencies/app-marketing",
+                            "agencies/media-buying",
+                            "agencies/video-production",
+                            "agencies/event",
+                            "it-services",
+                            "it-services/cloud",
+                            "it-services/cybersecurity",
+                            "it-services/msp",
+                            "it-services/analytics",
+                            "it-services/staff-augmentation",
+                            "directory/mobile-application-developers"
+                        ],
+                        "enumTitles": [
+                            "Software Development Companies",
+                            "Web Developers",
+                            "App Developers",
+                            "Web Designers",
+                            "SEO Firms",
+                            "PR Firms",
+                            "HR Firms",
+                            "Accounting Firms",
+                            "Consulting Firms",
+                            "BPO Companies",
+                            "Call Centers",
+                            "Real Estate Firms",
+                            "Marketing & Creative Agencies",
+                            "Creative Agencies",
+                            "Digital Marketing Agencies",
+                            "Digital Design Agencies",
+                            "UI/UX Design Agencies",
+                            "Branding Agencies",
+                            "Logo Designers",
+                            "Graphic Designers",
+                            "Social Media Marketing Agencies",
+                            "Content Marketing Agencies",
+                            "PPC Agencies",
+                            "SEM Agencies",
+                            "App Marketing Agencies",
+                            "Media Buying Agencies",
+                            "Video Production Agencies",
+                            "Event Marketing Agencies",
+                            "IT Services Companies",
+                            "Cloud Consultants",
+                            "Cybersecurity Companies",
+                            "Managed Service Providers",
+                            "Analytics Companies",
+                            "Staff Augmentation Companies",
+                            "Mobile App Developers"
+                        ]
+                    },
+                    "location": {
+                        "title": "Market (optional)",
+                        "type": "string",
+                        "description": "Narrow the service to a market. Cities, states, provinces and countries work as plain names (\"New York\", \"Texas\", \"Chicago\", \"London\", \"India\", \"uk\"). Industry and ownership segments work too (\"healthcare-industry\", \"women-owned\", \"startups\", \"enterprise\", \"small-business\"). Leave empty for the whole country.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum rows this one lookup may return. Larger numbers are collected across further directory pages.",
+                        "minimum": 1,
+                        "prefill": 10,
+                        "editor": "number"
+                    }
+                },
+                "required": ["service"]
+            }
+        },
+        "enableScrapeByUrl": {
+            "title": "Company URLs",
+            "type": "boolean",
+            "description": "Collect full details for specific Clutch company pages instead of (or in addition to) directory lookups.",
+            "sectionCaption": "🔗 Company URLs",
+            "sectionDescription": "Paste company links directly (https://clutch.co/profile/...) — you get the same output rows as a lookup, ideal for enriching a list you already have.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Company URLs list",
+            "type": "array",
+            "description": "Clutch company links (https://clutch.co/profile/...).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableCompanyDetails": {
+            "title": "Full company details",
+            "type": "boolean",
+            "description": "Fill each result with its full profile: company description and tagline, website, complete service list, verification and credentials, founding year, full address, every office with its team size, and the published rating breakdown (quality, schedule, cost, willingness to refer). Every result is still exported without it — enrichment adds fields to the same row, it never filters or drops rows.",
+            "sectionCaption": "🎯 Details & enrichment",
+            "sectionDescription": "Three independent enrichments. Turn on only what you need — each fills the same row and adds a little extra time per result.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableReviews": {
+            "title": "Client reviews",
+            "type": "boolean",
+            "description": "Add published client reviews to each company row: review title, rating, date, reviewer role and company, verification badge, per-review metric scores (quality, schedule, cost, willingness to refer), services bought, project size and length, plus the client summary and pull quote. Set the depth you want per company below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "reviewsPerCompany": {
+            "title": "Reviews per company",
+            "type": "integer",
+            "description": "How many published client reviews to collect per company (1–200). Each extra batch adds a little time per company.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "enableLeadDetails": {
+            "title": "Lead details (email discovery)",
+            "type": "boolean",
+            "description": "Visit each company's own website and add contact emails plus social profiles (LinkedIn, Facebook, Instagram, X, YouTube) — the reliable outreach option. Works on its own, without full company details, so you can keep runs fast and still get emails. Companies with no published website are still exported, just without contact fields.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "concurrency": {
+            "title": "Details concurrency",
+            "type": "integer",
+            "description": "How many company pages are enriched in parallel (1–4). Higher is faster but a bit harder on rate limits.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Speed of detail enrichment. Row counts are controlled per lookup, above.",
+            "editor": "number",
+            "default": 2,
+            "prefill": 2,
+            "minimum": 1,
+            "maximum": 4
+        },
+        "webhookUrl": {
+            "title": "Webhook URL (optional)",
+            "type": "string",
+            "description": "Every record is always saved to the run's dataset — a webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Webhook delivery",
+            "sectionDescription": "Stream each new row to your own URL the moment it is collected, in addition to the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enumSuggestedValues": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable results.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change this only if you need another country or your own proxy links.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

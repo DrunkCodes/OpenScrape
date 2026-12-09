@@ -1,0 +1,187 @@
+{
+    "title": "Glassdoor Jobs Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Main job search keywords — same as the Glassdoor Jobs search box. One search per keyword.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Search Glassdoor Jobs by keywords, title, company, location, job type, date posted, Easy Apply, remote, company rating, and sort order. Up to 1,000 jobs per keyword.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer"]
+        },
+        "jobTitle": {
+            "title": "Job title",
+            "type": "string",
+            "description": "Title filter (e.g. \"Software Engineer\"). Combined with keywords for precise results.",
+            "editor": "textfield",
+            "default": "Software Engineer",
+            "prefill": "Software Engineer"
+        },
+        "jobCompany": {
+            "title": "Company",
+            "type": "string",
+            "description": "Company filter — search jobs at a specific company (e.g. \"Google\", \"Stripe\"). Leave empty for any company.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobLocation": {
+            "title": "Job location",
+            "type": "string",
+            "description": "Location to search jobs in (e.g. \"United States\", \"San Francisco, CA\", \"Remote\").",
+            "editor": "textfield",
+            "default": "United States",
+            "prefill": "United States"
+        },
+        "jobTypes": {
+            "title": "Job types",
+            "type": "array",
+            "description": "Filter jobs by employment type.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["full_time", "part_time", "contract", "temporary", "internship"],
+                "enumTitles": ["Full-time", "Part-time", "Contract", "Temporary", "Internship"]
+            },
+            "default": []
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return jobs posted within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "jobSort": {
+            "title": "Sort jobs by",
+            "type": "string",
+            "description": "Relevance or most recent.",
+            "editor": "select",
+            "enum": ["relevant", "date"],
+            "enumTitles": ["Most relevant", "Most recent"],
+            "default": "relevant",
+            "prefill": "relevant"
+        },
+        "easyApply": {
+            "title": "Easy Apply only",
+            "type": "boolean",
+            "description": "Only include jobs with Glassdoor Easy Apply.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "remoteOnly": {
+            "title": "Remote only",
+            "type": "boolean",
+            "description": "Search remote jobs only.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "minRating": {
+            "title": "Minimum company rating",
+            "type": "number",
+            "description": "Filter out employers below this Glassdoor rating (0–5).",
+            "minimum": 0,
+            "maximum": 5,
+            "editor": "number"
+        },
+        "employerSizes": {
+            "title": "Company size",
+            "type": "string",
+            "description": "Filter by employer size bucket.",
+            "editor": "select",
+            "enum": ["", "1", "2", "3", "4", "5"],
+            "enumTitles": ["Any", "1–50", "51–200", "201–500", "501–1000", "1001+"],
+            "default": ""
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per keyword",
+            "type": "integer",
+            "description": "Maximum jobs to return per keyword (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "fetchJobDetails": {
+            "title": "Fetch full job details",
+            "type": "boolean",
+            "description": "Fetch each job's full description as plain text and HTML. Slightly slower but much richer output.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "excludeJobIds": {
+            "title": "Exclude job IDs",
+            "type": "array",
+            "description": "Skip these Glassdoor listing IDs (useful for incremental runs).",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Import from URL",
+            "type": "boolean",
+            "description": "Also collect jobs from Glassdoor search URLs or individual job listing URLs.",
+            "sectionCaption": "🔗 Import from URL",
+            "sectionDescription": "Optional. Paste Glassdoor search or job-listing URLs in addition to keyword search.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "Glassdoor search or job-listing URLs to import.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Attach the extended source payload under the raw field. Larger output.",
+            "sectionCaption": "⚙️ Output",
+            "sectionDescription": "Results stream to your Apify dataset in real time. Optional webhook pushes each record to your endpoint as it is collected.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an additional real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Use Residential US proxy for best results and consistent throughput.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy strongly recommended for Glassdoor.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

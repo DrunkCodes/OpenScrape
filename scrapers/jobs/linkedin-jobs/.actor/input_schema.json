@@ -1,0 +1,141 @@
+{
+    "title": "LinkedIn Jobs Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Main job search keywords — same as the LinkedIn Jobs search box. One search per keyword.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Fast LinkedIn Jobs Search Filter: keywords, title, company, location, experience level, employment type, workplace type, date posted, and sort order. Up to 1,000 jobs per keyword.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer"]
+        },
+        "jobTitle": {
+            "title": "Job title",
+            "type": "string",
+            "description": "Title filter (e.g. \"Software Engineer\"). Combined with keywords for precise LinkedIn Jobs results.",
+            "editor": "textfield",
+            "default": "Software Engineer",
+            "prefill": "Software Engineer"
+        },
+        "jobCompany": {
+            "title": "Company",
+            "type": "string",
+            "description": "Company filter — search jobs at a specific company (e.g. \"Google\", \"Stripe\"). Leave empty for any company.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobLocation": {
+            "title": "Job location",
+            "type": "string",
+            "description": "Location to search jobs in (e.g. \"United States\", \"London\", \"Remote\").",
+            "editor": "textfield",
+            "default": "United States",
+            "prefill": "United States"
+        },
+        "jobExperienceLevels": {
+            "title": "Experience levels",
+            "type": "array",
+            "description": "Filter jobs by experience level.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["internship", "entry", "associate", "mid_senior", "director", "executive"],
+                "enumTitles": ["Internship", "Entry level", "Associate", "Mid-Senior", "Director", "Executive"]
+            },
+            "default": ["internship", "entry", "associate", "mid_senior", "director", "executive"],
+            "prefill": ["internship", "entry", "associate", "mid_senior", "director", "executive"]
+        },
+        "jobTypes": {
+            "title": "Job types",
+            "type": "array",
+            "description": "Filter jobs by employment type.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["full_time", "part_time", "contract", "temporary", "internship", "volunteer"],
+                "enumTitles": ["Full-time", "Part-time", "Contract", "Temporary", "Internship", "Volunteer"]
+            },
+            "default": ["full_time", "part_time", "contract", "temporary", "internship", "volunteer"],
+            "prefill": ["full_time", "part_time", "contract", "temporary", "internship", "volunteer"]
+        },
+        "jobRemote": {
+            "title": "Workplace type",
+            "type": "array",
+            "description": "Filter jobs by on-site / remote / hybrid.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["onsite", "remote", "hybrid"],
+                "enumTitles": ["On-site", "Remote", "Hybrid"]
+            },
+            "default": ["onsite", "remote", "hybrid"],
+            "prefill": ["onsite", "remote", "hybrid"]
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return jobs posted within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "jobSort": {
+            "title": "Sort jobs by",
+            "type": "string",
+            "description": "Relevance or most recent.",
+            "editor": "select",
+            "enum": ["relevance", "date"],
+            "enumTitles": ["Relevance", "Most recent"],
+            "default": "relevance",
+            "prefill": "relevance"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per keyword",
+            "type": "integer",
+            "description": "Maximum jobs to return per keyword (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "fetchJobDetails": {
+            "title": "Fetch full job details",
+            "type": "boolean",
+            "description": "Fetch each job's full description and criteria (seniority, employment type, function, industry). Slightly slower but much richer.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Attach the raw source payload under the raw field. Larger output.",
+            "sectionCaption": "⚙️ Output",
+            "sectionDescription": "Output options.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Use Residential US proxy for best results and to avoid throttling.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy strongly recommended for LinkedIn.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

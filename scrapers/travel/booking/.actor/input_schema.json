@@ -1,0 +1,122 @@
+{
+    "title": "Booking Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingDiscovery": {
+            "title": "Property Discovery",
+            "type": "boolean",
+            "description": "Discover properties by destination. Enabled by default.",
+            "sectionCaption": "🏨 Property Discovery",
+            "sectionDescription": "Pick one or more destinations. Each row is a city, a country, or a destination link, and results stream to your dataset as they are collected. Up to 4 destinations are processed in parallel for faster runs.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "listingTasks": {
+            "title": "Destinations",
+            "type": "array",
+            "description": "One row per destination. A destination accepts a common city name (e.g. \"Lisbon, Portugal\", \"New York, USA\"), a country name (e.g. \"Portugal\", \"Spain\", \"United States\"), or a full Booking.com destination link.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "destination": "Lisbon, Portugal", "maxItems": 50 },
+                { "destination": "Paris, France", "maxItems": 50 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "destination": {
+                        "title": "Destination",
+                        "type": "string",
+                        "description": "City name, country name, or a full Booking.com destination link.",
+                        "editor": "textfield"
+                    },
+                    "maxItems": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum properties for this destination. Uses the global Max items value if omitted. NOTE: on the Apify free plan each run is capped to a small sample; paid plans get the full value. See the README 'Free plan & paid plans' section.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["destination"]
+            }
+        },
+        "minStarRating": {
+            "title": "Minimum star rating",
+            "type": "number",
+            "description": "Only keep properties rated at least this many stars (0–5). Leave empty for no limit.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 5
+        },
+        "minReviewScore": {
+            "title": "Minimum review score",
+            "type": "number",
+            "description": "Only keep properties with a guest review score of at least this value (0–10). Leave empty for no limit.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 10
+        },
+        "minReviewCount": {
+            "title": "Minimum review count",
+            "type": "integer",
+            "description": "Only keep properties with at least this many guest reviews. Leave empty for no limit.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "includeMarketBreakdown": {
+            "title": "Include market breakdown",
+            "type": "boolean",
+            "description": "Additionally output nearby destinations (cities, regions, landmarks, airports) with their property inventory size. Useful for country-level market scans.",
+            "editor": "checkbox",
+            "default": false
+        },
+
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on dataset rows for this run across all destinations. Set it high for large runs. NOTE: on the Apify free plan this Actor is limited to a small sample of 2 results per run; upgrade to a paid Apify plan for full, unlimited output. See the README 'Free plan & paid plans' section.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Global output limits and optional real-time delivery to your own systems.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 1000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "enableSearch": true,
+    "searchLocations": ["Austin, TX", "Denver, CO"],
+    "searchStatus": "for_sale",
+    "searchMaxResults": 20,
+    "searchMinPrice": 200000,
+    "searchMaxPrice": 900000,
+    "searchMinBeds": 2,
+    "enablePropertyDetails": true,
+    "enableLeadDetails": true,
+    "propertyUrls": [],
+    "enableAgentDetails": false,
+    "agentUrls": [],
+    "maxItems": 10000,
+    "webhookUrl": "",
+    "webhookFormat": "json",
+
+    "useProxy": true,
+    "outputFile": "output/local_results.json"
+}

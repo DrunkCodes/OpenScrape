@@ -1,0 +1,136 @@
+{
+    "title": "EZlocal Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Business search",
+            "type": "boolean",
+            "description": "Find US local businesses on EZlocal by keyword and market — a ready-to-run demo is pre-filled below. NOTE: free Apify plans are limited to a small sample of results per run — upgrade to a paid plan for full, unlimited data.",
+            "sectionCaption": "🔎 Business search",
+            "sectionDescription": "One row per search: a keyword and a market. Each result returns business name, address, phone, rating, and the business's EZlocal link.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "One row per search. Add a keyword (what to look for) and a market in \"City, ST\" format. Click \"+ Add\" for every additional search. \"Max results\" governs that one row.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "keyword": "plumber", "location": "New York, NY", "maxResults": 10 }
+            ],
+            "default": [],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "What to look for, e.g. \"plumber\", \"dentist\", \"roofing\", \"pizza\", \"auto repair\".",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Market",
+                        "type": "string",
+                        "description": "Market for this search, in \"City, ST\" format (e.g. \"New York, NY\", \"Austin, TX\", \"Chicago, Illinois\").",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum rows this one search may return. Up to 250 per search is available across pages; larger numbers are collected in follow-up searches.",
+                        "minimum": 1,
+                        "prefill": 10,
+                        "editor": "number"
+                    }
+                },
+                "required": ["keyword", "location"]
+            }
+        },
+        "enableScrapeByUrl": {
+            "title": "Business URLs",
+            "type": "boolean",
+            "description": "Collect full details for specific EZlocal business pages instead of (or in addition to) searches.",
+            "sectionCaption": "🔗 Business URLs",
+            "sectionDescription": "Paste business URLs directly (https://ezlocal.com/ny/new-york/...) — you get the same output rows as a search, ideal for enriching a list you already have.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Business URLs list",
+            "type": "array",
+            "description": "EZlocal business URLs (https://ezlocal.com/{state}/{city}/{category}/{id}).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableListingDetails": {
+            "title": "Full business details",
+            "type": "boolean",
+            "description": "Fill each result with its full business profile: description, category path, coordinates, ZIP, rating and reviews when published. Every result is still exported without it — enrichment adds fields to the same row, it never filters or drops rows.",
+            "sectionCaption": "🎯 Details & enrichment",
+            "sectionDescription": "Two independent enrichments. Turn on only what you need — each fills the same row and adds a little extra time per result.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableLeadDetails": {
+            "title": "Lead details (email discovery)",
+            "type": "boolean",
+            "description": "Visit each business's own website and add contact emails plus social profiles — the reliable lead-gen option. Works on its own, without full business details, so you can keep runs fast and still get emails. Businesses with no published website are still exported, just without contact fields.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "concurrency": {
+            "title": "Details concurrency",
+            "type": "integer",
+            "description": "How many detail enrichments run in parallel (1–4). Higher is faster but a bit harder on rate limits.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Speed of detail enrichment. Row counts are controlled per search, above.",
+            "editor": "number",
+            "default": 2,
+            "prefill": 2,
+            "minimum": 1,
+            "maximum": 4
+        },
+        "webhookUrl": {
+            "title": "Webhook URL (optional)",
+            "type": "string",
+            "description": "Every record is always saved to the run's dataset — a webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Webhook delivery",
+            "sectionDescription": "Stream each new row to your own URL the moment it is collected, in addition to the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enumSuggestedValues": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable results.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change this only if you need another country or your own proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

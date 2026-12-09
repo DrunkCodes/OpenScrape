@@ -1,0 +1,16 @@
+{
+    "useProxy": true,
+    "outputFile": "output/local_results.jsonl",
+    "enableProSearch": true,
+    "enableLeadDetails": true,
+    "searchTasks": [
+        {
+            "category": "handyman",
+            "location": "Austin, TX",
+            "maxResults": 10
+        }
+    ],
+    "maxResultsPerTask": 10,
+    "maxRelatedCategoriesPerTask": 4,
+    "maxItems": 10
+}

@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "amazon-real-time-data",
+    "title": "Amazon Real-Time Data",
+    "description": "Scrape real-time Amazon data: product search, details, offers, reviews, deals, best sellers, and arbitrary URLs. Enable only the features you need via checkboxes.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-crawlee-playwright"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 2048,
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 2048,
+        "timeoutSecs": 900
+    }
+}

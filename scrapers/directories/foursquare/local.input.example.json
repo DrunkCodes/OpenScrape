@@ -1,0 +1,18 @@
+{
+    "enableSearch": true,
+    "searchTasks": [
+        {
+            "query": "coffee shops",
+            "location": "Austin, TX",
+            "placesPerQuery": 5
+        }
+    ],
+    "placesPerQuery": 5,
+    "fetchPlaceDetails": true,
+    "enableReviews": false,
+    "enableLeadDetails": false,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": [],
+    "country": "us",
+    "maxItems": 10
+}

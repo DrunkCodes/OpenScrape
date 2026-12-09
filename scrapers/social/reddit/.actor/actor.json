@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "reddit-real-time-data",
+    "title": "Reddit Real-Time Data",
+    "description": "Scrape real-time Reddit data: subreddit posts, comments, search, users, subreddit info, trending, URL scraping, and keyword monitoring. Enable only the features you need.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 900
+    }
+}

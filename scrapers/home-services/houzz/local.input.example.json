@@ -1,0 +1,14 @@
+{
+    "useProxy": true,
+    "outputFile": "output/local_results.jsonl",
+    "enableSearch": true,
+    "enableLeadDetails": true,
+    "searchTasks": [
+        {
+            "query": "general-contractor",
+            "location": "Austin, TX"
+        }
+    ],
+    "maxResultsPerTask": 10,
+    "maxItems": 10
+}

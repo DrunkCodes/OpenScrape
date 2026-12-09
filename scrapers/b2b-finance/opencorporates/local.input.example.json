@@ -1,0 +1,9 @@
+{
+    "enableCompanySearch": true,
+    "searchKeywords": ["monzo", "tesla"],
+    "searchMaxResults": 10,
+    "searchFetchFullDetails": false,
+    "enableLeadDetails": false,
+    "webhookFormat": "json"
+}
+

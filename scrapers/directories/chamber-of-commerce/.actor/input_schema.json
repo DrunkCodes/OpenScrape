@@ -1,0 +1,205 @@
+{
+    "title": "Chamber of Commerce Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Business search by keyword + location",
+            "type": "boolean",
+            "description": "Search the Chamber of Commerce directory by what the business does and where it is. Enabled by default.",
+            "sectionCaption": "🔎 Business search",
+            "sectionDescription": "Run multiple keyword + location pairs in one run. Each row includes name, category, address, phone, rating, and review count as published. Enable lead details below for website, email, employees, and contact name.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Primary input. Add one row per search: pair a keyword with a US city and state.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "keyword": "chamber of commerce", "location": "Los Angeles, CA", "maxResults": 10 },
+                { "keyword": "plumber", "location": "Austin, TX", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "What the business does (e.g. \"chamber of commerce\", \"plumber\", \"dentist\", \"insurance agency\", \"roofing contractor\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "US city and state (e.g. \"Los Angeles, CA\", \"Austin, TX\", \"Chicago, IL\").",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max businesses",
+                        "type": "integer",
+                        "description": "Maximum businesses for this task. Uses the global default below if omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["keyword", "location"]
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max businesses per task",
+            "type": "integer",
+            "description": "Default maximum businesses per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxPagesPerTask": {
+            "title": "Max catalog pages per task",
+            "type": "integer",
+            "description": "Optional safety cap on catalog pages per task (50 businesses per page). Leave empty to keep going until this task's businesses are all collected or the category ends.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 200
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Collect full records for specific businesses by URL or listing id.",
+            "sectionCaption": "📋 Listing details",
+            "sectionDescription": "Paste business page URLs or numeric listing ids. Each row includes phone, website, email(s), employees, contact name, hours, and reviews when published.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "listingUrls": {
+            "title": "Business URLs",
+            "type": "array",
+            "description": "Full business page URLs (one per line), e.g. https://www.chamberofcommerce.com/business-directory/california/los-angeles/chamber-of-commerce/2002915560-los-angeles-area-chamber-of-commerce",
+            "editor": "stringList",
+            "default": []
+        },
+        "listingIds": {
+            "title": "Listing ids",
+            "type": "array",
+            "description": "Numeric listing ids (one per line). The id is the number inside any business URL, e.g. 2002915560.",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Collect public customer reviews for the businesses requested in Listing Details.",
+            "sectionCaption": "⭐ Reviews",
+            "sectionDescription": "One row per review, linked to its business. Requires Listing Details to be enabled. Reviews increase row count and run cost.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "maxReviewsPerBusiness": {
+            "title": "Max reviews per business",
+            "type": "integer",
+            "description": "Cap on reviews collected per business (1–50).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect directly from directory URLs instead of searching.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste a business page URL (one full record), a category page URL (one row per business on that page), or a city page URL (its catalog).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "Directory URLs (one per line) — business pages, category pages, or city pages.",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableLeadDetails": {
+            "title": "Lead details (enrich in place)",
+            "type": "boolean",
+            "description": "Add website, email(s), employee size, contact name and title, hours, services, and social profiles to every business when publicly available. Adds a little extra time per business.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "This ENRICHES rows — it never filters them, so the number of rows and the run's cost stay predictable. Businesses with no extra details are still exported. Emails are only looked up on the business's own website when the listing publishes none.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+). Note: the run also respects your max total charge for this run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many detail lookups to run in parallel (1–8). Higher is faster; 3 is a good default.",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 8
+        },
+        "delayBetweenRequestsMs": {
+            "title": "Delay between requests (ms)",
+            "type": "integer",
+            "description": "Polite pacing between directory pages (0–5000 ms). Higher values are slower but gentler.",
+            "editor": "number",
+            "default": 250,
+            "prefill": 250,
+            "minimum": 0,
+            "maximum": 5000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "📤 Delivery",
+            "sectionDescription": "Results stream to your dataset as they are collected. A free Apify plan can export up to 2 results per run as a trial; upgrade for full, unlimited output.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

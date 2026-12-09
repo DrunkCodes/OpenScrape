@@ -1,0 +1,608 @@
+{
+    "title": "X Content Publisher",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "authToken": {
+            "title": "X auth token",
+            "type": "string",
+            "description": "Your X account login token (the 'auth_token' cookie). Required — the Actor acts on your account. HOW TO GET IT: 1) Log in to x.com in Chrome. 2) Press F12 → open the 'Application' tab → Cookies → https://x.com. 3) Copy the value of the cookie named 'auth_token'. Easier option: install the free 'Cookie-Editor' or 'EditThisCookie' Chrome extension, click it on x.com, and copy the 'auth_token' value. Treated as a secret and never logged.",
+            "sectionCaption": "🔐 Your X account (required)",
+            "sectionDescription": "Connect your own X account so the Actor can act on your behalf. All values are secrets and are never logged. Use a sticky (non-rotating) proxy you control — a stable IP keeps your login safe.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "proxyHost": {
+            "title": "Proxy host",
+            "type": "string",
+            "description": "Your proxy server address, e.g. proxy.example.com or 123.45.67.89. From your proxy provider's dashboard.",
+            "editor": "textfield"
+        },
+        "proxyPort": {
+            "title": "Proxy port",
+            "type": "string",
+            "description": "Your proxy port number, e.g. 8080. From your proxy provider's dashboard.",
+            "editor": "textfield"
+        },
+        "proxyUsername": {
+            "title": "Proxy username",
+            "type": "string",
+            "description": "The username/login for your proxy. From your proxy provider's dashboard.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "proxyPassword": {
+            "title": "Proxy password",
+            "type": "string",
+            "description": "The password for your proxy. From your proxy provider's dashboard. Treated as a secret and never logged.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "userProxy": {
+            "title": "Full proxy string (advanced — optional)",
+            "type": "string",
+            "description": "Advanced: instead of the four fields above, paste a full proxy string in host:port@user:pass format (e.g. proxy.example.com:8080@myuser:mypass). If set, this overrides the separate fields.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "maxActions": {
+            "title": "Max actions per run",
+            "type": "integer",
+            "description": "Hard cap on how many actions this run will attempt. Extra actions are marked 'skipped'. Set 0 for unlimited (not recommended). Protects against accidental bulk writes.",
+            "sectionCaption": "🧪 Safety & limits",
+            "sectionDescription": "Controls that protect your account: cap the number of actions and pace them out.",
+            "default": 50,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "delayBetweenActionsMs": {
+            "title": "Delay between actions (ms)",
+            "type": "integer",
+            "description": "Pause added after each action to space out writes for account safety. 0 disables pacing.",
+            "default": 1500,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "stopOnAuthOrProxyError": {
+            "title": "Stop on session/proxy error",
+            "type": "boolean",
+            "description": "If a session (expired token) or proxy error occurs, stop the rest of the run instead of hammering a dead session. Remaining actions are marked 'skipped'.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includeRaw": {
+            "title": "Include raw response (debugging)",
+            "type": "boolean",
+            "description": "Attach the raw response object to each result row. Useful for debugging; increases dataset size.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "maxRetries": {
+            "title": "Max retries",
+            "type": "integer",
+            "description": "Retries for transient failures (rate limits / temporary server errors). Content-creating actions are never retried after dispatch, to avoid duplicate posts.",
+            "default": 3,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "retryBaseDelayMs": {
+            "title": "Retry base delay (ms)",
+            "type": "integer",
+            "description": "Base backoff delay for retries. Grows exponentially and honors any Retry-After hint.",
+            "default": 2000,
+            "minimum": 100,
+            "editor": "number"
+        },
+        "retryMaxDelayMs": {
+            "title": "Retry max delay (ms)",
+            "type": "integer",
+            "description": "Maximum backoff delay between retries.",
+            "default": 30000,
+            "minimum": 1000,
+            "editor": "number"
+        },
+
+        "enablePosts": {
+            "title": "Enable Posts",
+            "type": "boolean",
+            "description": "Master switch for everything in the Posts sections (create, reply, quote, delete). Leave OFF if you don't want to post.",
+            "sectionCaption": "📝 Posts — create a post",
+            "sectionDescription": "HOW TO USE: 1) Tick 'Enable Posts' below. 2) Fill ONLY the fields for what you want to do — write a new post here, or scroll to the Replies / Quotes / Delete sections. 3) Leave everything else blank; empty fields are simply skipped. You can do several at once (e.g. a new post AND a reply) in a single run.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "postText": {
+            "title": "New post — text",
+            "type": "string",
+            "description": "Text of a single post to publish. This is the simple way to post — just type here. For posting many at once, use 'Advanced: bulk create posts' below.",
+            "editor": "textarea",
+            "default": ""
+        },
+        "postMediaUrls": {
+            "title": "New post — image/video URLs",
+            "type": "array",
+            "description": "Optional. Public URLs of up to 4 images/videos to attach to the post above.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "postReplyOptionMode": {
+            "title": "New post — who can reply",
+            "type": "string",
+            "description": "Optional. Restrict who can reply to the post above. Leave as default for everyone.",
+            "editor": "select",
+            "enum": [
+                "everyone",
+                "accounts_you_follow",
+                "accounts_you_follow_and_followed",
+                "mentioned_accounts",
+                "verified_accounts"
+            ],
+            "enumTitles": [
+                "Everyone",
+                "Accounts you follow",
+                "Accounts you follow + you mention",
+                "Only accounts you mention",
+                "Verified accounts"
+            ],
+            "default": "everyone"
+        },
+        "postDisableLinkPreview": {
+            "title": "New post — hide link preview",
+            "type": "boolean",
+            "description": "Optional. Turn off the large link preview card for the post above.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "createPosts": {
+            "title": "Advanced: bulk create posts (JSON)",
+            "type": "array",
+            "description": "Advanced — publish many posts at once. Each item: { \"text\": \"...\", \"mediaUrls\": [\"https://...\"], \"replyOptionMode\": \"everyone\", \"disableLinkPreview\": false }. 'text' is required; up to 4 media items. These are added on top of the single 'New post' above.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "replyToTweet": {
+            "title": "Reply — to post (ID or URL)",
+            "type": "string",
+            "description": "The post you want to reply to — paste its ID or full x.com URL. Leave empty if not replying.",
+            "sectionCaption": "💬 Posts — reply to a post",
+            "sectionDescription": "Requires 'Enable Posts' (above) to be ticked. Fill these to reply to one post; leave blank to skip replying.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "replyText": {
+            "title": "Reply — text",
+            "type": "string",
+            "description": "Text of your reply to the post above.",
+            "editor": "textarea",
+            "default": ""
+        },
+        "replyMediaUrls": {
+            "title": "Reply — image/video URLs",
+            "type": "array",
+            "description": "Optional. Public URLs of up to 4 images/videos to attach to your reply.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "replies": {
+            "title": "Advanced: bulk replies (JSON)",
+            "type": "array",
+            "description": "Advanced — publish many replies at once. Each item: { \"tweetId\": \"...\" (or \"tweetUrl\"), \"text\": \"...\", \"mediaUrls\": [\"https://...\"] }. Added on top of the single 'Reply' above.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "quoteTweet": {
+            "title": "Quote — post to quote (ID or URL)",
+            "type": "string",
+            "description": "The post you want to quote — paste its ID or full x.com URL. Leave empty if not quoting.",
+            "sectionCaption": "🔁 Posts — quote a post",
+            "sectionDescription": "Requires 'Enable Posts' (above) to be ticked. Fill these to quote one post with your own comment; leave blank to skip quoting.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "quoteUsername": {
+            "title": "Quote — author handle (optional)",
+            "type": "string",
+            "description": "Optional. The @handle of the quoted post's author. Helps build the correct quote link; the leading @ is optional.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "quoteText": {
+            "title": "Quote — your text",
+            "type": "string",
+            "description": "Your comment added on top of the quoted post above.",
+            "editor": "textarea",
+            "default": ""
+        },
+        "quoteMediaUrls": {
+            "title": "Quote — image/video URLs",
+            "type": "array",
+            "description": "Optional. Public URLs of up to 4 images/videos to attach to your quote post.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "quotes": {
+            "title": "Advanced: bulk quote posts (JSON)",
+            "type": "array",
+            "description": "Advanced — publish many quote posts at once. Each item: { \"tweetId\": \"...\" (or \"tweetUrl\"), \"quotedUsername\": \"handle\" (optional), \"text\": \"...\", \"mediaUrls\": [\"https://...\"] }. Added on top of the single 'Quote' above.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "deleteTweetIds": {
+            "title": "Delete post IDs",
+            "type": "array",
+            "description": "IDs of your own posts to delete. This is irreversible.",
+            "sectionCaption": "🗑️ Posts — delete posts",
+            "sectionDescription": "Requires 'Enable Posts' (above) to be ticked. Add the posts you want to permanently delete; leave blank to skip deleting. This cannot be undone.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "deleteTweetUrls": {
+            "title": "Delete post URLs",
+            "type": "array",
+            "description": "URLs of your own posts to delete (IDs are extracted automatically). This is irreversible.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "enableEngagement": {
+            "title": "Engagement",
+            "type": "boolean",
+            "description": "Like/unlike, retweet/undo, bookmark/remove, and follow/unfollow. Enable to use the fields below.",
+            "sectionCaption": "❤️ Engagement",
+            "sectionDescription": "HOW TO USE: tick 'Engagement' below, then fill ONLY the actions you want (like, retweet, bookmark, follow, or their reversals). Accepts post IDs or URLs, and user IDs or @handles. Leave the rest blank.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "likeTweetIds": {
+            "title": "Like — post IDs",
+            "type": "array",
+            "description": "IDs of posts to like.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "likeTweetUrls": {
+            "title": "Like — post URLs",
+            "type": "array",
+            "description": "URLs of posts to like (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "unlikeTweetIds": {
+            "title": "Unlike — post IDs",
+            "type": "array",
+            "description": "IDs of posts to unlike.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "unlikeTweetUrls": {
+            "title": "Unlike — post URLs",
+            "type": "array",
+            "description": "URLs of posts to unlike (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "retweetTweetIds": {
+            "title": "Retweet — post IDs",
+            "type": "array",
+            "description": "IDs of posts to retweet.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "retweetTweetUrls": {
+            "title": "Retweet — post URLs",
+            "type": "array",
+            "description": "URLs of posts to retweet (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "unretweetTweetIds": {
+            "title": "Undo retweet — post IDs",
+            "type": "array",
+            "description": "IDs of posts to un-retweet.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "unretweetTweetUrls": {
+            "title": "Undo retweet — post URLs",
+            "type": "array",
+            "description": "URLs of posts to un-retweet (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "bookmarkTweetIds": {
+            "title": "Bookmark — post IDs",
+            "type": "array",
+            "description": "IDs of posts to bookmark.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "bookmarkTweetUrls": {
+            "title": "Bookmark — post URLs",
+            "type": "array",
+            "description": "URLs of posts to bookmark (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "unbookmarkTweetIds": {
+            "title": "Remove bookmark — post IDs",
+            "type": "array",
+            "description": "IDs of posts to remove from bookmarks.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "unbookmarkTweetUrls": {
+            "title": "Remove bookmark — post URLs",
+            "type": "array",
+            "description": "URLs of posts to remove from bookmarks (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "followUserIds": {
+            "title": "Follow — user IDs",
+            "type": "array",
+            "description": "Numeric user IDs to follow.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "followUsernames": {
+            "title": "Follow — usernames",
+            "type": "array",
+            "description": "@handles to follow (resolved to IDs automatically). The leading @ is optional.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "unfollowUserIds": {
+            "title": "Unfollow — user IDs",
+            "type": "array",
+            "description": "Numeric user IDs to unfollow.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "unfollowUsernames": {
+            "title": "Unfollow — usernames",
+            "type": "array",
+            "description": "@handles to unfollow (resolved to IDs automatically). The leading @ is optional.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "enableProfile": {
+            "title": "Profile",
+            "type": "boolean",
+            "description": "Update your profile fields, avatar, and banner. Enable to use the fields below.",
+            "sectionCaption": "👤 Profile",
+            "sectionDescription": "HOW TO USE: tick 'Profile' below, then fill ONLY the fields you want to change. Anything left blank keeps its current value.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "profileName": {
+            "title": "Display name",
+            "type": "string",
+            "description": "New display name. Leave empty to keep the current one.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "profileBio": {
+            "title": "Bio",
+            "type": "string",
+            "description": "New bio/description. Leave empty to keep the current one.",
+            "editor": "textarea",
+            "default": ""
+        },
+        "profileLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "New location. Leave empty to keep the current one.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "profileWebsite": {
+            "title": "Website",
+            "type": "string",
+            "description": "New website URL. Leave empty to keep the current one.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "avatarUrl": {
+            "title": "Avatar image URL",
+            "type": "string",
+            "description": "Public URL of the new profile picture. Leave empty to keep the current one.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "bannerUrl": {
+            "title": "Banner image URL",
+            "type": "string",
+            "description": "Public URL of the new header/banner image. Leave empty to keep the current one.",
+            "editor": "textfield",
+            "default": ""
+        },
+
+        "enableLists": {
+            "title": "Enable Lists",
+            "type": "boolean",
+            "description": "Master switch for everything in the Lists sections (create a list, add members, remove members). Leave OFF to skip lists.",
+            "sectionCaption": "📋 Lists — create a list",
+            "sectionDescription": "HOW TO USE: 1) Tick 'Enable Lists' below. 2) Fill ONLY what you need — make a new list here, or scroll to 'Add members' / 'Remove members'. 3) Leave everything else blank.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "newListName": {
+            "title": "New list — name",
+            "type": "string",
+            "description": "Name of a single list to create. Leave empty if not creating a list.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "newListDescription": {
+            "title": "New list — description",
+            "type": "string",
+            "description": "Optional description for the new list above.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "newListPrivate": {
+            "title": "New list — private",
+            "type": "boolean",
+            "description": "If ticked, the new list above is private (only you can see it).",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "createLists": {
+            "title": "Advanced: bulk create lists (JSON)",
+            "type": "array",
+            "description": "Advanced — create many lists at once. Each item: { \"name\": \"...\", \"description\": \"...\", \"isPrivate\": true }. 'name' is required. Added on top of the single 'New list' above.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "addMembersListId": {
+            "title": "Add members — list ID",
+            "type": "string",
+            "description": "The list ID you want to add members to. Leave empty if not adding members.",
+            "sectionCaption": "➕ Lists — add members",
+            "sectionDescription": "Requires 'Enable Lists' (above) to be ticked. Fill these to add people to a list; leave blank to skip.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "addMemberUsernames": {
+            "title": "Add members — usernames",
+            "type": "array",
+            "description": "@handles to add to the list above (the leading @ is optional).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "addListMembers": {
+            "title": "Advanced: bulk add list members (JSON)",
+            "type": "array",
+            "description": "Advanced — add members to any list(s). Each item: { \"listId\": \"...\", \"userId\": \"...\" } or { \"listId\": \"...\", \"username\": \"handle\" }. Added on top of the simple fields above.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "removeMembersListId": {
+            "title": "Remove members — list ID",
+            "type": "string",
+            "description": "The list ID you want to remove members from. Leave empty if not removing members.",
+            "sectionCaption": "➖ Lists — remove members",
+            "sectionDescription": "Requires 'Enable Lists' (above) to be ticked. Fill these to remove people from a list; leave blank to skip.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "removeMemberUsernames": {
+            "title": "Remove members — usernames",
+            "type": "array",
+            "description": "@handles to remove from the list above (the leading @ is optional).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "removeListMembers": {
+            "title": "Advanced: bulk remove list members (JSON)",
+            "type": "array",
+            "description": "Advanced — remove members from any list(s). Each item: { \"listId\": \"...\", \"userId\": \"...\" } or { \"listId\": \"...\", \"username\": \"handle\" }. Added on top of the simple fields above.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+
+        "enableCommunities": {
+            "title": "Enable Communities",
+            "type": "boolean",
+            "description": "Master switch for everything in the Communities sections (post in a community, join, leave). Leave OFF to skip communities.",
+            "sectionCaption": "👥 Communities — post in a community",
+            "sectionDescription": "HOW TO USE: 1) Tick 'Enable Communities' below. 2) Fill ONLY what you need — post to a community here, or scroll to 'Join / leave'. 3) Leave everything else blank.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "communityId": {
+            "title": "Community post — community ID",
+            "type": "string",
+            "description": "The community ID you want to post in. Leave empty if not posting to a community.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "communityPostText": {
+            "title": "Community post — text",
+            "type": "string",
+            "description": "Text of a single post to publish in the community above.",
+            "editor": "textarea",
+            "default": ""
+        },
+        "communityPostMediaUrls": {
+            "title": "Community post — image/video URLs",
+            "type": "array",
+            "description": "Optional. Public URLs of up to 4 images/videos to attach to the community post above.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "communityPosts": {
+            "title": "Advanced: bulk community posts (JSON)",
+            "type": "array",
+            "description": "Advanced — publish many community posts at once. Each item: { \"communityId\": \"...\", \"text\": \"...\", \"mediaUrls\": [\"https://...\"] }. Added on top of the single 'Community post' above.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "communityReplies": {
+            "title": "Advanced: community replies (JSON)",
+            "type": "array",
+            "description": "Advanced — community replies. Each item: { \"communityId\": \"...\", \"tweetId\": \"...\" (or \"tweetUrl\"), \"text\": \"...\", \"mediaUrls\": [\"https://...\"] }.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "communityQuotes": {
+            "title": "Advanced: community quotes (JSON)",
+            "type": "array",
+            "description": "Advanced — community quote posts. Each item: { \"communityId\": \"...\", \"tweetId\": \"...\" (or \"tweetUrl\"), \"quotedUsername\": \"handle\" (optional), \"text\": \"...\" }.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "joinCommunityIds": {
+            "title": "Join community IDs",
+            "type": "array",
+            "description": "IDs of communities to join.",
+            "sectionCaption": "🚪 Communities — join / leave",
+            "sectionDescription": "Requires 'Enable Communities' (above) to be ticked. Add community IDs to join and/or leave; leave blank to skip.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "leaveCommunityIds": {
+            "title": "Leave community IDs",
+            "type": "array",
+            "description": "IDs of communities to leave.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        }
+    }
+}

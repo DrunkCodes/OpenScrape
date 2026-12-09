@@ -1,0 +1,246 @@
+{
+    "title": "Polymarket Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableMarketSearch": {
+            "title": "Market Search",
+            "type": "boolean",
+            "description": "Live search across Polymarket prediction markets — crypto prices, elections, sports, Fed decisions, culture. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Market Search",
+            "sectionDescription": "Find live prediction markets by keyword. Great for signal discovery, news monitoring, and odds tracking.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "One or more search terms, e.g. \"bitcoin\", \"fed rate\", \"super bowl\". Required when Market Search is on.",
+            "editor": "stringList",
+            "default": [
+                "bitcoin",
+                "fed rate decision",
+                "super bowl"
+            ],
+            "prefill": [
+                "bitcoin",
+                "fed rate decision",
+                "super bowl"
+            ]
+        },
+        "searchMaxResults": {
+            "title": "Max markets per query",
+            "type": "integer",
+            "description": "Maximum markets to return for each query (1–100). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "searchIncludeClosed": {
+            "title": "Include closed / resolved markets",
+            "type": "boolean",
+            "description": "When off (default), only live tradeable markets are returned. Turn on for backtests and resolved-outcome research.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full market details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType market_search, detailsFetched=true) but is enriched with outcomes, prices, volume, liquidity, and event context. Adds a little extra time per market. When off, you get fast search cards with question, prices, and volume. Every discovered market is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableMarketDetails": {
+            "title": "Market / Event Details",
+            "type": "boolean",
+            "description": "Full record for specific Polymarket markets or events by slug, condition ID, or URL.",
+            "sectionCaption": "📊 Market / Event Details",
+            "sectionDescription": "Outcomes, prices, volume, liquidity, resolution source, and event context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "marketSlugs": {
+            "title": "Market / event slugs (optional)",
+            "type": "array",
+            "description": "Polymarket slugs, e.g. \"bitcoin-above-on-february-23\", \"will-trump-win-2028\".",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "conditionIds": {
+            "title": "Condition IDs (optional)",
+            "type": "array",
+            "description": "Hex condition IDs (0x...) shared by Market Details and Live Trades. Live Trades may be left empty when Market Search is on — it then reuses the markets just discovered.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "marketUrls": {
+            "title": "Market / event URLs (optional)",
+            "type": "array",
+            "description": "Full Polymarket URLs (https://polymarket.com/event/... or /market/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "includeOrderBook": {
+            "title": "Include live order-book snapshot",
+            "type": "boolean",
+            "description": "Adds best bid/ask depth per outcome on Market Details rows. Best-effort: unavailable for closed markets, which still return full Gamma fields.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableMarketTrades": {
+            "title": "Live Market Trades",
+            "type": "boolean",
+            "description": "Recent tape per market — side, size, price, outcome, trader, timestamp. Essential for flow and whale-watch bots.",
+            "sectionCaption": "⚡ Live Market Trades",
+            "sectionDescription": "Uses the same conditionIds list as Market Details.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "tradesMaxPerMarket": {
+            "title": "Max trades per market",
+            "type": "integer",
+            "description": "Maximum recent trades to collect per market (1–200).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "enableWalletActivity": {
+            "title": "Wallet Activity",
+            "type": "boolean",
+            "description": "Full trade history per wallet — buys, sells, redeems with size, price, and market context. Score real traders, not leaderboards.",
+            "sectionCaption": "👛 Wallet Activity",
+            "sectionDescription": "Trade-by-trade ledger for the wallets listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "walletAddresses": {
+            "title": "Wallet addresses",
+            "type": "array",
+            "description": "Ethereum wallet addresses (0x...). Shared by Wallet Activity, Open Positions, and Trader Profile.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "activityMaxPerWallet": {
+            "title": "Max activity rows per wallet",
+            "type": "integer",
+            "description": "Maximum activity rows to collect per wallet (1–500).",
+            "default": 50,
+            "prefill": 50,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableWalletPositions": {
+            "title": "Wallet Open Positions",
+            "type": "boolean",
+            "description": "Live open positions per wallet — current value, average entry, unrealized PnL. Uses the same walletAddresses list.",
+            "sectionCaption": "💼 Wallet Open Positions",
+            "sectionDescription": "Current exposure snapshot per wallet.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "positionsMaxPerWallet": {
+            "title": "Max positions per wallet",
+            "type": "integer",
+            "description": "Maximum open positions to collect per wallet (1–200).",
+            "default": 50,
+            "prefill": 50,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "enableWalletProfile": {
+            "title": "Trader Profile",
+            "type": "boolean",
+            "description": "Public trader identity: pseudonym, volume, rank signals, and account context. Uses the same walletAddresses list.",
+            "sectionCaption": "👤 Trader Profile",
+            "sectionDescription": "Identity snapshot per wallet.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Polymarket URL — event, market, or trader profile page.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured market intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Polymarket URLs",
+            "type": "array",
+            "description": "Any Polymarket event, market, or profile URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "https://polymarket.com/event/bitcoin-above-on-february-23"
+            ]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom trading bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time market alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": [
+                "json",
+                "slack"
+            ],
+            "enumTitles": [
+                "JSON (full record)",
+                "Slack message"
+            ]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended for reliable results at scale.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": [
+                    "RESIDENTIAL"
+                ],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": [
+                    "RESIDENTIAL"
+                ],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

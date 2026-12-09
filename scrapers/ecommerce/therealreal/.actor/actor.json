@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "therealreal-real-time-data",
+    "title": "TheRealReal Real-Time Data",
+    "description": "Live TheRealReal luxury resale intelligence: search authenticated designer listings by keyword for price, condition, size, discount and estimated retail, plus full product details, designer inventory, designer profiles and sold comps. Streaming JSON, Slack webhooks. Free trial: 2 results.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 10000
+    }
+}

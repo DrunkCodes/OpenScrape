@@ -1,0 +1,43 @@
+{
+  "name": "yelp-real-time-data",
+  "version": "1.0.0",
+  "description": "Apify Actor for real-time Yelp business data: search, details, reviews, photos, category browse, events, and URL scraping with contact enrichment.",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "npm run start:dev",
+    "start:dev": "node ./node_modules/tsx/dist/cli.mjs src/main.ts",
+    "start:local": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts",
+    "start:local:search": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts local.search.input.json",
+    "start:local:details": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts local.details.input.json",
+    "start:local:leadgen": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts local.leadgen.input.json",
+    "start:local:reviews": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts local.reviews.input.json",
+    "start:local:photos": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts local.photos.input.json",
+    "start:local:scrape": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts local.scrape.input.json",
+    "start:local:category": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts local.category.input.json",
+    "start:local:events": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts local.events.input.json",
+    "start:local:pipeline": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts local.pipeline.input.json",
+    "start:prod": "node dist/main.js",
+    "build": "node ./node_modules/typescript/lib/tsc.js",
+    "capture:graphql-ids": "node scripts/capture-graphql-document-id.mjs",
+    "spike:hybrid": "node ./node_modules/tsx/dist/cli.mjs scripts/hybrid-spike.ts",
+    "spike:photos": "node ./node_modules/tsx/dist/cli.mjs scripts/hybrid-spike.ts --photos-only",
+    "test:e2e": "node ./node_modules/tsx/dist/cli.mjs scripts/run-e2e-features.ts",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "apify": "^3.3.2",
+    "cheerio": "^1.0.0",
+    "got-scraping": "^4.0.12",
+    "playwright": "^1.51.0",
+    "tough-cookie": "^6.0.2"
+  },
+  "devDependencies": {
+    "@apify/tsconfig": "^0.1.1",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "author": "",
+  "license": "MIT"
+}

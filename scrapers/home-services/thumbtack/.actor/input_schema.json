@@ -1,0 +1,188 @@
+{
+    "title": "Thumbtack Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableProSearch": {
+            "title": "Pro Search",
+            "type": "boolean",
+            "description": "Find US service pros and local businesses on Thumbtack by trade and city. Enabled by default. Free Apify accounts are limited to a small sample per run — upgrade to a paid plan for full, unlimited data.",
+            "sectionCaption": "🔎 Pro Search",
+            "sectionDescription": "Add one row per trade + city. Try \"handyman\" in \"Austin, TX\" or \"plumbers\" in \"San Francisco, CA\". Each row is one pro: business name, trade, services, service area, rating, review count, badges, response time, hire count, published review text and the pro's Thumbtack link.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "One row per trade + city. Add more rows to cover more trades and more markets.",
+            "editor": "schemaBased",
+            "prefill": [{ "category": "handyman", "location": "Austin, TX", "maxResults": 10 }],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "title": "Trade or service",
+                        "type": "string",
+                        "description": "What you are looking for (e.g. \"handyman\", \"house cleaning\", \"tv mounting\", \"roofers\", \"movers\", \"interior painters\"). Common trades resolve to the closest matching category automatically.",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "City",
+                        "type": "string",
+                        "description": "City and state, e.g. \"Austin, TX\", \"San Francisco, CA\", \"Brooklyn, NY\". Always include the two-letter state code.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max pros for this row",
+                        "type": "integer",
+                        "description": "Maximum pros for this row. Uses the default below when omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["category"]
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max pros per task",
+            "type": "integer",
+            "description": "Default maximum pros per search task. A row's own value overrides it. Raise this to collect more per trade + city.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxRelatedCategoriesPerTask": {
+            "title": "Related categories to widen into",
+            "type": "integer",
+            "description": "When a trade + city has fewer pros than its cap, nearby trades are checked to fill it (for example, house cleaning widens into ceiling cleaning). Set to 0 for the fastest, most literal runs.",
+            "editor": "number",
+            "default": 4,
+            "prefill": 4,
+            "minimum": 0,
+            "maximum": 15
+        },
+        "enableLeadDetails": {
+            "title": "Lead details",
+            "type": "boolean",
+            "description": "Adds the published detail fields to every pro: full description, business city, state and ZIP, business type, years founded, team size, how many reviews are published and the date of the most recent one. Adds a little extra time per pro. Pros with no extra details are still exported — you always get the complete list, never a filtered one.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Every pro stays one row. This merges the extra published details into that same row (detailsFetched = true) instead of writing a second one, so output stays complete and run length stays predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enableProDetails": {
+            "title": "Pro Details",
+            "type": "boolean",
+            "description": "Collect complete records for Thumbtack links you already have. A pro link returns that pro; a city link (e.g. https://www.thumbtack.com/tx/austin) or a city + trade link (e.g. https://www.thumbtack.com/tx/austin/handyman) expands into every pro it carries.",
+            "sectionCaption": "📍 Links you already have",
+            "sectionDescription": "Paste any Thumbtack links — pro pages, trade pages, or whole city pages — and get complete rows for everything they carry.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "proUrls": {
+            "title": "Thumbtack links",
+            "type": "array",
+            "description": "Pro links, trade links, or city links. One per entry.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "maxReviewsPerPro": {
+            "title": "Max published reviews per pro",
+            "type": "integer",
+            "description": "How many published reviews to read per pro when Reviews is enabled.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Export the reviews published on each pro's record as their own rows (featureType = review) with reviewer name, rating, date and full text. Join them back to the pro rows on proId or profileUrl.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "reviewUrls": {
+            "title": "Review links",
+            "type": "array",
+            "description": "Pro links to read published reviews from. Falls back to the Thumbtack links above when left empty.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect everything on links you paste — pro pages, trade pages, or a whole city page. Mixed lists are fine.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Use this when you already know the markets you want. Every pro found on the links is streamed to the dataset as one row.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs to collect",
+            "type": "array",
+            "description": "Thumbtack links. One per entry.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total rows for the whole run, across all tasks and features. Raise it for large jobs (e.g. 1000 or 10000). Free Apify accounts are capped to a small sample per run regardless of this value.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Free Apify accounts collect a 2-result sample per run. Upgrade to a paid plan for full, unlimited exports. Records stream to the dataset as they are collected, and to your webhook when one is set — delivery failures never stop the run.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = the full record object; slack = a Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "A US residential connection is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "US residential is on by default. Change it here only if you need a different region or your own proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

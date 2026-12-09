@@ -1,0 +1,11 @@
+{
+  "enableSearch": true,
+  "searchTasks": [{ "keyword": "plumbers", "location": "Bristol", "maxResults": 10 }],
+  "enableBusinessDetails": true,
+  "maxReviewsPerBusiness": 3,
+  "enableContactDiscovery": false,
+  "fetchEmails": false,
+  "maxItems": 10,
+  "delayBetweenRequestsMs": 800,
+  "concurrency": 4
+}

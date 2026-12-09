@@ -1,0 +1,16 @@
+{
+    "enableBoardJobs": true,
+    "boardTokens": ["airbnb"],
+    "jobKeywords": ["engineer"],
+    "jobLocation": "",
+    "jobDepartment": "",
+    "jobDatePosted": "any",
+    "jobsPerBoard": 10,
+    "searchFetchFullDetails": false,
+    "enableScrapeByUrl": false,
+    "jobUrls": [],
+    "webhookUrl": "",
+    "webhookFormat": "json",
+    "useProxy": false,
+    "outputFile": "output/local_results.json"
+}

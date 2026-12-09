@@ -1,0 +1,8 @@
+{
+  "enableSearch": true,
+  "searchTasks": [{ "keyword": "roofing", "location": "Dallas, TX", "maxResults": 10 }],
+  "country": "US",
+  "enableLeadDetails": false,
+  "maxItems": 10,
+  "useProxy": true
+}

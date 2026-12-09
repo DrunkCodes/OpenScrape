@@ -1,0 +1,529 @@
+{
+    "title": "TikTok Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableVideoKeyword": {
+            "title": "Keyword videos",
+            "type": "boolean",
+            "description": "Find videos by topic/keyword. On by default with sample keywords so you can click Start immediately.",
+            "sectionCaption": "🎬 Keyword videos",
+            "sectionDescription": "Search by topic, then optionally enrich each video and apply filters for this path only.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "videoKeywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Topics to search (e.g. cooking, gym tips, skincare).",
+            "editor": "stringList",
+            "default": ["cooking", "gym tips"],
+            "prefill": ["cooking", "gym tips"]
+        },
+        "videoMaxResults": {
+            "title": "Videos per keyword",
+            "type": "integer",
+            "description": "Maximum videos to collect per keyword (1–100).",
+            "editor": "number",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "videoKeywordFetchEngagement": {
+            "title": "Full engagement details",
+            "type": "boolean",
+            "description": "On by default for keyword videos. Adds plays, likes, comments, shares, music, duration, and cover.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "videoKeywordFetchAccountDetails": {
+            "title": "Author account details",
+            "type": "boolean",
+            "description": "Optional. Adds author followers, bio, and verified status on each keyword video row.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "videoKeywordMinPlays": {
+            "title": "Min play count",
+            "type": "integer",
+            "description": "Keep only keyword videos at or above this play count (0 = no filter).",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "videoKeywordPublishedWithin": {
+            "title": "Published within",
+            "type": "string",
+            "description": "Only keep keyword videos published in this time window.",
+            "editor": "select",
+            "enum": ["any", "7d", "30d", "90d"],
+            "enumTitles": ["Any time", "Past 7 days", "Past 30 days", "Past 90 days"],
+            "default": "any",
+            "prefill": "any"
+        },
+
+        "enableVideoUrl": {
+            "title": "Videos by URL",
+            "type": "boolean",
+            "description": "Open specific TikTok video links or IDs and save one row per video.",
+            "sectionCaption": "🔗 Videos by URL",
+            "sectionDescription": "Paste full video URLs or numeric IDs. Toggle enrichment for this path only.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "videoUrls": {
+            "title": "Video URLs",
+            "type": "array",
+            "description": "Full TikTok video links (https://www.tiktok.com/@user/video/ID).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "videoIds": {
+            "title": "Video IDs",
+            "type": "array",
+            "description": "Numeric video IDs (optional alternative to URLs).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "videoUrlFetchEngagement": {
+            "title": "Full engagement details",
+            "type": "boolean",
+            "description": "On by default. Ensures full stats are present on each URL video row.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "videoUrlFetchAccountDetails": {
+            "title": "Author account details",
+            "type": "boolean",
+            "description": "Optional. Adds author followers, bio, and verified status on each URL video row.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableVideoRelated": {
+            "title": "Related videos",
+            "type": "boolean",
+            "description": "Load related / recommended videos for seed video URLs.",
+            "sectionCaption": "✨ Related videos",
+            "sectionDescription": "Start from seed videos and collect related recommendations. Toggle enrichment for this path only.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "relatedVideoUrls": {
+            "title": "Seed video URLs",
+            "type": "array",
+            "description": "Source videos for related recommendations. Falls back to Videos by URL list if empty.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "relatedMaxResults": {
+            "title": "Related videos per seed",
+            "type": "integer",
+            "description": "Maximum related videos per seed video.",
+            "default": 16,
+            "prefill": 16,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "videoRelatedFetchEngagement": {
+            "title": "Full engagement details",
+            "type": "boolean",
+            "description": "On by default for related videos.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "videoRelatedFetchAccountDetails": {
+            "title": "Author account details",
+            "type": "boolean",
+            "description": "Optional. Adds author profile fields on each related video row.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableVideoUser": {
+            "title": "Creator video grids",
+            "type": "boolean",
+            "description": "Pull recent videos from specific creator profiles (without loading full creator rows).",
+            "sectionCaption": "👤 Creator video grids",
+            "sectionDescription": "Enter usernames to collect recent posts. For full profiles, use Creators. Toggle enrichment for this path only.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "videoUsernames": {
+            "title": "Creator usernames",
+            "type": "array",
+            "description": "Usernames without @ (e.g. charlidamelio).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "videoUserMaxResults": {
+            "title": "Videos per creator",
+            "type": "integer",
+            "description": "Maximum recent videos per creator.",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "videoUserFetchEngagement": {
+            "title": "Full engagement details",
+            "type": "boolean",
+            "description": "On by default for creator grid videos.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "videoUserFetchAccountDetails": {
+            "title": "Author account details",
+            "type": "boolean",
+            "description": "Optional. Adds author profile fields on each grid video row.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "videoUserMinPlays": {
+            "title": "Min play count",
+            "type": "integer",
+            "description": "Keep only grid videos at or above this play count (0 = no filter).",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "videoUserPublishedWithin": {
+            "title": "Published within",
+            "type": "string",
+            "description": "Only keep grid videos published in this time window.",
+            "editor": "select",
+            "enum": ["any", "7d", "30d", "90d"],
+            "enumTitles": ["Any time", "Past 7 days", "Past 30 days", "Past 90 days"],
+            "default": "any",
+            "prefill": "any"
+        },
+
+        "enableAccounts": {
+            "title": "Search or discover creators",
+            "type": "boolean",
+            "description": "Look up known creator profiles by username/URL, or discover creators by keyword. Each profile is one dataset row (followers, hearts, bio, verified, bio link).",
+            "sectionCaption": "👤 Search or discover creators",
+            "sectionDescription": "Two modes: open specific profiles, or search/discover creators by keyword then load full profile stats. Optionally fetch recent videos for each creator.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "accountMode": {
+            "title": "How to find creators",
+            "type": "string",
+            "description": "By username/URL, or discover by keyword then load each profile.",
+            "editor": "select",
+            "enum": ["url", "keyword"],
+            "enumTitles": ["By username / URL", "Search / discover by keyword"],
+            "default": "url",
+            "prefill": "url"
+        },
+        "accountUsernames": {
+            "title": "Usernames",
+            "type": "array",
+            "description": "TikTok usernames without @ (e.g. charlidamelio). Used when looking up specific profiles.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["tiktok"]
+        },
+        "accountUrls": {
+            "title": "Profile URLs",
+            "type": "array",
+            "description": "Profile links such as https://www.tiktok.com/@username",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "accountKeywords": {
+            "title": "Search / discover keywords",
+            "type": "array",
+            "description": "Discover creators matching these topics, then load full profiles.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["cooking"]
+        },
+        "accountsPerKeyword": {
+            "title": "Creators per keyword",
+            "type": "integer",
+            "description": "Maximum creators to keep from each keyword search (1–50).",
+            "default": 15,
+            "prefill": 15,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "accountFetchRecentVideos": {
+            "title": "Also fetch recent videos",
+            "type": "boolean",
+            "description": "After each profile, also collect recent posts (separate video rows).",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "accountRecentVideosMax": {
+            "title": "Recent videos per creator",
+            "type": "integer",
+            "description": "Maximum recent videos per creator when the option above is on.",
+            "default": 12,
+            "prefill": 12,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+
+
+        "enableTrends": {
+            "title": "Hashtags & Sounds",
+            "type": "boolean",
+            "description": "Collect trending hashtags and sounds, and/or specific hashtags with optional videos.",
+            "sectionCaption": "🔥 Hashtags & Sounds",
+            "sectionDescription": "Discover trending tags and sounds for your market, or look up specific hashtags. Optionally collect videos under each hashtag.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "trendsMode": {
+            "title": "Trends mode",
+            "type": "string",
+            "description": "Discover trending content, specific hashtags, or both.",
+            "editor": "select",
+            "enum": ["discover", "hashtag", "all"],
+            "enumTitles": ["Discover (trending)", "Specific hashtags", "Discover + hashtags"],
+            "default": "discover",
+            "prefill": "discover"
+        },
+        "hashtags": {
+            "title": "Hashtags",
+            "type": "array",
+            "description": "Hashtag names without # (e.g. cooking, gymtok). Used in hashtag mode.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["cooking", "fyp"]
+        },
+        "hashtagFetchVideos": {
+            "title": "Fetch videos for hashtags",
+            "type": "boolean",
+            "description": "Also collect videos under each hashtag. Off = hashtag info only.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "hashtagMaxVideos": {
+            "title": "Videos per hashtag",
+            "type": "integer",
+            "description": "Maximum videos per hashtag when video fetch is on.",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "discoverMaxHashtags": {
+            "title": "Max discover hashtags",
+            "type": "integer",
+            "description": "Maximum trending hashtags to save in discover mode.",
+            "default": 40,
+            "prefill": 40,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "discoverMaxSounds": {
+            "title": "Max discover sounds",
+            "type": "integer",
+            "description": "Maximum trending sounds to save in discover mode.",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "discoverHydrateDetails": {
+            "title": "Enrich discover hashtag details",
+            "type": "boolean",
+            "description": "Add fuller hashtag stats (views, video count, description, cover) on discover results. On by default.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+
+        "enableSuggestions": {
+            "title": "Search Suggestions",
+            "type": "boolean",
+            "description": "Collect related search phrases and demand language for your keywords.",
+            "sectionCaption": "💡 Search Suggestions",
+            "sectionDescription": "Great for content planning, SEO-style research, and expanding keyword lists.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "suggestionKeywords": {
+            "title": "Suggestion keywords",
+            "type": "array",
+            "description": "Keywords to expand. Defaults to video keywords when empty.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["gym tips"]
+        },
+        "suggestionsMaxResults": {
+            "title": "Max suggestions per keyword",
+            "type": "integer",
+            "description": "Maximum suggestion phrases per keyword.",
+            "default": 15,
+            "prefill": 15,
+            "minimum": 1,
+            "maximum": 30,
+            "editor": "number"
+        },
+
+        "enableComments": {
+            "title": "Comments",
+            "type": "boolean",
+            "description": "Collect comments via keyword video search, specific video URLs, and/or videos found earlier in this run. One comment = one dataset row.",
+            "sectionCaption": "💬 Comments",
+            "sectionDescription": "Three ways to pick videos: search by keyword, paste URLs, or reuse videos collected earlier in this run. Then set how many comments per video and optional like filters.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "commentKeywords": {
+            "title": "Find videos by keyword",
+            "type": "array",
+            "description": "Search TikTok for videos matching these topics, then load comments on the top results. Leave empty to use only URLs or run-collected videos.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["cooking"]
+        },
+        "commentSearchMaxVideos": {
+            "title": "Videos per keyword (for comments)",
+            "type": "integer",
+            "description": "How many videos to take from each comment keyword search (1–50).",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "commentsMaxResults": {
+            "title": "Max comments per video",
+            "type": "integer",
+            "description": "Maximum comments to save per video.",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "commentMinDiggs": {
+            "title": "Min comment likes",
+            "type": "integer",
+            "description": "Keep only comments with at least this many likes (0 = no filter).",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "commentVideoUrls": {
+            "title": "Video URLs for comments",
+            "type": "array",
+            "description": "Optional. Full TikTok video URLs to load comments for (in addition to keyword search).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "commentVideoIds": {
+            "title": "Video IDs for comments",
+            "type": "array",
+            "description": "Optional. Numeric video IDs (alternative to URLs).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "commentsFromSearchResults": {
+            "title": "Also comment on run-collected videos",
+            "type": "boolean",
+            "description": "After keyword / URL / hashtag video collection in this run, also load comments for those videos (up to the cap below).",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "commentsFromSearchMaxVideos": {
+            "title": "Max run videos for comments",
+            "type": "integer",
+            "description": "How many videos collected earlier in this run get comments (1–50).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any TikTok video, profile, or hashtag URL — the Actor detects the type automatically.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Fast path when you already have links. Mixed URL lists are supported.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs to scrape",
+            "type": "array",
+            "description": "TikTok video, @profile, or /tag/ hashtag URLs.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run’s dataset as it is collected — this webhook is an additional real-time push (CRM, Slack, Zapier, Make, custom API).",
+            "sectionCaption": "⚙️ Output & delivery",
+            "sectionDescription": "Records stream to the dataset as they are collected. Volume is controlled by the limits inside each feature section (videos per keyword, comments per video, etc.). Optional webhook POSTs each record in real time.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = short Slack-friendly message.",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"],
+            "default": "json",
+            "prefill": "json"
+        },
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Attach extended source fragments on each record. Larger output — for advanced users only.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        }
+    }
+}

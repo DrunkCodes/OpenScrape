@@ -1,0 +1,157 @@
+{
+    "title": "Product Hunt Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableTopLaunches": {
+            "title": "Top Launches",
+            "type": "boolean",
+            "description": "Collect the launches currently featured on Product Hunt. Enabled by default.",
+            "sectionCaption": "🚀 Top Launches",
+            "sectionDescription": "Collect today's featured launches from the Product Hunt front page.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "topLaunchesMaxResults": {
+            "title": "Max results",
+            "type": "integer",
+            "description": "Maximum launches to collect from the featured feed.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500
+        },
+
+        "enableSearch": {
+            "title": "Keyword Search",
+            "type": "boolean",
+            "description": "Find launches matching your keywords (e.g. \"ai agent\", \"fintech\", \"notion template\").",
+            "sectionCaption": "🔎 Keyword Search",
+            "sectionDescription": "Collect launches whose name or tagline matches your keywords. Keywords run in parallel.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One keyword or phrase per row — e.g. \"ai agent\", \"crm\", \"bitcoin\".",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum matching launches to collect per keyword. Matching is applied during collection, so results are best-effort for rare terms.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500
+        },
+
+        "enableCategoryBrowse": {
+            "title": "Category Browse",
+            "type": "boolean",
+            "description": "Browse launches by Product Hunt topic/category (e.g. Artificial Intelligence, Fintech, Developer Tools).",
+            "sectionCaption": "🗂️ Category Browse",
+            "sectionDescription": "Collect recent launches from Product Hunt categories. Categories run in parallel.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "categories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "Product Hunt category names, one per row — e.g. \"Artificial Intelligence\", \"Fintech\", \"Developer Tools\", \"Marketing\", \"SaaS\".",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "categoryMaxResults": {
+            "title": "Max results per category",
+            "type": "integer",
+            "description": "Maximum launches to collect per category.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500
+        },
+
+        "enableProductUrls": {
+            "title": "Product URLs",
+            "type": "boolean",
+            "description": "Collect full details for specific Product Hunt product pages you already have.",
+            "sectionCaption": "🔗 Product URLs",
+            "sectionDescription": "Paste launch page URLs to collect full details for them directly — alone or combined with any other mode.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "productUrls": {
+            "title": "Product page URLs",
+            "type": "array",
+            "description": "Product Hunt product or post URLs, one per row — e.g. https://www.producthunt.com/products/example-app",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "enableProductDetails": {
+            "title": "Full product details",
+            "type": "boolean",
+            "description": "Enrich every launch with the full detail set: description, topics, upvotes, comments, maker info, website, rating, media. Adds a little extra time per launch.",
+            "sectionCaption": "🧩 Data enrichment",
+            "sectionDescription": "Enrichment is additive — it never filters. Every collected launch is exported, with or without extra details.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Add lead contact details to each launch when they are available: maker name and profile, company website, emails, phone, and social profiles. Every launch is exported even when no lead details are found — this option never filters results.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, n8n, Google Sheets).",
+            "sectionCaption": "📡 Webhooks & connection",
+            "sectionDescription": "Deliver each record to your stack the moment it is collected.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

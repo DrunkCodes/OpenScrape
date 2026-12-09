@@ -1,0 +1,203 @@
+{
+  "title": "Wayfair Real-Time Data",
+  "description": "Scrape rich product data from Wayfair including search, details, reviews, deals, categories, and media.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "country": {
+      "title": "Marketplace country",
+      "description": "Select the Wayfair marketplace to scrape (US, CA, or GB).",
+      "type": "string",
+      "sectionCaption": "🌍 Marketplace",
+      "default": "US",
+      "editor": "select",
+      "enum": ["US", "CA", "GB"],
+      "enumTitles": ["United States (wayfair.com)", "Canada", "United Kingdom"]
+    },
+    "enableProductSearch": {
+      "title": "Product Search",
+      "description": "Enable product search by keywords.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox",
+      "sectionCaption": "🔍 Product Search"
+    },
+    "searchKeywords": {
+      "title": "Search keywords",
+      "description": "Keywords to search for on Wayfair.",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": ["sofa"],
+      "default": ["sofa"]
+    },
+    "searchMaxResultsPerKeyword": {
+      "title": "Max results per keyword",
+      "description": "Maximum number of results to return per search keyword.",
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "searchMaxPages": {
+      "title": "Max pages per keyword",
+      "description": "Maximum number of search result pages to scrape per keyword.",
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "searchSort": {
+      "title": "Sort order",
+      "description": "How to sort the search results.",
+      "type": "string",
+      "default": "relevance",
+      "editor": "select",
+      "enum": ["relevance", "price-low", "price-high", "rating", "newest"],
+      "enumTitles": ["Relevance", "Price: Low to High", "Price: High to Low", "Customer Rating", "Newest"]
+    },
+    "searchIncludeProductDetails": {
+      "title": "Also fetch full product details",
+      "description": "After searching, automatically fetch rich details (specs, variants, dimensions, etc.) for the products found in the search results. This is the recommended way to get complete data from a search.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "enableProductDetails": {
+      "title": "Product Details (rich specs)",
+      "description": "Fetch full details using the SKUs/URLs you provide below. For best results when searching, use the 'Also fetch full product details' option inside the Product Search section instead.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "sectionCaption": "📦 Product Details"
+    },
+    "productSkus": {
+      "title": "Product SKUs (e.g. w100719015)",
+      "description": "List of Wayfair SKUs to scrape details for.",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": ["w100719015"],
+      "default": ["w100719015"]
+    },
+    "productUrls": {
+      "title": "Product URLs",
+      "description": "Direct product page URLs to scrape.",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": ["https://www.wayfair.com/furniture/pdp/latitude-run-kami-convertible-chaise-bed-bench-for-yoga-massage-2-in-1-ottoman-with-yoga-lounge-chair-w100719015.html"],
+      "default": ["https://www.wayfair.com/furniture/pdp/latitude-run-kami-convertible-chaise-bed-bench-for-yoga-massage-2-in-1-ottoman-with-yoga-lounge-chair-w100719015.html"]
+    },
+    "includeVariants": { "title": "Include variants", "description": "Include product variants in details.", "type": "boolean", "default": true, "editor": "checkbox" },
+    "includeSpecs": { "title": "Include rich specs & dimensions", "description": "Include detailed specifications and dimensions.", "type": "boolean", "default": true, "editor": "checkbox" },
+    "enableProductReviews": {
+      "title": "Product Reviews",
+      "description": "Enable extraction of product reviews.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "sectionCaption": "⭐ Product Reviews"
+    },
+    "reviewsSkus": { "title": "Review SKUs", "description": "SKUs to fetch reviews for.", "type": "array", "editor": "stringList", "prefill": ["w100719015"], "default": ["w100719015"] },
+    "reviewsMaxPerProduct": {
+      "title": "Max reviews per product",
+      "description": "Maximum number of reviews to scrape per product.",
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "enableDeals": {
+      "title": "Deals & Sales",
+      "description": "Enable scraping of deals and sales pages.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "sectionCaption": "🏷️ Deals & Sales"
+    },
+    "dealsMaxProducts": {
+      "title": "Max deals",
+      "description": "Maximum number of deal products to return.",
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "dealsMinDiscountPercent": {
+      "title": "Minimum discount %",
+      "description": "Only include deals with at least this discount percentage.",
+      "type": "integer",
+      "default": 0
+    },
+    "enableCategoryBrowse": {
+      "title": "Category Browse / Best Sellers",
+      "description": "Enable category browsing and best sellers scraping.",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "sectionCaption": "📂 Category Browse"
+    },
+    "categoryUrls": {
+      "title": "Category URLs",
+      "description": "URLs of categories or best-seller pages to browse.",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": ["https://www.wayfair.com/furniture/cat/furniture-c45974.html"],
+      "default": ["https://www.wayfair.com/furniture/cat/furniture-c45974.html"]
+    },
+    "categoryMaxProducts": {
+      "title": "Max products per category",
+      "description": "Maximum number of products to scrape per category URL.",
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "enableScrapeByUrl": {
+      "title": "Scrape By URL",
+      "description": "Enable scraping any Wayfair URL (auto-detects page type).",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "sectionCaption": "🔗 Scrape By URL"
+    },
+    "scrapeUrls": {
+      "title": "Wayfair URLs",
+      "description": "List of Wayfair URLs to scrape (any page type).",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": ["https://www.wayfair.com/furniture/pdp/latitude-run-kami-convertible-chaise-bed-bench-for-yoga-massage-2-in-1-ottoman-with-yoga-lounge-chair-w100719015.html"],
+      "default": ["https://www.wayfair.com/furniture/pdp/latitude-run-kami-convertible-chaise-bed-bench-for-yoga-massage-2-in-1-ottoman-with-yoga-lounge-chair-w100719015.html"]
+    },
+    "scrapeMaxPages": {
+      "title": "Max pages for list URLs",
+      "description": "How many pages to follow for paginated list pages (search/category).",
+      "type": "integer",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "enableProductMedia": {
+      "title": "Product Media",
+      "description": "Enable rich product media extraction (images, customer photos, videos).",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox",
+      "sectionCaption": "🖼️ Product Media"
+    },
+    "mediaSkus": {
+      "title": "Media SKUs",
+      "description": "SKUs to extract rich media for.",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": ["w100719015"],
+      "default": ["w100719015"]
+    },
+    "proxyConfiguration": {
+      "title": "Proxy settings",
+      "description": "Configure proxy for scraping (recommended to use residential proxies).",
+      "type": "object",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"], "apifyProxyCountry": "US" },
+      "sectionCaption": "🌐 Connection"
+    }
+  }
+}

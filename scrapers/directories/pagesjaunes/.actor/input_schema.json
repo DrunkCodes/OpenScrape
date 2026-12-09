@@ -1,0 +1,203 @@
+{
+    "title": "PagesJaunes Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Professional / business search",
+            "type": "boolean",
+            "description": "Search the PagesJaunes directory by activity and location. Enabled by default.",
+            "sectionCaption": "🔎 Professional & business search",
+            "sectionDescription": "Run multiple activity + location pairs in one run. Each row includes name, address, rating, review counts, and website when listed. Enable lead details below for phones, emails, and legal info.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Primary input. Add one row per search: pair an activity (e.g. \"plombier\", \"restaurant\", \"dentiste\") with a French location (e.g. \"Paris 75015\", \"Lyon\", \"Bordeaux 33000\").",
+            "editor": "schemaBased",
+            "prefill": [
+                { "activity": "plombier", "location": "Paris 75015", "maxResults": 10 },
+                { "activity": "restaurant", "location": "Lyon 69002", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "activity": {
+                        "title": "Activity / trade",
+                        "type": "string",
+                        "description": "What the business does, in French works best (e.g. \"plombier\", \"restaurant\", \"coiffeur\", \"garage automobile\", \"avocat\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "French city, ideally with postcode or department for precision (e.g. \"Paris 75015\", \"Lyon 69003\", \"Marseille 13008\").",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max businesses",
+                        "type": "integer",
+                        "description": "Maximum businesses for this task. Uses the global default below if omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["location"]
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max businesses per task",
+            "type": "integer",
+            "description": "Default maximum businesses per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxPagesPerTask": {
+            "title": "Max pages per task",
+            "type": "integer",
+            "description": "Optional safety cap on pages per task (20 businesses per page). Leave empty to keep going until this task's businesses are all collected or the directory's last page is reached.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 50
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch full profile records for specific business ids or URLs.",
+            "sectionCaption": "📋 Listing details",
+            "sectionDescription": "Provide numeric listing ids (e.g. 64391412) or full profile URLs. Each row includes phone, hours, payments, geo, legal info, and reviews when available.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs",
+            "type": "array",
+            "description": "Numeric listing ids (one per line). Find them in any profile URL after /pros/.",
+            "editor": "stringList",
+            "default": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs",
+            "type": "array",
+            "description": "Full PagesJaunes profile URLs (one per line).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect directly from listing or profile URLs instead of searching.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste any PagesJaunes listing page URL (collects every business on that page) or profile URL (one full record).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "PagesJaunes listing or profile URLs (one per line).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableLeadDetails": {
+            "title": "Lead details",
+            "type": "boolean",
+            "description": "Enrich every business with lead details (phone, website, emails, socials, opening hours, geo, SIRET/SIREN, legal form) when publicly available. Every business is still exported even when no details are found — adds a little extra time per business.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Adds phone, website, email(s), social profiles, opening hours, coordinates, and legal identifiers where publicly available. This ENRICHES rows — it never filters them, so output count stays predictable and pricing stays predictable. Applies to every business in the run.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Collect public customer reviews for businesses requested via Listing Details.",
+            "sectionCaption": "⭐ Reviews",
+            "sectionDescription": "One row per review, linked to its business via proId. Requires Listing Details to be enabled.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "maxReviewsPerBusiness": {
+            "title": "Max reviews per business",
+            "type": "integer",
+            "description": "Cap on reviews collected per business (1–20).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 20
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+). Note: the run also respects your max total charge for this run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many detail lookups to run in parallel (1–8). Higher is faster; 3 is a good default.",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 8
+        },
+        "delayBetweenRequestsMs": {
+            "title": "Delay between requests (ms)",
+            "type": "integer",
+            "description": "Polite pacing between directory fetches (0–5000 ms). Higher values are slower but gentler.",
+            "editor": "number",
+            "default": 250,
+            "prefill": 250,
+            "minimum": 0,
+            "maximum": 5000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (FR) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential FR proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "FR"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "FR"
+            }
+        }
+    },
+    "required": []
+}

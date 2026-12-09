@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "tiktok-real-time-data",
+    "title": "TikTok Real-Time Data",
+    "description": "Collect live TikTok videos, creators, hashtags, sounds, suggestions, and comments as structured JSON. Engagement details on by default. Results stream to your dataset; optional real-time webhook. Prefilled keywords — click Start.",
+    "version": "1.2",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 1024,
+        "timeoutSecs": 1800
+    }
+}

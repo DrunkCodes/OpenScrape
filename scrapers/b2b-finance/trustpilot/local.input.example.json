@@ -1,0 +1,10 @@
+{
+  "enableCompanySearch": true,
+  "searchTasks": [
+    { "query": "airbnb", "maxResults": 10 }
+  ],
+  "searchMaxResults": 10,
+  "enableCompanyDetails": true,
+  "maxItems": 10,
+  "useProxy": true
+}

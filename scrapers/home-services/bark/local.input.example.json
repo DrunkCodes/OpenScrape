@@ -1,0 +1,8 @@
+{
+    "enableSearch": true,
+    "searchTasks": [
+        { "category": "Accountants", "location": "New York, NY", "maxResults": 10 }
+    ],
+    "enableLeadDetails": false,
+    "concurrency": 2
+}

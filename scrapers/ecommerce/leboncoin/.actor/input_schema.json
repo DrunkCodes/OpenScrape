@@ -1,0 +1,242 @@
+{
+    "title": "Leboncoin Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search across Leboncoin — vehicles, real estate, fashion, electronics, home & garden, and more. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live French classifieds by keyword, category, location, and price. Every discovered ad is saved — never filtered out.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms, e.g. \"carhartt\", \"vintage levis 501\", \"patagonia fleece\", \"renault clio\". French queries return the deepest inventory. Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt", "vintage levis 501", "patagonia fleece"],
+            "prefill": ["carhartt", "vintage levis 501", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum ads to return for each keyword (1–350). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 350,
+            "editor": "number"
+        },
+        "searchCategoryId": {
+            "title": "Category ID (optional)",
+            "type": "string",
+            "description": "Restrict a search to one Leboncoin category. Leave empty for all categories.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "1", "2", "3", "4", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71"],
+            "enumTitles": ["Any category", "Emploi", "Véhicules → Voitures", "Véhicules → Motos", "Véhicules → Caravaning", "Véhicules → Utilitaires", "Véhicules → Équipement auto", "Véhicules → Équipement moto", "Véhicules → Nautisme", "Locations", "Ventes immobilières", "Colocations", "Terrains", "Bureaux & commerces", "Mode & bijoux → Vêtements", "Mode & bijoux → Chaussures", "Mode & bijoux → Accessoires", "Mode & bijoux → Montres & bijoux", "Mode & bijoux → Équipement bébé", "Mode & bijoux → Vêtements bébé", "Maison → Meubles", "Maison → Électroménager", "Maison → Arts de la table", "Maison → Décoration", "Maison → Linge de maison", "Maison → Bricolage", "Maison → Jardin", "Maison → Vêtements maison", "Multimédia → Téléphonie", "Multimédia → Image & son", "Multimédia → Informatique", "Multimédia → Jeux vidéo & consoles", "Multimédia → Photo & vidéo", "Loisirs → DVD / Films", "Loisirs → CD / Musique", "Loisirs → Livres", "Loisirs → Animaux", "Loisirs → Vélos", "Loisirs → Sports & hobbys", "Loisirs → Jeux & jouets", "Loisirs → Vintage & passe-temps", "Matériel professionnel → Matériel agricole", "Matériel professionnel → BTP & chantier", "Matériel professionnel → Restauration", "Matériel professionnel → Équipement médical", "Matériel professionnel → Fournitures", "Services → Prestations de services", "Services → Billetterie", "Services → Événements", "Services → Cours particuliers", "Vacances → Locations & gîtes", "Vacances → Chambres d'hôtes", "Vacances → Campings", "Vacances → Hôtels", "Vacances → Hébergements insolites", "Autres", "Antiquités & art", "Autres → Accessoires & pièces bébé", "Autres → Puériculture", "Autres → Édition & art", "Autres → Matériel médical", "Vêtements bébé (legacy)", "Équipement bébé (legacy)", "Animaux (legacy)", "Passions (legacy)"]
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results. \"Newest first\" is ideal for deal alerts on fresh inventory.",
+            "default": "date",
+            "prefill": "date",
+            "editor": "select",
+            "enum": ["relevance", "date", "price_asc", "price_desc"],
+            "enumTitles": ["Relevance", "Newest first", "Price: Low to High", "Price: High to Low"]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum ad price in EUR.",
+            "minimum": 0,
+            "maximum": 10000000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum ad price — pair with \"Newest first\" sort to catch underpriced steals fast.",
+            "minimum": 0,
+            "maximum": 10000000,
+            "editor": "number"
+        },
+        "searchDepartmentCode": {
+            "title": "Department code (optional)",
+            "type": "string",
+            "description": "French department (département) code, e.g. 75 for Paris, 69 for Rhône, 33 for Gironde.",
+            "default": "",
+            "prefill": "",
+            "editor": "textfield"
+        },
+        "searchOwnerType": {
+            "title": "Seller type (optional)",
+            "type": "string",
+            "description": "Restrict results to private sellers or professional businesses.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "private", "pro"],
+            "enumTitles": ["All sellers", "Private only", "Professional only"]
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full ad details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType listing_search, detailsFetched=true) but is enriched with the full description, category attributes, seller identity, and favorites count. Adds a little extra time per record to enrich full details. When off, you get fast search cards with price, title, images, seller, and location. Every discovered item is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific Leboncoin ads by URL or ad ID.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, all category attributes (brand, mileage, surface…), seller identity, location, and favorites.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Ad IDs (optional)",
+            "type": "array",
+            "description": "Numeric Leboncoin ad IDs, e.g. 3261759281.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Ad URLs (optional)",
+            "type": "array",
+            "description": "Full Leboncoin ad URLs (https://www.leboncoin.fr/ad/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableStoreInventory": {
+            "title": "Store Inventory",
+            "type": "boolean",
+            "description": "Collect the full live inventory of any professional store or dealership — track competitor stock, prices, and new arrivals.",
+            "sectionCaption": "🏬 Store Inventory",
+            "sectionDescription": "Paginated inventory for the Leboncoin stores listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "storeUrls": {
+            "title": "Store URLs / IDs",
+            "type": "array",
+            "description": "Leboncoin boutique URLs (https://www.leboncoin.fr/boutique/<id>/<slug>.htm) or numeric store IDs (e.g. 85343). Shared by Store Inventory and Seller Profile.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "storeMaxListings": {
+            "title": "Max ads per store",
+            "type": "integer",
+            "description": "Maximum ads to collect per store (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract seller identity and stats: name, type (private/pro), SIREN registration, store address, opening hours, description, Google-rating aggregates for professional stores, and profile picture.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same storeUrls list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Leboncoin URL — search results, single ad, store page, or category listing.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured classifieds intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Leboncoin URLs",
+            "type": "array",
+            "description": "Any Leboncoin search, ad, store, or category URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.leboncoin.fr/recherche?text=carhartt"]
+        },
+        "enablePriceHistory": {
+            "title": "Price History",
+            "type": "boolean",
+            "description": "Recheck a saved watchlist of ads and emit one price_changed row per ad — price drops, raises, or a delisted flag. Ideal for scheduled runs that track a watchlist over time.",
+            "sectionCaption": "💲 Price History",
+            "sectionDescription": "Save rows from earlier runs (ad_id + current_price) and feed them back here as your watchlist.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "watchlist": {
+            "title": "Watchlist (JSON objects)",
+            "type": "array",
+            "description": "Objects with adId and lastPrice, e.g. {\"adId\": \"3261759281\", \"lastPrice\": 59}. Paste ad_id/current_price pairs saved from earlier runs. When lastPrice is set, each price_changed row carries price_change and price_change_percent.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "watchlistIds": {
+            "title": "Watchlist ad IDs (no baseline)",
+            "type": "array",
+            "description": "Numeric ad IDs to recheck without a saved price baseline — rows will report the current price and delisted state.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time deal alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. US residential routing is pre-configured and delivers the most reliable results.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

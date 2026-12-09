@@ -1,0 +1,162 @@
+{
+    "title": "Tripadvisor Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingDiscovery": {
+            "title": "Listing Discovery",
+            "type": "boolean",
+            "description": "Discover restaurants, hotels and attractions by market. Enabled by default.",
+            "sectionCaption": "🏪 Listing Discovery",
+            "sectionDescription": "Pick a category and a market (city name, Tripadvisor geo ID or listing URL). Add as many rows as you like — each row is one market and category, and results stream to your dataset as they are collected.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "listingTasks": {
+            "title": "Markets",
+            "type": "array",
+            "description": "One row per category + market. Location accepts a common city name (e.g. \"New York\", \"London\"), a numeric Tripadvisor geo ID, or a full Tripadvisor market link.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "category": "restaurant", "location": "New York", "maxItems": 50 },
+                { "category": "hotel", "location": "Las Vegas", "maxItems": 30 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "title": "Category",
+                        "type": "string",
+                        "description": "Type of business to discover.",
+                        "enum": ["restaurant", "hotel", "attraction"],
+                        "enumTitles": ["Restaurants", "Hotels", "Attractions"],
+                        "editor": "select",
+                        "default": "restaurant"
+                    },
+                    "location": {
+                        "title": "Market",
+                        "type": "string",
+                        "description": "City name, Tripadvisor geo ID (e.g. 60763), or a full Tripadvisor market link.",
+                        "editor": "textfield"
+                    },
+                    "maxItems": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum businesses for this market. Uses the global Max items value if omitted. NOTE: on the Apify free plan each market is capped to a small sample; paid plans get the full value. See the README 'Free plan & paid plans' section.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["category", "location"]
+            }
+        },
+        "maxPagesPerTask": {
+            "title": "Max pages per market",
+            "type": "integer",
+            "description": "How deep to go per market, as a safety ceiling for very large runs.",
+            "editor": "number",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "enrichListings": {
+            "title": "Lead details",
+            "type": "boolean",
+            "description": "Collect the full profile for every business found — address details, coordinates, rating, description and contact details (phone, website, email where the business has one). Every business is always included; a field stays empty when a business does not have that detail. Turn off for a faster, lighter run with business names and links only.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+
+        "enablePlaceDetails": {
+            "title": "Place Details",
+            "type": "boolean",
+            "description": "Extract a complete structured profile for specific Tripadvisor business links.",
+            "sectionCaption": "📍 Place Details",
+            "sectionDescription": "Already have a list of Tripadvisor pages? Paste them here to enrich each one with contact details, ratings and location data.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "placeUrls": {
+            "title": "Business links",
+            "type": "array",
+            "description": "Tripadvisor restaurant, hotel or attraction links.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Extract reviews (author, rating, date, trip type, text) from specific Tripadvisor business links.",
+            "sectionCaption": "⭐ Reviews",
+            "sectionDescription": "Each review is written as its own dataset row linked to the business, so you can analyse sentiment, track competitors or feed review data into an LLM.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "reviewUrls": {
+            "title": "Business links for reviews",
+            "type": "array",
+            "description": "Tripadvisor business links to collect reviews from.",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxReviewsPerPlace": {
+            "title": "Max reviews per business",
+            "type": "integer",
+            "description": "Maximum number of reviews to collect from each URL.",
+            "editor": "number",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1
+        },
+
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on dataset rows for this run across all features. Set it high for large runs. NOTE: on the Apify free plan this Actor is limited to a small sample of 2 results per run; upgrade to a paid Apify plan for full, unlimited output. See the README 'Free plan & paid plans' section.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Global output limits and optional real-time delivery to your own systems.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 1000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable Tripadvisor collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

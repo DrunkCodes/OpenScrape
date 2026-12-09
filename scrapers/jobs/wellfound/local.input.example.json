@@ -1,0 +1,17 @@
+{
+    "enableCompanies": true,
+    "companyKeywords": ["AI"],
+    "feedMaxCompanies": 10,
+    "enableJobs": true,
+    "jobKeywords": ["engineering"],
+    "feedMaxJobs": 10,
+    "feedRemoteOnly": false,
+    "enablePeopleProfiles": false,
+    "peopleUrls": [],
+    "enableLeadDetails": true,
+    "webhookUrl": "",
+    "webhookFormat": "json",
+
+    "useProxy": true,
+    "outputFile": "output/local_results.json"
+}

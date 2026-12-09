@@ -1,0 +1,10 @@
+{
+    "enableSearch": true,
+    "searchTasks": [
+        { "keyword": "plumbers", "location": "Sydney, NSW", "maxResults": 10 }
+    ],
+    "enableProfileDetails": false,
+    "enableReviews": false,
+    "maxReviewsPerBusiness": 10,
+    "searchMaxPages": 1
+}

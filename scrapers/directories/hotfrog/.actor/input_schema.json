@@ -1,0 +1,199 @@
+{
+    "title": "Hotfrog Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Business search",
+            "type": "boolean",
+            "description": "Search the Hotfrog directory by keyword and location. Enabled by default.",
+            "sectionCaption": "🔎 Search terms & locations",
+            "sectionDescription": "Run multiple keyword + location pairs in one run. Each row includes name, address, phone, and categories when listed. Enable lead details below for full profile enrichment.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Primary input. Add one row per search: pair a keyword with a city + state (or US for a national search). Use the Simple search section below only if you prefer one keyword across several cities.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "keyword": "plumbers", "location": "Austin, TX", "maxResults": 10 },
+                { "keyword": "roofing", "location": "Dallas, TX", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "title": "Keyword / category",
+                        "type": "string",
+                        "description": "Business keyword or category (e.g. \"plumbers\", \"roofing\", \"restaurants\", \"dentists\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "US city with state (e.g. \"Austin, TX\", \"New York, NY\") or \"US\" for a national search. The state is required for city searches.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max businesses",
+                        "type": "integer",
+                        "description": "Maximum businesses for this task. Uses the global default below if omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["location"]
+            }
+        },
+        "maxPagesPerTask": {
+            "title": "Max pages per task",
+            "type": "integer",
+            "description": "Maximum depth to paginate each search (safety cap for very large runs).",
+            "editor": "number",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "enableSimpleSearch": {
+            "title": "Enable simple search",
+            "type": "boolean",
+            "description": "Turn on to search with one keyword and a list of cities instead of the task table. Ignored while off.",
+            "sectionCaption": "⚡ Simple search (alternative to the task table)",
+            "sectionDescription": "Prefer a quicker setup? Turn this ON, leave the task table above empty, and fill the two fields below: ONE keyword and one or more cities. If the task table has any rows, it takes priority and this section is ignored. Off by default.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "simpleKeyword": {
+            "title": "Keyword",
+            "type": "string",
+            "description": "One keyword for this simple search (e.g. \"plumbers\", \"roofing\"). Only used when Simple search is enabled.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "simpleLocations": {
+            "title": "Cities",
+            "type": "string",
+            "description": "One or more US cities with state, separated by semicolons (e.g. \"Austin, TX; Dallas, TX; Houston, TX\"), or \"US\" for a national search. Only used when Simple search is enabled.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "maxResultsPerTask": {
+            "title": "Default max businesses per task",
+            "type": "integer",
+            "description": "Default maximum businesses per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "country": {
+            "title": "Market country",
+            "type": "string",
+            "description": "Which Hotfrog market to search. US by default; UK, CA, and AU are supported.",
+            "editor": "select",
+            "default": "US",
+            "prefill": "US",
+            "enum": ["US", "UK", "CA", "AU"],
+            "enumTitles": ["United States", "United Kingdom", "Canada", "Australia"]
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Scrape specific Hotfrog business profile URLs instead of searching.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste Hotfrog business profile URLs directly — same output as search, enriched when lead details are enabled.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Profile URLs",
+            "type": "array",
+            "description": "Hotfrog business profile URLs to scrape (one per line).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Enrich every business with its full profile (verified phone, address, description, tags, website and email when publicly listed). Every business is still exported even when no details are found — adds a little extra time per business.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Adds full profile data where publicly available. This ENRICHES rows — it never filters them, so output count stays predictable and pricing stays predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+). Note: the run also respects your max total charge for this run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many detail lookups to run in parallel (1–8). Higher is faster; 4 is a good default.",
+            "editor": "number",
+            "default": 4,
+            "prefill": 4,
+            "minimum": 1,
+            "maximum": 8
+        },
+        "delayBetweenRequestsMs": {
+            "title": "Delay between requests (ms)",
+            "type": "integer",
+            "description": "Polite pacing between directory fetches (0–5000 ms). Higher values are slower but gentler.",
+            "editor": "number",
+            "default": 1200,
+            "prefill": 1200,
+            "minimum": 0,
+            "maximum": 5000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time record delivery. Free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

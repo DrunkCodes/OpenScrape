@@ -1,0 +1,217 @@
+{
+    "title": "JobServe Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Market region",
+            "type": "string",
+            "description": "JobServe market to search. Affects listings and the recommended proxy country.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the JobServe market for this run.",
+            "editor": "select",
+            "default": "GB",
+            "prefill": "GB",
+            "enum": ["GB", "US"],
+            "enumTitles": ["United Kingdom", "United States"]
+        },
+        "enableJobSearch": {
+            "title": "Job Search",
+            "type": "boolean",
+            "description": "Live keyword search across JobServe — IT, engineering, finance, sales and more. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Job Search",
+            "sectionDescription": "Find live jobs by keyword, title, location, job type, and posting age. Great for sourcing candidates, tracking hiring demand, and salary benchmarking.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "jobKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms, e.g. \"python developer\", \"data engineer\", \"project manager\". Required when Job Search is on (unless Job title is set).",
+            "editor": "stringList",
+            "default": ["python developer", "data engineer"],
+            "prefill": ["python developer", "data engineer"]
+        },
+        "jobTitle": {
+            "title": "Job title filter (optional)",
+            "type": "string",
+            "description": "Narrow results to a specific title, e.g. \"Senior Java Developer\".",
+            "default": "",
+            "editor": "textfield"
+        },
+        "jobLocation": {
+            "title": "Location (optional)",
+            "type": "string",
+            "description": "City or region, e.g. \"London\", \"Manchester\", \"New York\". Leave empty to search nationwide.",
+            "default": "London",
+            "prefill": "London",
+            "editor": "textfield"
+        },
+        "jobType": {
+            "title": "Job type",
+            "type": "string",
+            "description": "Filter by contract type.",
+            "default": "any",
+            "prefill": "any",
+            "editor": "select",
+            "enum": ["any", "permanent", "contract"],
+            "enumTitles": ["Any", "Permanent", "Contract"]
+        },
+        "jobDaysBack": {
+            "title": "Posted within",
+            "type": "string",
+            "description": "Only include jobs posted within this window.",
+            "default": "7",
+            "prefill": "7",
+            "editor": "select",
+            "enum": ["1", "2", "3", "7"],
+            "enumTitles": ["Last 1 day", "Last 2 days", "Last 3 days", "Last 7 days"]
+        },
+        "radiusMiles": {
+            "title": "Search radius (miles)",
+            "type": "integer",
+            "description": "Distance around the location (1–100). Snapped to the closest option the site offers. Ignored without a location.",
+            "default": 50,
+            "prefill": 50,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "remoteOnly": {
+            "title": "Remote working only",
+            "type": "boolean",
+            "description": "Only include jobs flagged with remote working.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "jobsPerQuery": {
+            "title": "Max jobs per keyword",
+            "type": "integer",
+            "description": "Maximum jobs to return for each keyword (1–200). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "fetchJobDetails": {
+            "title": "Enrich with full job details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (detailsFetched=true) but is enriched with the full job description and posting details. Adds a little extra time per job. When off, you get fast search cards with title, company, location, salary, and snippet. Every discovered job is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableJobDetails": {
+            "title": "Job Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific JobServe jobs by URL or job ID.",
+            "sectionCaption": "📦 Job Details",
+            "sectionDescription": "Full description, salary, location, job type, reference, apply link, and hiring company.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "jobIds": {
+            "title": "Job IDs (optional)",
+            "type": "array",
+            "description": "JobServe job IDs (the code in jobid= links), e.g. A3C06B862BE0587BFF.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "jobUrls": {
+            "title": "Job URLs (optional)",
+            "type": "array",
+            "description": "Full JobServe job URLs (detail pages or jobid links).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableCompanyJobs": {
+            "title": "Company Jobs",
+            "type": "boolean",
+            "description": "Track what a specific employer or agency is hiring for right now — keyword-matched hiring activity per company name.",
+            "sectionCaption": "🏢 Company Jobs",
+            "sectionDescription": "Live hiring activity for the companies listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "companyNames": {
+            "title": "Company names",
+            "type": "array",
+            "description": "Employer or agency names to track, e.g. \"GCS\", \"Accenture\".",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["GCS"]
+        },
+        "jobsPerCompany": {
+            "title": "Max jobs per company",
+            "type": "integer",
+            "description": "Maximum jobs to collect per company (1–200).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any JobServe URL — a job detail page or a shared search-results page.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured job intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "JobServe URLs",
+            "type": "array",
+            "description": "Any JobServe job or search-results URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom hiring bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time job alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match the country to the Market region above (GB by default).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            }
+        }
+    }
+}

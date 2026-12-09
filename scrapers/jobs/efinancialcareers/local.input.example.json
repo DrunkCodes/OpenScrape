@@ -1,0 +1,18 @@
+{
+    "country": "GB",
+    "enableJobSearch": true,
+    "jobKeywords": ["analyst"],
+    "jobLocation": "London",
+    "jobsPerQuery": 10,
+    "fetchJobDetails": false,
+    "enableJobDetails": false,
+    "jobIds": [],
+    "jobUrls": [],
+    "enableCompanyJobs": false,
+    "companyNames": [],
+    "jobsPerCompany": 10,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": [],
+    "webhookUrl": "",
+    "webhookFormat": "json"
+}

@@ -1,0 +1,208 @@
+{
+    "title": "CoinGecko Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableTopCoins": {
+            "title": "Top Coins",
+            "type": "boolean",
+            "description": "Live market ranking — top coins by market cap with price, volume, 24h change, ATH/ATL, and supply. On by default so you can click Start and get results in seconds.",
+            "sectionCaption": "🪙 Top Coins",
+            "sectionDescription": "Market-cap ranked coin list. Great for watchlists, screener feeds, and portfolio inputs.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "vsCurrency": {
+            "title": "Currency",
+            "type": "string",
+            "description": "Fiat currency for prices and market caps.",
+            "default": "usd",
+            "prefill": "usd",
+            "editor": "select",
+            "enum": ["usd", "eur", "gbp", "jpy", "aud", "cad", "btc", "eth"],
+            "enumTitles": ["USD", "EUR", "GBP", "JPY", "AUD", "CAD", "BTC", "ETH"]
+        },
+        "topCoinsLimit": {
+            "title": "Max coins",
+            "type": "integer",
+            "description": "Maximum coins to return from the market ranking (1–250). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 250,
+            "editor": "number"
+        },
+        "topCoinsOrder": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order the market ranking.",
+            "default": "market_cap_desc",
+            "prefill": "market_cap_desc",
+            "editor": "select",
+            "enum": ["market_cap_desc", "market_cap_asc", "volume_desc", "volume_asc", "id_asc", "id_desc"],
+            "enumTitles": ["Market cap: high to low", "Market cap: low to high", "Volume: high to low", "Volume: low to high", "Name: A to Z", "Name: Z to A"]
+        },
+        "topCoinsCategory": {
+            "title": "Category filter (optional)",
+            "type": "string",
+            "description": "Limit the ranking to a CoinGecko category id, e.g. layer-1, decentralized-finance-defi, meme-token. Leave empty for the full market.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "topCoinsFetchFullDetails": {
+            "title": "Enrich with full coin details",
+            "type": "boolean",
+            "description": "When on, each top-coin row stays ONE row (featureType top_coins, detailsFetched=true) but is enriched with description, categories, homepage, genesis date, and sentiment. Adds a little extra time per coin. When off, you get fast market cards with price, market cap, volume, and 24h change. Every discovered coin is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableCoinSearch": {
+            "title": "Coin Search",
+            "type": "boolean",
+            "description": "Find coins by name or symbol — e.g. bitcoin, ethereum, solana.",
+            "sectionCaption": "🔍 Coin Search",
+            "sectionDescription": "Instant lookup across the CoinGecko catalog.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "One or more coin names or symbols, e.g. \"bitcoin\", \"ethereum\", \"solana\". Required when Coin Search is on.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["bitcoin", "ethereum", "solana"]
+        },
+        "coinSearchMaxResults": {
+            "title": "Max results per query",
+            "type": "integer",
+            "description": "Maximum coins to return for each query (1–25).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 25,
+            "editor": "number"
+        },
+        "coinSearchFetchFullDetails": {
+            "title": "Enrich search with full details",
+            "type": "boolean",
+            "description": "When on, each search row stays ONE row (featureType coin_search, detailsFetched=true) but is enriched with market price, market cap, description, and categories. Adds a little extra time per coin.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableCoinDetails": {
+            "title": "Coin Details",
+            "type": "boolean",
+            "description": "Full record for specific coins by id or CoinGecko URL — description, market data, links, supply, sentiment.",
+            "sectionCaption": "📄 Coin Details",
+            "sectionDescription": "Deep profile for the coins listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "coinIds": {
+            "title": "Coin IDs (optional)",
+            "type": "array",
+            "description": "CoinGecko coin ids, e.g. bitcoin, ethereum, solana.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "coinUrls": {
+            "title": "Coin URLs (optional)",
+            "type": "array",
+            "description": "Full CoinGecko coin URLs (https://www.coingecko.com/en/coins/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableTrending": {
+            "title": "Trending Coins",
+            "type": "boolean",
+            "description": "Currently trending coins on CoinGecko — what the market is watching right now.",
+            "sectionCaption": "📈 Trending",
+            "sectionDescription": "Short ranked list of trending coins with price and market-cap rank.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableExchanges": {
+            "title": "Exchanges",
+            "type": "boolean",
+            "description": "Ranked crypto exchanges with trust score, country, year established, and 24h volume.",
+            "sectionCaption": "🏦 Exchanges",
+            "sectionDescription": "Exchange leaderboard for venue research and routing.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "exchangesLimit": {
+            "title": "Max exchanges",
+            "type": "integer",
+            "description": "Maximum exchanges to return (1–100).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any CoinGecko coin or exchange URL.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured market intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "CoinGecko URLs",
+            "type": "array",
+            "description": "Any CoinGecko coin or exchange URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.coingecko.com/en/coins/bitcoin"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Optional connection settings. The public market feed usually works with the default connection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"]
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"]
+            }
+        }
+    },
+    "required": []
+}

@@ -1,0 +1,183 @@
+{
+    "title": "Reddit Keyword Monitor & Brand Alerts",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Required. Brand names, competitors, product terms, or phrases to watch for in Reddit posts and comments.",
+            "sectionCaption": "🔎 What to watch",
+            "sectionDescription": "Keywords and phrases to match in Reddit posts and comments.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["openai", "your brand"]
+        },
+        "matchMode": {
+            "title": "Match mode",
+            "type": "string",
+            "description": "How keywords are matched: substring (default), whole-word boundary, or regex pattern per keyword.",
+            "default": "substring",
+            "editor": "select",
+            "enum": ["substring", "word", "regex"],
+            "enumTitles": ["Substring", "Whole word", "Regex"]
+        },
+        "caseSensitive": {
+            "title": "Case sensitive matching",
+            "type": "boolean",
+            "description": "When enabled, keyword matching respects upper/lowercase. Off by default (case-insensitive).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "ignoreKeywords": {
+            "title": "Ignore keywords",
+            "type": "array",
+            "description": "Negative filters — if any of these appear in the text, the item is skipped even when a watch keyword matches.",
+            "editor": "stringList",
+            "default": []
+        },
+        "watchScope": {
+            "title": "Watch scope",
+            "type": "string",
+            "description": "Choose specific subreddits or scan all of Reddit site-wide via r/all.",
+            "sectionCaption": "📍 Where to watch",
+            "sectionDescription": "Pick communities to scan, or monitor the entire Reddit site.",
+            "default": "specific_subreddits",
+            "editor": "select",
+            "enum": ["specific_subreddits", "all_reddit"],
+            "enumTitles": ["Specific subreddits", "All of Reddit"]
+        },
+        "subreddits": {
+            "title": "Subreddits",
+            "type": "array",
+            "description": "Subreddit names or URLs to scan. Only used when watch scope is \"Specific subreddits\" — add at least one.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["technology", "startups"]
+        },
+        "stream": {
+            "title": "Content stream",
+            "type": "string",
+            "description": "Whether to scan new comments, new posts, or both for keyword matches.",
+            "default": "both",
+            "editor": "select",
+            "enum": ["posts", "comments", "both"],
+            "enumTitles": ["Posts only", "Comments only", "Posts + comments"]
+        },
+        "runMode": {
+            "title": "Run mode",
+            "type": "string",
+            "description": "One-off: scan the lookback window, return matches, and stop (default). Scheduled monitor: remember position between runs — use with Apify Scheduler for continuous alerts.",
+            "sectionCaption": "▶️ How to run",
+            "sectionDescription": "One-off scan (default) or continuous scheduled monitoring with dedupe.",
+            "default": "once",
+            "editor": "select",
+            "enum": ["once", "scheduled_monitor"],
+            "enumTitles": ["One-off scan (run once and stop)", "Scheduled monitor (incremental dedupe)"]
+        },
+        "lookback": {
+            "title": "Lookback items",
+            "type": "integer",
+            "description": "Number of newest posts/comments to scan per subreddit per stream (1–1000). The Actor auto-paginates beyond a single page. Higher values give deeper coverage but cost slightly more per run.",
+            "default": 100,
+            "prefill": 250,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "sinceId": {
+            "title": "Since fullname (incremental cursor)",
+            "type": "string",
+            "description": "Optional Reddit fullname (e.g. t1_abc123 or t3_xyz). In scheduled monitor mode, combined with persisted state so only newer items are returned.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "maxMatches": {
+            "title": "Max matches per run",
+            "type": "integer",
+            "description": "Stop after this many matches in a single run. 0 = unlimited.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "titleOnly": {
+            "title": "Match post titles only",
+            "type": "boolean",
+            "description": "For posts, match keywords in the title only (ignore selftext/body). Comments are always matched on body text.",
+            "sectionCaption": "🎛️ Filters",
+            "sectionDescription": "Narrow which items qualify as a match.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "minUpvotes": {
+            "title": "Minimum upvotes",
+            "type": "integer",
+            "description": "Only emit matches with at least this many upvotes. Set to 0 to disable.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "includeNsfw": {
+            "title": "Include NSFW posts",
+            "type": "boolean",
+            "description": "Include posts marked over_18 (NSFW). Off by default for brand-safe monitoring.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "authorAllowlist": {
+            "title": "Author allowlist",
+            "type": "array",
+            "description": "If set, only posts/comments from these usernames are considered. Empty = all authors allowed.",
+            "editor": "stringList",
+            "default": []
+        },
+        "authorDenylist": {
+            "title": "Author denylist",
+            "type": "array",
+            "description": "Usernames to exclude from matching (spam bots, competitors, etc.).",
+            "editor": "stringList",
+            "default": []
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional URL to POST an alert on each match. Matches are always saved to the dataset (required for billing) — webhooks fire in addition, not instead.",
+            "sectionCaption": "🔔 Alerts",
+            "sectionDescription": "Optional real-time notifications on top of dataset results.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = compact JSON payload; slack = Slack-compatible message with link button.",
+            "default": "json",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON", "Slack"]
+        },
+        "includeRaw": {
+            "title": "Include raw Reddit JSON",
+            "type": "boolean",
+            "description": "Attach the full raw Reddit object under the raw field (larger output).",
+            "sectionCaption": "⚙️ Output",
+            "sectionDescription": "Output options.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Use Apify Proxy with US Residential for best results on Reddit runs.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy helps keep runs fast and reliable.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": ["keywords"]
+}

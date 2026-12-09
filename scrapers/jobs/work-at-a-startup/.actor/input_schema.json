@@ -1,0 +1,145 @@
+{
+    "title": "Work at a Startup Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobs": {
+            "title": "Job search",
+            "type": "boolean",
+            "description": "Search live Work at a Startup listings by keyword and role. Returns fast cards: title, company, batch, location, salary when shown, and posting age. On by default.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Search the startup jobs board the way you would on the site: keywords plus roles. Each keyword runs its own board view; results stream to the dataset as they are finalized.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Filter board cards by text, e.g. \"AI engineer\", \"product designer\", \"sales\". Every word must appear somewhere in the card (title, role, tagline, company). Empty = browse the latest listings. Stored on each row as context.",
+            "editor": "stringList",
+            "default": ["AI engineer"],
+            "prefill": ["AI engineer"]
+        },
+        "jobRoles": {
+            "title": "Roles",
+            "type": "array",
+            "description": "Board roles to collect, one view per role. Valid values: all, software-engineer, designer, product-manager, data-scientist, data-analyst, devops-engineer, marketing, sales, operations, finance, legal, recruiting, customer-support, science.",
+            "editor": "stringList",
+            "default": ["all"],
+            "prefill": ["all"]
+        },
+        "feedMaxJobs": {
+            "title": "Jobs per search",
+            "type": "integer",
+            "description": "Cap the number of jobs collected per role board view (after keyword filtering). Each role runs its own view, so total jobs can reach this cap times the number of roles. This is the main cost lever for jobs. 0 = no cap.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 0,
+            "maximum": 100000
+        },
+        "feedRemoteOnly": {
+            "title": "Remote jobs only",
+            "type": "boolean",
+            "description": "Keep only job rows marked remote. Off by default.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "enableLeadDetails": {
+            "title": "Fetch full details",
+            "type": "boolean",
+            "description": "Enrich each row in place — full posting text, visa and experience notes for jobs; founders, open roles, and website/social links for companies. Every row is still exported even when details are unavailable (nothing is dropped). Adds a little extra time per record.",
+            "sectionCaption": "✨ Enrichment",
+            "sectionDescription": "Full details are ADDED to the same row when available — every row is exported either way, so timing and pricing stay predictable. Off by default for the fastest demo. NOTE: On the Apify free plan results are capped to a small sample (2 results) per run — upgrade to a paid Apify plan to get full, unlimited data.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "enableCompanies": {
+            "title": "Companies",
+            "type": "boolean",
+            "description": "Collect YC startup company profiles: batch, industry, location, team size, founders, open roles, and website/social links. Companies are discovered from this run's job listings. On by default.",
+            "sectionCaption": "🏢 Companies",
+            "sectionDescription": "Company rows are discovered from this run's job listings and resolved to full profiles — batch, founders, open roles, and contact links included.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "companyKeywords": {
+            "title": "Company keywords",
+            "type": "array",
+            "description": "Labels stored on every company row as context (e.g. \"AI\", \"fintech\"). Companies are discovered from this run's job listings. Empty = no extra labels.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "feedMaxCompanies": {
+            "title": "Max companies this run",
+            "type": "integer",
+            "description": "Cap the number of company rows for this run. This is the main cost lever for companies. 0 = no cap.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 0,
+            "maximum": 100000
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape by URL",
+            "type": "boolean",
+            "description": "Collect specific postings and profiles from the URLs below as their own rows with full details. Off by default — turn on and add URLs.",
+            "sectionCaption": "🔗 Scrape by URL",
+            "sectionDescription": "Paste individual job (/jobs/...) or company (/companies/...) URLs to collect them as their own rows with full details.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "jobUrls": {
+            "title": "Job URLs",
+            "type": "array",
+            "description": "Job posting URLs to collect (only used when Scrape by URL is enabled). Example: https://www.workatastartup.com/jobs/103090",
+            "editor": "stringList",
+            "default": []
+        },
+        "companyUrls": {
+            "title": "Company URLs",
+            "type": "array",
+            "description": "Company profile URLs to collect (only used when Scrape by URL is enabled). Example: https://www.workatastartup.com/companies/parameter",
+            "editor": "stringList",
+            "default": []
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also delivered to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "📣 Delivery",
+            "sectionDescription": "The dataset always receives every record. Add a webhook URL to also push each record to your own systems in real time.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "Payload format for the webhook push: raw JSON record, or a Slack-friendly message.",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON", "Slack message"],
+            "default": "json"
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection. Change here only if you need a different country or custom proxy URLs.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

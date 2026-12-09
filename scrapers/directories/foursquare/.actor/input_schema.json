@@ -1,0 +1,283 @@
+{
+    "title": "Foursquare Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Place search",
+            "type": "boolean",
+            "description": "Search Foursquare places by keyword and location. Enabled by default — just press Start. Every row carries the place name, category, full address, phone, website, email, social profiles, coordinates and a direct Foursquare link, with ratings, reviews and opening hours added where your access level includes them.",
+            "sectionCaption": "🔎 Place search",
+            "sectionDescription": "Run one row per keyword + location pair in a single run, each with its own result limit. Ideal for building local prospect lists, market maps and competitive sets.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "One row per search: what to look for, then where. Two examples are filled in so the first run returns data in seconds. Note: on the Apify free plan a run returns at most 2 places in total; upgrade to a paid plan for full, unlimited exports.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "query": "coffee shops", "location": "Austin, TX", "placesPerQuery": 10 },
+                { "query": "pizza", "location": "Chicago, IL", "placesPerQuery": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "What to search for — a trade or category (\"coffee shops\", \"dentists\", \"plumbers\", \"gyms\"), a dish, or a specific business name.",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "Where to search — a city, neighbourhood, state or postcode (e.g. \"Austin, TX\", \"Brooklyn, NY\", \"90210\"). Leave empty only when you set centre coordinates below.",
+                        "editor": "textfield"
+                    },
+                    "placesPerQuery": {
+                        "title": "Max places",
+                        "type": "integer",
+                        "description": "How many places to collect for this row (1–50). Uses the default below when left empty.",
+                        "minimum": 1,
+                        "maximum": 50,
+                        "editor": "number"
+                    },
+                    "latitude": {
+                        "title": "Centre latitude",
+                        "type": "number",
+                        "description": "Optional centre latitude for a map-area search, e.g. 30.2672.",
+                        "editor": "number"
+                    },
+                    "longitude": {
+                        "title": "Centre longitude",
+                        "type": "number",
+                        "description": "Optional centre longitude for a map-area search, e.g. -97.7431.",
+                        "editor": "number"
+                    },
+                    "radiusMeters": {
+                        "title": "Radius (metres)",
+                        "type": "integer",
+                        "description": "Keep only places within this distance of the centre coordinates (requires both latitude and longitude).",
+                        "minimum": 50,
+                        "maximum": 100000,
+                        "editor": "number"
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+        "placesPerQuery": {
+            "title": "Default max places per task",
+            "type": "integer",
+            "description": "Default number of places for each search row above (1–50, default 10). A row can set its own number. Default 10 keeps runs quick and cheap to test.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Result order",
+            "type": "string",
+            "description": "How results are ranked before your limits are applied.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "distance", "rating"],
+            "enumTitles": ["Best match", "Closest first", "Highest rated first"]
+        },
+        "searchOpenNow": {
+            "title": "Open right now only",
+            "type": "boolean",
+            "description": "Return only places that are open at the moment the run starts. Handy for on-the-ground prospecting and field visits.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableNearby": {
+            "title": "Nearby discovery",
+            "type": "boolean",
+            "description": "Discover local businesses by category around one area without writing queries yourself — every category you tick becomes its own result set. Ideal for mapping the full commercial landscape of a neighbourhood. Rows are tagged featureType: \"nearby\".",
+            "sectionCaption": "📡 Nearby discovery",
+            "sectionDescription": "Pick a location once, tick the categories you care about, and the Actor sweeps them all in one run. Great for coverage work: \"everything a new resident in this area would need\".",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "nearbyCategories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "Business categories to sweep around the location below. Each selected category produces up to the per-category limit you set.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "restaurants", "cafes", "bars", "hotels", "gyms", "dentists", "doctors",
+                    "pharmacies", "gas stations", "shopping", "beauty salons", "auto repair",
+                    "lawyers", "real estate", "bakeries", "banks"
+                ],
+                "enumTitles": [
+                    "Restaurants", "Cafes & Coffee", "Bars & Nightlife", "Hotels", "Gyms & Fitness", "Dentists", "Doctors & Clinics",
+                    "Pharmacies", "Gas stations", "Shopping", "Beauty & Hair Salons", "Auto repair",
+                    "Lawyers & Legal", "Real estate", "Bakeries", "Banks & ATMs"
+                ]
+            },
+            "default": ["cafes", "restaurants", "hotels", "gyms", "dentists"]
+        },
+        "nearbyLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "City or area to sweep, e.g. \"Austin, TX\". Required when Nearby discovery is on.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "placesPerCategory": {
+            "title": "Places per category",
+            "type": "integer",
+            "description": "Maximum places collected for each selected category (1–50, default 10).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "nearbyRadiusMeters": {
+            "title": "Radius (metres)",
+            "type": "integer",
+            "description": "Optional distance limit around the middle of the location, e.g. 2000 for a walkable radius.",
+            "editor": "number",
+            "default": 2000,
+            "prefill": 2000,
+            "minimum": 50,
+            "maximum": 100000
+        },
+
+        "fetchPlaceDetails": {
+            "title": "Add full place profiles to every place found",
+            "type": "boolean",
+            "description": "Each place stays ONE row and is enriched in place with the full business profile: opening hours, price level, popularity, rating, rating count, photos and amenities. Adds a little extra time and one extra lookup per place. Every discovered place is still saved — nothing is ever dropped or duplicated. Business hours, ratings and review counts are part of Foursquare's premium developer data; when your access key does not include them the run continues and the row simply keeps everything else.",
+            "sectionCaption": "✨ Enrichment, reviews & contact details",
+            "sectionDescription": "Everything in this section ADDS data to the same row. Nothing here ever filters, drops or duplicates a place, so your run time and cost stay predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enableReviews": {
+            "title": "Add visitor reviews & tips",
+            "type": "boolean",
+            "description": "Adds the most useful public reviews and tips for each place found — short quotes with dates — capped per place so a viral venue never blows up your run. Every place is still saved even when it has no reviews.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "reviewsMaxPerPlace": {
+            "title": "Max reviews per place",
+            "type": "integer",
+            "description": "How many reviews/tips to add to each place row (1–50, default 10).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "enableLeadDetails": {
+            "title": "Add contact details from the business website (email, phone, socials)",
+            "type": "boolean",
+            "description": "Visits each business's own website and adds the contact details it publishes there — email addresses, extra phone numbers and social profiles — to the same row. Perfect for outreach-ready lists. Businesses with nothing findable are still exported.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape places by URL",
+            "type": "boolean",
+            "description": "Turn specific Foursquare place links — or place IDs — into full structured rows. Useful for refreshing places you already track or converting a shortlist into data.",
+            "sectionCaption": "🔗 Scrape by URL",
+            "sectionDescription": "One row per link. Paste links such as https://foursquare.com/v/central-park/40f9cfd0f964a5202d6c1fe3, or just the place ID on its own.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Foursquare place links or IDs",
+            "type": "array",
+            "description": "One place per entry — a Foursquare place link or a bare place ID, e.g. https://foursquare.com/v/central-park/40f9cfd0f964a5202d6c1fe3",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "foursquareApiKey": {
+            "title": "Your own Foursquare developer access key (optional)",
+            "type": "string",
+            "description": "Leave this empty to use the Actor's shared access. Paste your own Foursquare developer key when you want your own quota, your own premium fields (business hours, ratings, review counts, reviews and photos), or higher volume. Your key is never logged, never exported, and never included in any webhook.",
+            "sectionCaption": "🔑 Access",
+            "sectionDescription": "Optional. The Actor works out of the box on its shared access; bring your own key for premium fields and private quota.",
+            "isSecret": true,
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+
+        "country": {
+            "title": "Country",
+            "type": "string",
+            "description": "Two-letter country used as the default context for bare locations (so \"Manchester\" with gb searches Manchester, GB) and for region-correct contact lookups. Examples: us, gb, ca, au, de.",
+            "sectionCaption": "⚙️ Delivery & connection",
+            "sectionDescription": "Limits, exports and connection settings. NOTE: on the Apify free plan every run is capped to a small sample (2 results); upgrade to a paid Apify plan for full, unlimited data.",
+            "editor": "textfield",
+            "default": "us",
+            "prefill": "us"
+        },
+        "maxItems": {
+            "title": "Max total places",
+            "type": "integer",
+            "description": "Hard ceiling on places collected in this run, across every feature. Default 10000. Paid plans receive up to this limit; free plans receive a 2-place sample.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Every row is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also sent to this URL (CRM, Slack, Zapier, Make, n8n, Google Sheets). A failing webhook never stops the run.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full place record object; slack = a Slack-friendly message.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential connections are used by default for region-correct contact-detail lookups. Change this only if you need custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

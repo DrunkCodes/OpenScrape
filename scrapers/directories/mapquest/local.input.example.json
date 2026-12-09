@@ -1,0 +1,13 @@
+{
+    "enableSearch": true,
+    "searchTasks": [{ "query": "restaurants", "location": "Manhattan, New York, NY", "placesPerQuery": 10 }],
+    "placesPerQuery": 10,
+    "fetchPlaceDetails": false,
+    "fetchEmails": false,
+    "maxItems": 100,
+    "maxConcurrency": 4,
+    "requestDelayMs": 150,
+    "country": "us",
+    "useProxy": true,
+    "outputFile": "output/local_results.json"
+}

@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "trustpilot-real-time-data",
+    "title": "Trustpilot Real-Time Data",
+    "description": "Collect Trustpilot company intelligence at scale: company search, category browse, full company profiles, customer reviews, and lead contacts (website, email, phone). Structured JSON streamed to your dataset in real time.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 10000
+    }
+}

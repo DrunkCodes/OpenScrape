@@ -1,0 +1,15 @@
+{
+    "enableJobSearch": true,
+    "jobKeywords": ["software engineer"],
+    "jobCategories": [],
+    "jobLocation": "",
+    "jobsMaxResults": 10,
+    "enableJobDetails": false,
+    "enableScrapeByUrl": false,
+    "jobUrls": [],
+    "webhookUrl": "",
+    "webhookFormat": "json",
+
+    "useProxy": true,
+    "outputFile": "output/local_results.json"
+}

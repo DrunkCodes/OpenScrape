@@ -1,0 +1,148 @@
+{
+    "title": "X Keyword Monitor",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Plain terms to watch, auto-combined into OR queries (e.g. \"customer support\", \"data breach\"). Terms starting with # are treated as hashtags and terms starting with $ as cashtags (e.g. #ai, $tsla). Leave empty if you use Queries or Mentions instead.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["AI agents"],
+            "sectionCaption": "What to watch",
+            "sectionDescription": "Provide at least one of Keywords, Queries, or Mentions. Results are fetched newest-first. Note: this Actor is paid-only — free Apify accounts are blocked and get no results; upgrade to a paid Apify plan to access the data."
+        },
+        "queries": {
+            "title": "Advanced queries",
+            "type": "array",
+            "description": "Full X search query strings, passed through verbatim. Supports operators such as min_faves:, lang:, -is:retweet, from:, to:, filter:links, and quoted phrases. Use this for precise control.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "mentions": {
+            "title": "Mentions",
+            "type": "array",
+            "description": "X handles to monitor for mentions, with or without the leading @ (e.g. openai, @nasa). Each handle is added to the watched queries as @handle.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "runMode": {
+            "title": "Run mode",
+            "type": "string",
+            "description": "How this run should behave. \"Latest tweets\" fetches the most recent posts matching your keywords (default — good for one-off runs). \"New since last run\" is for scheduled monitoring: only tweets posted since the previous run are returned, using saved state.",
+            "editor": "select",
+            "default": "latest",
+            "enum": ["latest", "incremental"],
+            "enumTitles": [
+                "Latest tweets (snapshot)",
+                "New since last run (scheduled monitor)"
+            ],
+            "sectionCaption": "Run mode",
+            "sectionDescription": "Choose a one-shot snapshot of recent tweets, or incremental monitoring for schedules."
+        },
+        "stateKey": {
+            "title": "Monitor ID",
+            "type": "string",
+            "description": "A unique name for this monitor's saved history. The Actor remembers the newest tweet it has seen under this name, so the next scheduled run continues from there. Use one ID per schedule — e.g. brand-monitor, competitor-monitor. Leave as default if you only have one incremental monitor. Ignored when Run mode is Latest tweets.",
+            "editor": "textfield",
+            "default": "default",
+            "prefill": "default",
+            "sectionCaption": "Saved history (incremental mode only)",
+            "sectionDescription": "Only used when Run mode is New since last run. Gives each scheduled monitor its own memory so they do not overwrite each other."
+        },
+        "language": {
+            "title": "Language filter",
+            "type": "string",
+            "description": "Optional ISO language code (e.g. en, es, ja). Applied in the query and re-validated after fetch. Leave empty for all languages.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "minLikes": {
+            "title": "Minimum likes",
+            "type": "integer",
+            "description": "Only keep tweets with at least this many likes. Set 0 to disable. Applied both in the query and re-validated after fetch.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "excludeRetweets": {
+            "title": "Exclude retweets",
+            "type": "boolean",
+            "description": "Exclude retweets from the results.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "maxNewPerQuery": {
+            "title": "Max tweets per query",
+            "type": "integer",
+            "description": "Maximum tweets to return for each query in one run. In \"Latest tweets\" mode this is the number of most recent posts to fetch (default 100). In \"New since last run\" mode this caps how many new tweets are collected per query per run (0 = unlimited within Max items).",
+            "editor": "number",
+            "default": 100,
+            "minimum": 0,
+            "sectionCaption": "Limits",
+            "sectionDescription": "Keep runs bounded and predictable."
+        },
+        "maxItems": {
+            "title": "Max items per run",
+            "type": "integer",
+            "description": "Global ceiling on total tweets returned across all queries in one run. 0 = unlimited (up to 100,000). Use max tweets per query to cap each keyword individually.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional http(s) endpoint. New tweets are POSTed here in per-query JSON batches as they are found. Delivery is best-effort: tweets are always saved to the dataset first, so a webhook failure never loses data.",
+            "editor": "textfield",
+            "default": "",
+            "sectionCaption": "Delivery",
+            "sectionDescription": "Push new tweets to your own endpoint in real time (in addition to the dataset)."
+        },
+        "webhookBatchSize": {
+            "title": "Webhook batch size",
+            "type": "integer",
+            "description": "Maximum tweets per webhook POST. Larger batches mean fewer requests; smaller batches mean smaller payloads.",
+            "editor": "number",
+            "default": 100,
+            "minimum": 1
+        },
+        "includeRaw": {
+            "title": "Include raw payload",
+            "type": "boolean",
+            "description": "Attach the untouched upstream payload under a \"raw\" key on each tweet record (for power users). Increases record size.",
+            "editor": "checkbox",
+            "default": false,
+            "sectionCaption": "Advanced",
+            "sectionDescription": "Retry tuning and diagnostics. Defaults are sensible for scheduled runs."
+        },
+        "maxRetries": {
+            "title": "Max retries",
+            "type": "integer",
+            "description": "Automatic retries on rate limits (429) and server errors (5xx) before giving up on a request.",
+            "editor": "number",
+            "default": 5,
+            "minimum": 0
+        },
+        "retryBaseDelayMs": {
+            "title": "Retry base delay (ms)",
+            "type": "integer",
+            "description": "Base backoff delay between retries; grows exponentially and is capped by the max delay.",
+            "editor": "number",
+            "default": 2000,
+            "minimum": 0
+        },
+        "retryMaxDelayMs": {
+            "title": "Retry max delay (ms)",
+            "type": "integer",
+            "description": "Maximum backoff delay between retries.",
+            "editor": "number",
+            "default": 30000,
+            "minimum": 0
+        }
+    },
+    "required": []
+}

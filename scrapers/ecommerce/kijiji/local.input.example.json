@@ -1,0 +1,19 @@
+{
+  "enableListingSearch": true,
+  "searchTasks": [
+    {
+      "keyword": "carhartt detroit jacket",
+      "location": "Toronto (GTA)"
+    },
+    {
+      "keyword": "vintage 90s levis 501",
+      "location": "Vancouver"
+    },
+    {
+      "keyword": "nike jordan",
+      "category": "men's shoes"
+    }
+  ],
+  "country": "CA",
+  "searchMaxResults": 10
+}

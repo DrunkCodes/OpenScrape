@@ -1,0 +1,242 @@
+{
+    "title": "Wallapop Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Market region",
+            "type": "string",
+            "description": "Wallapop market. Affects the storefront language, market-center location, and the recommended proxy country.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the Wallapop market for this run.",
+            "editor": "select",
+            "default": "ES",
+            "prefill": "ES",
+            "enum": ["ES", "IT", "PT", "UK"],
+            "enumTitles": ["Spain (EUR)", "Italy (EUR)", "Portugal (EUR)", "United Kingdom (GBP)"]
+        },
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search across Wallapop — thrift brands, streetwear, and vintage finds. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live listings by keyword, condition, and price. Great for sourcing vintage tees, designer denim, gorpcore, and Y2K in Spain, Italy, Portugal, and the UK.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms, e.g. \"carhartt\", \"vintage levis 501\", \"forro polar patagonia\", \"north face vintage\". Spanish and Italian queries work best on the local storefronts. Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt", "vintage levis 501", "forro polar patagonia"],
+            "prefill": ["carhartt", "vintage levis 501", "forro polar patagonia"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results. \"Newest first\" is ideal for deal alerts on fresh inventory.",
+            "default": "newest",
+            "prefill": "newest",
+            "editor": "select",
+            "enum": ["newest", "closest", "price_low_to_high", "price_high_to_low"],
+            "enumTitles": ["Newest first", "Closest to market center", "Price: Low to High", "Price: High to Low"]
+        },
+        "searchCondition": {
+            "title": "Condition filter (optional)",
+            "type": "string",
+            "description": "Limit results to an item condition.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "new", "un_worn", "as_good_as_new", "good", "fair", "for_parts_or_not_working"],
+            "enumTitles": ["Any", "New", "New Without Tags (Sin estrenar)", "Like New (Como nuevo)", "Good (Buen estado)", "Fair (Aceptable)", "For Parts (Para piezas)"]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum listing price in the market currency (EUR for ES/IT/PT, GBP for UK).",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum listing price — pair with \"Newest first\" sort to catch underpriced steals fast.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchLatitude": {
+            "title": "Search latitude (optional)",
+            "type": "number",
+            "description": "Override the market-center latitude for distance-sorted searches, e.g. 41.3874 for Barcelona.",
+            "editor": "number"
+        },
+        "searchLongitude": {
+            "title": "Search longitude (optional)",
+            "type": "number",
+            "description": "Override the market-center longitude for distance-sorted searches, e.g. 2.1686 for Barcelona.",
+            "editor": "number"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType listing_search, detailsFetched=true) but is enriched with the full description, brand, size, color, condition, view and favorite counts, seller stats, and sold/reserved flags. Adds a little extra time per listing. When off, you get fast search cards with price, title, brand, size, and location. Every discovered item is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific Wallapop listings by URL or listing ID.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, brand, size, color, condition, views, favorites, seller stats, and sold/reserved flags.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs (optional)",
+            "type": "array",
+            "description": "Wallapop listing IDs, e.g. 8j38ny95q7z9.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs (optional)",
+            "type": "array",
+            "description": "Full Wallapop listing URLs (https://es.wallapop.com/item/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableClosetListings": {
+            "title": "Closet Listings",
+            "type": "boolean",
+            "description": "Collect the full active inventory of any reseller or thrift closet — track competitor stock and repricing moves.",
+            "sectionCaption": "👚 Closet Listings",
+            "sectionDescription": "Paginated closet inventory for the sellers listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerUsernames": {
+            "title": "Seller usernames",
+            "type": "array",
+            "description": "Wallapop seller handles or profile slugs (e.g. ernestop-381137637 from the profile URL). Shared by Closet Listings, Seller Profile, and Sold Comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "sellerMaxListings": {
+            "title": "Max closet listings per seller",
+            "type": "integer",
+            "description": "Maximum active listings to collect per closet (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract reseller stats: completed sales, items listed, rating average, review count, verification, seller type, bio details, and location.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same sellerUsernames list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldHistory": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Collect the seller's catalog with per-item sell/reserve state plus completed-sales counters — the closest Wallapop equivalent of sold comps, for margins and sell-through analysis.",
+            "sectionCaption": "🧾 Sold Item Comps / History",
+            "sectionDescription": "Catalog state and completed-sales stats for the sellers listed above — the data behind pricing decisions.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldMaxItems": {
+            "title": "Max comp records per seller",
+            "type": "integer",
+            "description": "Maximum catalog records to collect per seller (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Wallapop URL — search results, seller profile, category page, or single listing.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured catalog intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Wallapop URLs",
+            "type": "array",
+            "description": "Any Wallapop search, seller-profile, category, or listing URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://es.wallapop.com/search?keywords=carhartt"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time deal alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match the country to the Market region above (ES by default; UK → GB).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "ES"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "ES"
+            }
+        }
+    }
+}

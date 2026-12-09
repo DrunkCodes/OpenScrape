@@ -1,0 +1,810 @@
+{
+    "title": "X Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Search",
+            "type": "boolean",
+            "description": "Search X by keyword, hashtag, cashtag, or advanced query. Returns tweets (or people for People search type). Enabled by default.",
+            "sectionCaption": "🔍 Search",
+            "sectionDescription": "Keyword and advanced search. Supports Latest, Top, People, Photos, and Videos result types.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "Full X search query strings (supports operators like min_faves:, lang:, -is:retweet). Use searchTerms for plain keywords.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "searchTerms": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "Plain keywords auto-combined into OR queries. Required when Search is enabled unless searchQueries is set.",
+            "editor": "stringList",
+            "default": ["AI agents"],
+            "prefill": ["AI agents"]
+        },
+        "searchType": {
+            "title": "Search type",
+            "type": "string",
+            "description": "Result type returned by search.",
+            "default": "Latest",
+            "editor": "select",
+            "enum": ["Latest", "Top", "People", "Photos", "Videos"],
+            "enumTitles": ["Latest", "Top", "People", "Photos", "Videos"]
+        },
+        "searchMaxResultsPerQuery": {
+            "title": "Max results per query",
+            "type": "integer",
+            "description": "Maximum items to collect per search query. Set 0 for unlimited (bounded by maxItems).",
+            "default": 100,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "searchMaxPages": {
+            "title": "Max pages per query",
+            "type": "integer",
+            "description": "Maximum cursor pages per query.",
+            "default": 100,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "searchLanguage": {
+            "title": "Language filter",
+            "type": "string",
+            "description": "Optional ISO language code (e.g. en, es). Applied in query and re-validated post-fetch.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchMinLikes": {
+            "title": "Minimum likes",
+            "type": "integer",
+            "description": "Filter tweets with at least this many likes. 0 = no filter.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "searchExcludeRetweets": {
+            "title": "Exclude retweets",
+            "type": "boolean",
+            "description": "Exclude retweets from search results.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "searchStartDate": {
+            "title": "Start date (post-fetch filter)",
+            "type": "string",
+            "description": "ISO 8601 date — only include tweets on or after this date (filtered after fetch, not via since: operator).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchEndDate": {
+            "title": "End date (post-fetch filter)",
+            "type": "string",
+            "description": "ISO 8601 date — only include tweets on or before this date.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "enableUserProfiles": {
+            "title": "User Profiles",
+            "type": "boolean",
+            "description": "Fetch profile data for usernames or user IDs (batched up to 50 per request).",
+            "sectionCaption": "👤 User Profiles",
+            "sectionDescription": "Profile stats, verification, bio, and optional extended account metadata.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "profileUsernames": {
+            "title": "Usernames",
+            "type": "array",
+            "description": "X usernames without @.",
+            "editor": "stringList",
+            "default": []
+        },
+        "profileUserIds": {
+            "title": "User IDs",
+            "type": "array",
+            "description": "Numeric X user IDs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeAboutAccount": {
+            "title": "Include about-account metadata",
+            "type": "boolean",
+            "description": "Fetch extended account info (username history, affiliates, account source). One extra request per username.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "enableUserTweets": {
+            "title": "User Tweets / Timeline",
+            "type": "boolean",
+            "description": "Fetch tweets posted by specific users.",
+            "sectionCaption": "📰 User Tweets",
+            "sectionDescription": "User timeline with optional replies.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "timelineUsernames": {
+            "title": "Timeline usernames",
+            "type": "array",
+            "description": "Usernames whose timelines to scrape.",
+            "editor": "stringList",
+            "default": []
+        },
+        "timelineUserIds": {
+            "title": "Timeline user IDs",
+            "type": "array",
+            "description": "User IDs whose timelines to scrape (skips username resolution).",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeReplies": {
+            "title": "Include replies",
+            "type": "boolean",
+            "description": "Include reply tweets in the timeline (tweets-and-replies vs tweets only).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "timelineMaxTweets": {
+            "title": "Max tweets per user",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "timelineMaxPages": {
+            "title": "Max pages per user",
+            "type": "integer",
+            "description": "Maximum cursor pages per user timeline.",
+            "default": 100,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "enableTweetDetails": {
+            "title": "Tweet Details + Replies",
+            "type": "boolean",
+            "description": "Fetch full tweet data and optional conversation replies.",
+            "sectionCaption": "🐦 Tweet Details",
+            "sectionDescription": "Single or bulk tweet lookup with optional reply threads.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "tweetIds": {
+            "title": "Tweet IDs",
+            "type": "array",
+            "description": "Numeric tweet IDs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "tweetUrls": {
+            "title": "Tweet URLs",
+            "type": "array",
+            "description": "Full X tweet URLs (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeConversationReplies": {
+            "title": "Include conversation replies",
+            "type": "boolean",
+            "description": "Paginate replies for each tweet.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "repliesSort": {
+            "title": "Replies sort",
+            "type": "string",
+            "description": "Order in which conversation replies are returned.",
+            "default": "Relevance",
+            "editor": "select",
+            "enum": ["Relevance", "Recency", "Likes"],
+            "enumTitles": ["Relevance", "Recency", "Likes"]
+        },
+        "repliesMaxPerTweet": {
+            "title": "Max replies per tweet",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "bulkMetricsOnly": {
+            "title": "Bulk metrics only",
+            "type": "boolean",
+            "description": "Use batch details-by-ids for cheap engagement snapshots (no reply threads).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "enableEngagers": {
+            "title": "Tweet Engagers",
+            "type": "boolean",
+            "description": "Fetch retweeters and/or quote tweets for given tweet IDs.",
+            "sectionCaption": "🔁 Engagers",
+            "sectionDescription": "Who retweeted or quoted a tweet.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "engagerTweetIds": {
+            "title": "Tweet IDs",
+            "type": "array",
+            "description": "Numeric tweet IDs to fetch engagers for.",
+            "editor": "stringList",
+            "default": []
+        },
+        "engagerTweetUrls": {
+            "title": "Tweet URLs",
+            "type": "array",
+            "description": "Full X tweet URLs to fetch engagers for (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": []
+        },
+        "engagerType": {
+            "title": "Engager type",
+            "type": "string",
+            "description": "Which engagers to fetch: retweeters, quote tweets, or both.",
+            "default": "both",
+            "editor": "select",
+            "enum": ["retweeters", "quotes", "both"],
+            "enumTitles": ["Retweeters only", "Quotes only", "Both"]
+        },
+        "engagersMaxPerTweet": {
+            "title": "Max engagers per tweet",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "engagersMaxPages": {
+            "title": "Max pages per tweet",
+            "type": "integer",
+            "description": "Maximum cursor pages per tweet when fetching engagers.",
+            "default": 100,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "enableNetwork": {
+            "title": "Followers & Following",
+            "type": "boolean",
+            "description": "Fetch followers, following, verified followers, or subscriptions for users.",
+            "sectionCaption": "👥 Network",
+            "sectionDescription": "Social graph data for one or more accounts.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "networkUsernames": {
+            "title": "Usernames",
+            "type": "array",
+            "description": "Usernames whose network (followers/following) to scrape.",
+            "editor": "stringList",
+            "default": []
+        },
+        "networkUserIds": {
+            "title": "User IDs",
+            "type": "array",
+            "description": "User IDs whose network to scrape (skips username resolution).",
+            "editor": "stringList",
+            "default": []
+        },
+        "networkType": {
+            "title": "Network type",
+            "type": "string",
+            "description": "Which relationship to fetch for each user.",
+            "default": "followers",
+            "editor": "select",
+            "enum": ["followers", "following", "verified_followers", "subscriptions"],
+            "enumTitles": ["Followers", "Following", "Verified followers", "Subscriptions"]
+        },
+        "networkMaxUsers": {
+            "title": "Max users per source",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems). Use for scraping all followers of an account.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "networkMaxPages": {
+            "title": "Max pages per source",
+            "type": "integer",
+            "description": "Maximum cursor pages per user when fetching network data.",
+            "default": 100,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "networkPageSize": {
+            "title": "Page size",
+            "type": "integer",
+            "description": "Items per page when the list endpoint supports count (max 100).",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "networkMinFollowers": {
+            "title": "Minimum followers filter",
+            "type": "integer",
+            "description": "Post-fetch filter: only include users with at least this many followers.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "enableFriendship": {
+            "title": "Friendship Check",
+            "type": "boolean",
+            "description": "Check if one user follows another.",
+            "sectionCaption": "🔗 Friendship",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "friendshipPairs": {
+            "title": "Friendship pairs",
+            "type": "array",
+            "description": "Array of {subject, target} usernames or IDs.",
+            "editor": "json",
+            "default": []
+        },
+        "enableLists": {
+            "title": "Lists",
+            "type": "boolean",
+            "description": "Scrape X list metadata, tweets, members, or followers.",
+            "sectionCaption": "📋 Lists",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "listIds": {
+            "title": "List IDs",
+            "type": "array",
+            "description": "Numeric X list IDs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "listUrls": {
+            "title": "List URLs",
+            "type": "array",
+            "description": "Full X list URLs (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": []
+        },
+        "listScrapeType": {
+            "title": "List scrape types",
+            "type": "array",
+            "description": "What to fetch for each list.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["details", "tweets", "members", "followers"]
+            },
+            "default": ["details", "tweets"]
+        },
+        "listMaxTweets": {
+            "title": "Max tweets per list",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "listMaxMembers": {
+            "title": "Max members per list",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems). Also applies to list followers.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "listMaxPages": {
+            "title": "Max pages per list",
+            "type": "integer",
+            "description": "Maximum cursor pages per list.",
+            "default": 100,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "enableCommunities": {
+            "title": "Communities",
+            "type": "boolean",
+            "description": "Scrape community details, tweets, members, or search for communities.",
+            "sectionCaption": "🏘️ Communities",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "communityIds": {
+            "title": "Community IDs",
+            "type": "array",
+            "description": "Numeric X community IDs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "communityUrls": {
+            "title": "Community URLs",
+            "type": "array",
+            "description": "Full X community URLs (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": []
+        },
+        "communitySearchQueries": {
+            "title": "Community search queries",
+            "type": "array",
+            "description": "Keywords to discover communities (requires 'search' in community scrape types).",
+            "editor": "stringList",
+            "default": []
+        },
+        "communityScrapeType": {
+            "title": "Community scrape types",
+            "type": "array",
+            "description": "What to fetch for each community.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["details", "tweets", "members", "search"]
+            },
+            "default": ["details", "tweets"]
+        },
+        "communitySortBy": {
+            "title": "Community tweets sort",
+            "type": "string",
+            "description": "Order in which community tweets are returned.",
+            "default": "Recency",
+            "editor": "select",
+            "enum": ["Relevance", "Recency"],
+            "enumTitles": ["Relevance", "Recency"]
+        },
+        "communityMaxTweets": {
+            "title": "Max tweets per community",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "communityMaxMembers": {
+            "title": "Max members per community",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "communityMaxPages": {
+            "title": "Max pages per community",
+            "type": "integer",
+            "description": "Maximum cursor pages per community.",
+            "default": 100,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "enableSpaces": {
+            "title": "Spaces",
+            "type": "boolean",
+            "description": "Fetch X Space metadata and optional HLS stream URL.",
+            "sectionCaption": "🎙️ Spaces",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "spaceIds": {
+            "title": "Space IDs",
+            "type": "array",
+            "description": "X Space IDs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "spaceUrls": {
+            "title": "Space URLs",
+            "type": "array",
+            "description": "Full X Space URLs (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeStreamUrl": {
+            "title": "Include stream URL",
+            "type": "boolean",
+            "description": "Resolve HLS audio stream URL from space mediaKey.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "enableTranslate": {
+            "title": "Tweet Translation",
+            "type": "boolean",
+            "description": "Translate tweet text to a target language.",
+            "sectionCaption": "🌍 Translate",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "translateTweetIds": {
+            "title": "Tweet IDs to translate",
+            "type": "array",
+            "description": "Numeric tweet IDs to translate.",
+            "editor": "stringList",
+            "default": []
+        },
+        "translateTweetUrls": {
+            "title": "Tweet URLs to translate",
+            "type": "array",
+            "description": "Full X tweet URLs to translate (IDs extracted automatically).",
+            "editor": "stringList",
+            "default": []
+        },
+        "translateTargetLang": {
+            "title": "Target language",
+            "type": "string",
+            "description": "ISO language code (en, es, fr, de, ja, zh-CN, …).",
+            "default": "en",
+            "editor": "textfield"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any X URL — auto-detect page type and return structured data.",
+            "sectionCaption": "🧭 Scrape By URL",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "Any X URLs — tweets, profiles, lists, communities, Spaces, or search pages.",
+            "editor": "stringList",
+            "default": []
+        },
+        "scrapeExtractType": {
+            "title": "Extract type",
+            "type": "string",
+            "description": "Force a specific extraction type, or auto-detect from each URL.",
+            "default": "auto",
+            "editor": "select",
+            "enum": ["auto", "tweet", "profile", "user_tweets", "list", "community", "space", "search"],
+            "enumTitles": ["Auto-detect", "Tweet", "Profile", "User tweets", "List", "Community", "Space", "Search"]
+        },
+        "scrapeIncludeReplies": {
+            "title": "Include replies (tweet URLs)",
+            "type": "boolean",
+            "description": "For tweet URLs, also paginate and return conversation replies.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeMaxItems": {
+            "title": "Max items",
+            "type": "integer",
+            "description": "0 = unlimited per URL (bounded by maxItems).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "scrapeMaxPages": {
+            "title": "Max pages",
+            "type": "integer",
+            "description": "Maximum cursor pages per URL.",
+            "default": 100,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "enableNotifications": {
+            "title": "My Notifications",
+            "type": "boolean",
+            "description": "Read notifications for your own X account (requires authToken + sticky proxy).",
+            "sectionCaption": "🔔 Account data (your session)",
+            "sectionDescription": "Authenticated read features use YOUR X cookies and YOUR sticky proxy — never Apify rotating proxy.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "enableAnalytics": {
+            "title": "My Analytics",
+            "type": "boolean",
+            "description": "Fetch engagement analytics for your own account.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "enableDmInbox": {
+            "title": "My DM Inbox",
+            "type": "boolean",
+            "description": "Read DM conversations for your own account (requires authToken + ct0 + sticky proxy).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "authToken": {
+            "title": "X auth token",
+            "type": "string",
+            "description": "Your X account login token (the 'auth_token' cookie). Required for any account-data feature (Notifications, Analytics, DM Inbox). HOW TO GET IT: 1) Log in to x.com in Chrome. 2) Press F12 → open the 'Application' tab → Cookies → https://x.com. 3) Copy the value of the cookie named 'auth_token'. Easier option: install the free 'Cookie-Editor' or 'EditThisCookie' Chrome extension, click it on x.com, and copy the 'auth_token' value. Treated as a secret and never logged.",
+            "sectionCaption": "🔐 Your X account (only for account-data features)",
+            "sectionDescription": "Fill this ONLY if you enabled Notifications, Analytics, or DM Inbox above — public features (search, profiles, tweets, followers, etc.) do NOT need any of this. Connect your own X account with your login token and a sticky (non-rotating) proxy you control. A stable IP keeps your login safe. All values are secrets and are never logged.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "ct0": {
+            "title": "X ct0 token (CSRF cookie)",
+            "type": "string",
+            "description": "Your X 'ct0' cookie value. Required for DM Inbox (and encrypted X Chat). Get it the same way as the auth token: F12 → Application tab → Cookies → https://x.com → copy the 'ct0' value (or use the Cookie-Editor extension). Treated as a secret and never logged.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "proxyHost": {
+            "title": "Proxy host",
+            "type": "string",
+            "description": "Your proxy server address, e.g. proxy.example.com or 123.45.67.89. From your proxy provider's dashboard. Use a sticky (non-rotating) residential/ISP proxy — do NOT use Apify's rotating proxy for a logged-in account.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "proxyPort": {
+            "title": "Proxy port",
+            "type": "string",
+            "description": "Your proxy port number, e.g. 8080. From your proxy provider's dashboard.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "proxyUsername": {
+            "title": "Proxy username",
+            "type": "string",
+            "description": "The username/login for your proxy. From your proxy provider's dashboard.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "proxyPassword": {
+            "title": "Proxy password",
+            "type": "string",
+            "description": "The password for your proxy. From your proxy provider's dashboard. Treated as a secret and never logged.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "userProxy": {
+            "title": "Full proxy string (advanced — optional)",
+            "type": "string",
+            "description": "Advanced: instead of the four proxy fields above, paste a full sticky proxy string in host:port@user:pass format (e.g. proxy.example.com:8080@myuser:mypass). If set, this overrides the separate fields. Required (via this field or the four above) for account-data features.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "notificationsType": {
+            "title": "Notifications type",
+            "type": "string",
+            "description": "Which notifications timeline to read.",
+            "default": "All",
+            "editor": "select",
+            "enum": ["All", "Verified", "Mentions"],
+            "enumTitles": ["All", "Verified", "Mentions"]
+        },
+        "notificationsMax": {
+            "title": "Max notifications",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "notificationsMaxPages": {
+            "title": "Max notification pages",
+            "type": "integer",
+            "description": "Maximum cursor pages when reading notifications.",
+            "default": 100,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "analyticsFromTime": {
+            "title": "Analytics from",
+            "type": "string",
+            "description": "ISO 8601 start time. Empty = 30 days ago.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "analyticsToTime": {
+            "title": "Analytics to",
+            "type": "string",
+            "description": "ISO 8601 end time. Empty = now.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "analyticsGranularity": {
+            "title": "Analytics granularity",
+            "type": "string",
+            "description": "Time bucket size for the analytics series.",
+            "default": "Daily",
+            "editor": "select",
+            "enum": ["Daily", "Weekly", "Monthly"],
+            "enumTitles": ["Daily", "Weekly", "Monthly"]
+        },
+        "analyticsShowVerifiedFollowers": {
+            "title": "Include verified follower metrics",
+            "type": "boolean",
+            "description": "Include verified follower counts in the analytics output.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "dmScope": {
+            "title": "DM inbox scope",
+            "type": "string",
+            "description": "Which DM inbox timelines to read.",
+            "default": "trusted",
+            "editor": "select",
+            "enum": ["trusted", "untrusted", "both"],
+            "enumTitles": ["Trusted", "Untrusted (requests)", "Both"]
+        },
+        "dmIncludeEncrypted": {
+            "title": "Include encrypted X Chat history",
+            "type": "boolean",
+            "description": "Also read encrypted X Chat history (requires xchatUserId and xchatPin).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "xchatUserId": {
+            "title": "X Chat user ID",
+            "type": "string",
+            "description": "Your numeric user ID for encrypted DM setup.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "xchatPin": {
+            "title": "X Chat PIN",
+            "type": "string",
+            "description": "Your X Chat PIN (4–6 digits) if reading encrypted history.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "dmConversationIds": {
+            "title": "Conversation IDs",
+            "type": "array",
+            "description": "Specific conversation IDs. Empty = list inbox.",
+            "editor": "stringList",
+            "default": []
+        },
+        "dmMaxMessages": {
+            "title": "Max messages per conversation",
+            "type": "integer",
+            "description": "0 = unlimited (bounded by maxItems).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "maxItems": {
+            "title": "Max items (global)",
+            "type": "integer",
+            "description": "Global ceiling for this run. Default 100,000 — high enough to scrape all followers/replies/engagers. Lower to cap cost. Note: free Apify-plan accounts are blocked from running this Actor — upgrade to a paid plan to access the data.",
+            "sectionCaption": "⚙️ Advanced",
+            "sectionDescription": "Global limits and retry behavior. Per-feature max of 0 means unlimited within maxItems.",
+            "default": 100000,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "maxRetries": {
+            "title": "Max retries",
+            "type": "integer",
+            "description": "Reactive retries on 429/5xx/transport errors before marking an item unavailable.",
+            "default": 5,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "retryBaseDelayMs": {
+            "title": "Retry base delay (ms)",
+            "type": "integer",
+            "description": "Initial backoff delay before the first retry (grows exponentially).",
+            "default": 2000,
+            "minimum": 100,
+            "editor": "number"
+        },
+        "retryMaxDelayMs": {
+            "title": "Retry max delay (ms)",
+            "type": "integer",
+            "description": "Maximum backoff delay between retries.",
+            "default": 30000,
+            "minimum": 1000,
+            "editor": "number"
+        },
+        "includeRaw": {
+            "title": "Include raw upstream payload",
+            "type": "boolean",
+            "description": "Attach untouched upstream JSON under the raw field on each record.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "cacheTtlSeconds": {
+            "title": "Cross-run cache TTL (seconds)",
+            "type": "integer",
+            "description": "Cache stable entities across runs in KV store. 0 = off (real-time).",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        }
+    },
+    "required": []
+}

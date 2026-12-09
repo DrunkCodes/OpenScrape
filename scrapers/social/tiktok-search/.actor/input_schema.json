@@ -1,0 +1,177 @@
+{
+    "title": "TikTok Search Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableKeywordSearch": {
+            "title": "Search by keyword",
+            "type": "boolean",
+            "description": "Find videos by topic/keyword. On by default with sample keywords so you can click Start immediately.",
+            "sectionCaption": "🎬 Search by keyword",
+            "sectionDescription": "Search TikTok videos by topic, then optionally enrich each video and apply filters for this path only.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "videoKeywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Topics to search (e.g. cooking, gym tips, skincare).",
+            "editor": "stringList",
+            "default": ["cooking", "gym tips"],
+            "prefill": ["cooking", "gym tips"]
+        },
+        "videoMaxResults": {
+            "title": "Videos per keyword",
+            "type": "integer",
+            "description": "Maximum videos to collect per keyword (1–100).",
+            "editor": "number",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "videoKeywordFetchEngagement": {
+            "title": "Full engagement details",
+            "type": "boolean",
+            "description": "On by default. Adds plays, likes, comments, shares, music, duration, and cover to each video row.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "videoKeywordFetchAccountDetails": {
+            "title": "Author account details",
+            "type": "boolean",
+            "description": "Optional. Adds author followers, bio, and verified status on each video row.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "videoKeywordMinPlays": {
+            "title": "Min play count",
+            "type": "integer",
+            "description": "Keep only videos at or above this play count (0 = no filter).",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "videoKeywordPublishedWithin": {
+            "title": "Published within",
+            "type": "string",
+            "description": "Only keep videos published in this time window.",
+            "editor": "select",
+            "enum": ["any", "7d", "30d", "90d"],
+            "enumTitles": ["Any time", "Past 7 days", "Past 30 days", "Past 90 days"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "tryClassicSearchApi": {
+            "title": "Extended search coverage",
+            "type": "boolean",
+            "description": "Optional. Widens keyword search to surface additional matching videos. Leave off for the fastest runs.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableHashtagSearch": {
+            "title": "Search by hashtag",
+            "type": "boolean",
+            "description": "Look up specific hashtags and optionally collect the videos under them.",
+            "sectionCaption": "🏷️ Search by hashtag",
+            "sectionDescription": "Enter hashtag names (without #) and optionally collect the videos under each one.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "hashtags": {
+            "title": "Hashtags",
+            "type": "array",
+            "description": "Hashtag names without # (e.g. cooking, gymtok).",
+            "editor": "stringList",
+            "default": ["cooking", "fyp"],
+            "prefill": ["cooking", "fyp"]
+        },
+        "hashtagFetchVideos": {
+            "title": "Fetch videos for hashtags",
+            "type": "boolean",
+            "description": "Also collect videos under each hashtag. Off = hashtag info only.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "hashtagMaxVideos": {
+            "title": "Videos per hashtag",
+            "type": "integer",
+            "description": "Maximum videos per hashtag when video fetch is on (1–50).",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "hashtagFetchEngagement": {
+            "title": "Full engagement details",
+            "type": "boolean",
+            "description": "On by default. Adds plays, likes, comments, shares, music, duration, and cover to each hashtag video.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "hashtagFetchAccountDetails": {
+            "title": "Author account details",
+            "type": "boolean",
+            "description": "Optional. Adds author followers, bio, and verified status on each hashtag video.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "region": {
+            "title": "Region / market",
+            "type": "string",
+            "description": "Market for search results (affects language and trending).",
+            "sectionCaption": "⚙️ Region & delivery",
+            "sectionDescription": "Records stream to the dataset as they are collected. Volume is controlled by the limits above. Optional webhook POSTs each record in real time.",
+            "editor": "textfield",
+            "default": "US",
+            "prefill": "US"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset as it is collected — this webhook is an additional real-time push (CRM, Slack, Zapier, Make, custom API).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = short Slack-friendly message.",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"],
+            "default": "json",
+            "prefill": "json"
+        },
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Attach extended source fragments on each record. Larger output — for advanced users only.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "maxItems": {
+            "title": "Max items (soft cap)",
+            "type": "integer",
+            "description": "Soft safety ceiling on total dataset rows (1–1,000,000). Feature limits above control real volume.",
+            "editor": "number",
+            "default": 1000000,
+            "prefill": 1000000,
+            "minimum": 1,
+            "maximum": 1000000
+        }
+    }
+}

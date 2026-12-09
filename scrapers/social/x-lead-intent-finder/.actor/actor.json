@@ -1,0 +1,24 @@
+{
+    "actorSpecification": 1,
+    "name": "x-real-time-lead-and-intent-finder",
+    "title": "X Real-Time Lead & Intent Finder",
+    "description": "Turn X (Twitter) into a warm, scored lead pipeline. Scans tweets, replies, and bios for real buying/help intent about your product or category, then ranks each prospect 0–100.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 7200
+    }
+}

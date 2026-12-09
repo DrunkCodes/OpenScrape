@@ -1,0 +1,278 @@
+{
+    "title": "Reed Jobs Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobSearch": {
+            "title": "Job search",
+            "type": "boolean",
+            "description": "Search Reed.co.uk by keyword and location. Enabled by default — run immediately with the prefilled example below.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Collect UK job listings by keyword and location. Each keyword runs as its own search. Results include title, company, salary, location, and description when enabled.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "jobKeywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "One search per keyword (e.g. software engineer, data analyst, project manager).",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer"]
+        },
+        "jobLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "City or region on Reed.co.uk (e.g. London, Manchester, Birmingham). Leave empty for UK-wide results.",
+            "editor": "textfield",
+            "default": "London",
+            "prefill": "London"
+        },
+        "jobTitle": {
+            "title": "Title filter",
+            "type": "string",
+            "description": "Optional. Narrow results to jobs whose title contains this text.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobCompany": {
+            "title": "Company filter",
+            "type": "string",
+            "description": "Optional. Narrow results to a specific employer name.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobTypes": {
+            "title": "Contract type",
+            "type": "array",
+            "description": "Filter by permanent, contract, or temporary roles.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["permanent", "contract", "temporary"],
+                "enumTitles": ["Permanent", "Contract", "Temporary"]
+            },
+            "default": [],
+            "prefill": []
+        },
+        "jobEmploymentHours": {
+            "title": "Employment hours",
+            "type": "array",
+            "description": "Filter by full-time or part-time roles.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["full_time", "part_time"],
+                "enumTitles": ["Full-time", "Part-time"]
+            },
+            "default": [],
+            "prefill": []
+        },
+        "jobRemote": {
+            "title": "Work style",
+            "type": "array",
+            "description": "Filter by remote, hybrid, or on-site work arrangements.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["remote", "hybrid", "onsite"],
+                "enumTitles": ["Remote", "Hybrid", "On-site"]
+            },
+            "default": [],
+            "prefill": []
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Show only jobs posted within this window.",
+            "default": "any",
+            "prefill": "any",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"]
+        },
+        "jobSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "Order results by relevance or most recently posted.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "date"],
+            "enumTitles": ["Relevance", "Most recent"]
+        },
+        "graduateOnly": {
+            "title": "Graduate jobs only",
+            "type": "boolean",
+            "description": "Return only graduate-level listings.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "directEmployerOnly": {
+            "title": "Direct employer only",
+            "type": "boolean",
+            "description": "Prefer listings posted directly by employers.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "hideTrainingJobs": {
+            "title": "Hide training listings",
+            "type": "boolean",
+            "description": "Exclude training and course-style listings from results.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "salaryFrom": {
+            "title": "Minimum salary (GBP)",
+            "type": "integer",
+            "description": "Minimum annual salary in British pounds. Set to 0 for no minimum.",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "salaryTo": {
+            "title": "Maximum salary (GBP)",
+            "type": "integer",
+            "description": "Maximum annual salary in British pounds. Set to 0 for no maximum.",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "proximityMiles": {
+            "title": "Search radius (miles)",
+            "type": "integer",
+            "description": "Distance around your location to include in results.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 0,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per keyword",
+            "type": "integer",
+            "description": "Maximum jobs to collect for each keyword search.",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "fetchJobDetails": {
+            "title": "Include full descriptions",
+            "type": "boolean",
+            "description": "Collect the complete job description, sector, and employer details for each listing.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enableCompanyJobs": {
+            "title": "Company jobs",
+            "type": "boolean",
+            "description": "Collect all open roles from Reed employer profile pages.",
+            "sectionCaption": "🏢 Company jobs",
+            "sectionDescription": "Monitor hiring at specific companies. Paste Reed company profile URLs or paths.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "companyUrls": {
+            "title": "Company profile URLs",
+            "type": "array",
+            "description": "Reed employer profile links (e.g. https://www.reed.co.uk/jobs/awin-69909/p69909).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "jobsPerCompany": {
+            "title": "Jobs per company",
+            "type": "integer",
+            "description": "Maximum jobs to collect from each company profile.",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Job links",
+            "type": "boolean",
+            "description": "Collect structured data from individual Reed job URLs you already have.",
+            "sectionCaption": "🔗 Job links",
+            "sectionDescription": "Enrich or refresh a list of Reed job URLs in one run.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "jobUrls": {
+            "title": "Job URLs",
+            "type": "array",
+            "description": "Full Reed job page URLs (e.g. https://www.reed.co.uk/jobs/software-engineer/57102667).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap across all enabled features in one run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Streaming, webhooks, and shared limits. Every record is saved to your dataset as it is collected — safe for long runs.",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1,
+            "maximum": 10000,
+            "editor": "number"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new job is also POSTed to this URL (CRM, Slack, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full job record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "includeRaw": {
+            "title": "Include extended record data",
+            "type": "boolean",
+            "description": "Attach extended source data on each record. Larger output — for advanced integrations only.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "proxyConfiguration": {
+            "title": "Proxy configuration",
+            "type": "object",
+            "description": "Apify proxy settings. UK residential proxy is enabled by default for reliable Reed.co.uk access.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            }
+        }
+    }
+}

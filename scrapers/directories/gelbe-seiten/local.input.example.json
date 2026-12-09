@@ -1,0 +1,15 @@
+{
+    "enableCitySearch": true,
+    "cityTasks": [
+        { "category": "steuerberater", "city": "berlin", "maxResults": 10 }
+    ],
+    "enableKeywordSearch": false,
+    "keywordTasks": [
+        { "keyword": "steuerberater", "maxResults": 10 }
+    ],
+    "enableEnrichment": false,
+    "enableListingDetails": false,
+    "enableLeadDetails": false,
+    "enableReviews": false,
+    "concurrency": 2
+}

@@ -1,0 +1,170 @@
+{
+    "title": "Houzz Real-Time Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Search",
+            "type": "boolean",
+            "description": "Search the Houzz professional directory by category and location. Enabled by default. Free Apify accounts are limited to a small sample per run — upgrade to a paid plan for full, unlimited data.",
+            "sectionCaption": "🔎 Categories & locations",
+            "sectionDescription": "Run several category + location pairs in one run. Each row is a professional or business with name, category, rating, review count, phone, website, address, services and service areas when listed. Add more rows to cover more trades and more cities.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Add one row per search. Pair a category with a city or area.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "query": "general-contractor", "location": "Austin, TX", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "title": "Category",
+                        "type": "string",
+                        "description": "Professional category to search (e.g. \"general-contractor\", \"interior-designer\", \"architect\", \"kitchen-and-bath-remodeler\", \"landscape-contractor\", \"roofing-contractor\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "City or area for this category (e.g. \"Austin, TX\", \"New York, NY\"). Keep the \"City, ST\" format for best precision. Leave empty for a nationwide search.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max professionals",
+                        "type": "integer",
+                        "description": "Maximum professionals for this task. Uses the default below when omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max professionals per task",
+            "type": "integer",
+            "description": "Default maximum professionals per search task. A row's own Max professionals value overrides it. Raise this to collect more per task.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxResultSetsPerTask": {
+            "title": "Max result batches per task",
+            "type": "integer",
+            "description": "Depth limit for each search task. Each batch holds up to 15 professionals, so 8 batches is roughly 120 per task. Raise it only for very large jobs — a run stops as soon as Max total items is reached.",
+            "editor": "number",
+            "default": 8,
+            "prefill": 8,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Collect extra lead details for every professional: the contact information on their full profile record plus public contact addresses listed on their own website. Adds a little extra time per professional. Professionals with no findable details are still exported — you always get the complete list, never a filtered one.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "When enabled, each row is enriched with website, email addresses and social profiles where publicly listed. Nothing is filtered out when details are missing, so output stays complete and run length stays predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "leadDetailsSiteLookups": {
+            "title": "Extra website lookups per professional",
+            "type": "integer",
+            "description": "How many extra contact sections to check on each professional's own website while looking for an email address (contact, about, team, quote). More lookups mean more chances to find an address and a slightly longer run. Set to 1 for the fastest runs.",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 8
+        },
+        "enableProfileDetails": {
+            "title": "Professional Details",
+            "type": "boolean",
+            "description": "Collect full structured records for specific Houzz links you already have — a professional profile link, or a directory listing link (which expands into every professional it holds).",
+            "sectionCaption": "📍 Professional Details & Reviews",
+            "sectionDescription": "Paste links you already have to pull complete records: name, category, phone, website, address, services, service areas, licence details, badges, project count and featured reviews.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "profileUrls": {
+            "title": "Houzz links",
+            "type": "array",
+            "description": "Professional profile links or directory listing links. One per entry.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Export the reviews that are published on the professional's own record (featured review and most recent review) as separate rows tagged featureType = reviews.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "reviewProfileUrls": {
+            "title": "Review links",
+            "type": "array",
+            "description": "Professional profile links to read published reviews from. Falls back to the Houzz links above when left empty.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total rows for the whole run, across all tasks and features. Raise it for large jobs (e.g. 1000 or 10000). Free Apify accounts are capped to a small sample per run regardless of this value.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Webhooks & connection",
+            "sectionDescription": "Stream each new record to your own webhook as soon as it is collected. Delivery failures never stop the run or the dataset writes.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = the full record object; slack = a Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "A US residential connection is enabled by default for reliable collection.",
+            "sectionDescription": "US residential proxy is on by default. Change it here only if you need a different country or your own proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

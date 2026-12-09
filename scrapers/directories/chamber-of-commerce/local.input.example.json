@@ -1,0 +1,11 @@
+{
+    "enableSearch": true,
+    "searchTasks": [
+        { "keyword": "chamber of commerce", "location": "Los Angeles, CA", "maxResults": 10 },
+        { "keyword": "plumber", "location": "Austin, TX", "maxResults": 10 }
+    ],
+    "maxResultsPerTask": 10,
+    "enableLeadDetails": true,
+    "maxItems": 20,
+    "useProxy": false
+}

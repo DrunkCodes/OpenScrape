@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "google-maps-real-time-data",
+    "title": "Google Maps Real-Time Data",
+    "description": "Collect Google Maps business data at scale: multi-city keyword search, nearby discovery, place details, email discovery, lead filters, and URL scraping. Structured JSON streamed to your dataset in real time.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 3600
+    }
+}

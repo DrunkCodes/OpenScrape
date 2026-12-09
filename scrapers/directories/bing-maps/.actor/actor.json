@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "bing-maps-real-time-data",
+    "title": "Bing Maps Real-Time Data",
+    "description": "Collect Bing Maps local business data at scale: multi-city keyword search, nearby category discovery, place details, email discovery, and lead filters. Structured JSON streamed to your dataset in real time.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 3600
+    }
+}

@@ -1,0 +1,161 @@
+{
+    "title": "Avvo Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Search",
+            "type": "boolean",
+            "description": "Find lawyers by practice area and location. Enabled by default.",
+            "sectionCaption": "🔎 Search terms & locations",
+            "sectionDescription": "Run multiple practice-area + location pairs in one run. Each row includes name, rating, review count, and contact details when available. Enable lead details below for emails and firm websites.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Add one row per search. Pair a practice area with a city and state.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "practiceArea": "personal-injury", "location": "Austin, TX", "lawyersPerTask": 10 },
+                { "practiceArea": "family-law", "location": "Dallas, TX", "lawyersPerTask": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "practiceArea": {
+                        "title": "Practice area",
+                        "type": "string",
+                        "description": "Practice area slug (e.g. \"personal-injury\", \"family-law\", \"criminal-defense\", \"divorce\", \"bankruptcy\", \"immigration\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "City + state for this search (e.g. \"Austin, TX\", \"Chicago, IL\"). Use a US state code after the comma.",
+                        "editor": "textfield"
+                    },
+                    "lawyersPerTask": {
+                        "title": "Max lawyers",
+                        "type": "integer",
+                        "description": "Maximum lawyers for this task. Uses the global default below if omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["practiceArea", "location"]
+            }
+        },
+        "lawyersPerTask": {
+            "title": "Default max lawyers per task",
+            "type": "integer",
+            "description": "Default maximum lawyers per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxDepthPerTask": {
+            "title": "Max depth per task",
+            "type": "integer",
+            "description": "Maximum depth to collect for each search task (safety cap for very large runs).",
+            "editor": "number",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "minRating": {
+            "title": "Minimum rating",
+            "type": "number",
+            "description": "Only keep lawyers rated at least this high (0–5). Leave empty for no filter.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 5
+        },
+
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Visit each lawyer's profile to add phone, firm name, practice areas, years licensed, and — when listed — the firm website, then scan the firm's own site for emails and social profiles. Adds a little extra time per lawyer. Recommended for outreach and CRM enrichment.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Enrich every lawyer with contact details for sales prospecting. Results are never filtered — every lawyer goes to the dataset, even when no lead details can be found, so output volume stays predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "crawlFirmSites": {
+            "title": "Find emails on firm websites",
+            "type": "boolean",
+            "description": "When a profile lists the firm's website, scan that site for contact emails and social profiles. Requires lead details. Adds a little extra time per lawyer with a website.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+
+        "enableProfileUrls": {
+            "title": "Lawyer Profiles by URL",
+            "type": "boolean",
+            "description": "Enrich specific Avvo profile URLs you already have.",
+            "sectionCaption": "🔗 Lawyer Profiles by URL",
+            "sectionDescription": "Paste profile URLs directly — full details plus lead enrichment for each URL. Results are never filtered by lead completeness.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "profileUrls": {
+            "title": "Profile URLs",
+            "type": "array",
+            "description": "Avvo lawyer profile URLs (one per line).",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+).",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features. Free Apify accounts are limited to a small sample per run — upgrade to a paid Apify plan for full, unlimited data.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "A residential US proxy connection is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

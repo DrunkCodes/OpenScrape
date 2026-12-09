@@ -1,0 +1,19 @@
+{
+    "actorSpecification": 1,
+    "name": "etsy-real-time-data",
+    "title": "Etsy Real-Time Data",
+    "description": "Live Etsy resale intelligence for vintage sellers, cross-listers, and pricing teams: discover listings, track shop inventory, research sellers, and monitor sold history with structured results and real-time alerts.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": { "templateId": "ts-start" },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": { "dataset": "./dataset_schema.json" },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": { "build": "latest", "memoryMbytes": 512, "timeoutSecs": 10000 }
+}

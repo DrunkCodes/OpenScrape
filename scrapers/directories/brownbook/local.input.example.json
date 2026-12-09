@@ -1,0 +1,13 @@
+{
+    "enableSearch": true,
+    "searchTasks": [
+        { "keyword": "plumber", "location": "New York", "country": "United States", "maxResults": 10 }
+    ],
+    "enableScrapeByUrl": false,
+    "scrapeUrls": [],
+    "enableListingDetails": false,
+    "enableLeadDetails": false,
+    "concurrency": 2,
+    "webhookUrl": "",
+    "webhookFormat": "json"
+}

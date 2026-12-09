@@ -1,0 +1,141 @@
+{
+    "title": "Lever Boards Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableBoardJobs": {
+            "title": "Board jobs",
+            "type": "boolean",
+            "description": "Collect live job openings from Lever company boards. Enabled by default.",
+            "sectionCaption": "💼 Board jobs",
+            "sectionDescription": "Run keyword searches across company career boards. Each run streams title, company, location, department, team, workplace type, posting dates, and descriptions to your dataset in real time.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "companySlugs": {
+            "title": "Company boards",
+            "type": "array",
+            "description": "Company board names as they appear in jobs.lever.co URLs (e.g. spotify for jobs.lever.co/spotify). One search runs per company.",
+            "editor": "stringList",
+            "default": ["spotify"],
+            "prefill": ["spotify"]
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Search terms matched against job title, department, team, location, and description (e.g. engineer, designer, marketing). Empty = all openings on the selected boards.",
+            "editor": "stringList",
+            "default": ["engineer"],
+            "prefill": ["engineer"]
+        },
+        "jobLocation": {
+            "title": "Location filter",
+            "type": "string",
+            "description": "Optional filter on the job location (e.g. New York, Remote, London). Partial match.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobDepartment": {
+            "title": "Department filter",
+            "type": "string",
+            "description": "Optional filter on the department or team (e.g. Engineering, Design, Marketing). Partial match.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "remoteOnly": {
+            "title": "Remote jobs only",
+            "type": "boolean",
+            "description": "Keep only jobs marked as remote.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return jobs posted within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "jobsPerCompany": {
+            "title": "Jobs per company",
+            "type": "integer",
+            "description": "Maximum jobs to return per company/keyword combination (1-200). Default 10 for fast demo runs.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full details",
+            "type": "boolean",
+            "description": "Refreshes each row with the latest full job description, sections, and posting dates. Adds a little extra time per record. Off = fast cards from the board listing.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "enableScrapeByUrl": {
+            "title": "Job links",
+            "type": "boolean",
+            "description": "Collect structured data from individual Lever job page URLs.",
+            "sectionCaption": "🔗 Job links",
+            "sectionDescription": "Paste Lever job URLs (jobs.lever.co/COMPANY/ID) to collect title, company, location, department, workplace type, posting dates, and full description on every row.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "jobUrls": {
+            "title": "Job URLs",
+            "type": "array",
+            "description": "Lever job page URLs (https://jobs.lever.co/spotify/223f9722-3579-4ff2-b123-e4cc7b0c1a64) to collect.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional HTTPS URL. Each record is always saved to the dataset — the webhook sends an additional real-time POST per job (CRM, Slack, Zapier, Make, custom pipelines).",
+            "sectionCaption": "⚙️ Output & delivery",
+            "sectionDescription": "Streaming, webhooks, and global limits. Every record is always written to your Apify dataset in real time. Free trial: 2 results per run on the free plan.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full job record. slack = compact Slack incoming-webhook message.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify proxy configuration. Residential US proxy is recommended for consistent results on large runs.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential US proxy recommended for reliable, high-volume runs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

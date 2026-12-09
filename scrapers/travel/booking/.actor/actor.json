@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "booking-real-time-data",
+    "title": "Booking Real-Time Data",
+    "description": "Collect Booking.com property data at scale: multi-destination property discovery with star ratings, review scores, guest-review counts, prices, coordinates and location details, plus market breakdowns, filters and real-time dataset/webhook delivery.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 3600
+    }
+}

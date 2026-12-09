@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "reed-jobs-real-time-data",
+    "title": "Reed Jobs Real-Time Data",
+    "description": "Collect Reed.co.uk UK job listings in real time as structured JSON. Keyword search with full filters, company profile jobs, and direct job URL enrichment. Streamed dataset output, optional webhook, LLM-ready records.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 900
+    }
+}

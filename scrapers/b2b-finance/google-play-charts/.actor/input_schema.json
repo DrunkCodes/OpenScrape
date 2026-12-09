@@ -1,0 +1,306 @@
+{
+    "title": "Google Play Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Market country",
+            "type": "string",
+            "description": "Two-letter country code for localized storefront data (ratings, prices, charts). Affects currency and the recommended proxy country.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the Google Play market for this run.",
+            "editor": "textfield",
+            "default": "US",
+            "prefill": "US"
+        },
+        "language": {
+            "title": "Language",
+            "type": "string",
+            "description": "Two-letter language code for titles and descriptions, e.g. en, es, de, fr, pt, ja.",
+            "editor": "textfield",
+            "default": "en",
+            "prefill": "en"
+        },
+        "enableAppSearch": {
+            "title": "App Search",
+            "type": "boolean",
+            "description": "Live keyword search across Google Play — apps and games by name, category, or topic. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 App Search",
+            "sectionDescription": "Find live apps by keyword. Great for competitor discovery, category research, and keyword coverage.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "One or more search terms, e.g. \"spotify\", \"photo editor\", \"minecraft\". Required when App Search is on.",
+            "editor": "stringList",
+            "default": ["spotify", "minecraft"],
+            "prefill": ["spotify", "minecraft"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per query",
+            "type": "integer",
+            "description": "Maximum apps to return for each query (1–100). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full app details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType app_search, detailsFetched=true) but is enriched with description, screenshots, update date, developer contacts, and install totals. Adds a little extra time per app. When off, you get fast search cards with title, rating, installs, and price. Every discovered app is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableTopCharts": {
+            "title": "Top Charts",
+            "type": "boolean",
+            "description": "Ranked Top free, Top paid, and Top grossing apps and games per category and country — with live rank positions.",
+            "sectionCaption": "🏆 Top Charts",
+            "sectionDescription": "Track chart movers, new entries, pricing, and rating leaders by market.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "chartCollections": {
+            "title": "Chart collections",
+            "type": "array",
+            "description": "Which ranked charts to collect (one or more of: top_free, top_paid, top_grossing). Required when Top Charts is on.",
+            "editor": "stringList",
+            "default": ["top_free"],
+            "prefill": ["top_free"]
+        },
+        "chartCategory": {
+            "title": "Chart category",
+            "type": "string",
+            "description": "App category for the charts: GAME, APPLICATION, or a subcategory such as GAME_ACTION, GAME_PUZZLE, COMMUNICATION, SOCIAL, PHOTOGRAPHY, MUSIC_AND_AUDIO.",
+            "default": "GAME",
+            "prefill": "GAME",
+            "editor": "select",
+            "enum": ["GAME", "APPLICATION", "GAME_ACTION", "GAME_ADVENTURE", "GAME_ARCADE", "GAME_CASUAL", "GAME_PUZZLE", "GAME_RACING", "GAME_ROLE_PLAYING", "GAME_SIMULATION", "GAME_STRATEGY", "COMMUNICATION", "SOCIAL", "ENTERTAINMENT", "MUSIC_AND_AUDIO", "PHOTOGRAPHY", "VIDEO_PLAYERS", "SHOPPING", "FINANCE", "HEALTH_AND_FITNESS", "EDUCATION", "PRODUCTIVITY", "TRAVEL_AND_LOCAL", "SPORTS", "TOOLS", "NEWS_AND_MAGAZINES", "PERSONALIZATION", "LIFESTYLE"],
+            "enumTitles": ["Games", "Apps", "Action games", "Adventure games", "Arcade games", "Casual games", "Puzzle games", "Racing games", "Role playing games", "Simulation games", "Strategy games", "Communication", "Social", "Entertainment", "Music & Audio", "Photography", "Video players", "Shopping", "Finance", "Health & Fitness", "Education", "Productivity", "Travel & Local", "Sports", "Tools", "News & Magazines", "Personalization", "Lifestyle"]
+        },
+        "chartsMaxResults": {
+            "title": "Max apps per chart",
+            "type": "integer",
+            "description": "Maximum ranked apps to return per chart (1–200). Default 10.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "chartsFetchFullDetails": {
+            "title": "Enrich charts with full app details",
+            "type": "boolean",
+            "description": "When on, each chart row stays ONE row (featureType top_charts, detailsFetched=true) but is enriched with description, screenshots, and developer contacts. Adds a little extra time per app.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableAppDetails": {
+            "title": "App Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific apps by package name or store URL.",
+            "sectionCaption": "📦 App Details",
+            "sectionDescription": "Full description, ratings, installs, screenshots, update info, content rating, and developer contacts.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "appIds": {
+            "title": "App package names (optional)",
+            "type": "array",
+            "description": "Google Play package names, e.g. com.spotify.music, com.mojang.minecraftpe.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "appUrls": {
+            "title": "App URLs (optional)",
+            "type": "array",
+            "description": "Full Google Play app URLs (https://play.google.com/store/apps/details?id=...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableDeveloperApps": {
+            "title": "Developer Apps",
+            "type": "boolean",
+            "description": "Collect the full app portfolio of any developer — track competitor catalogs and launch velocity.",
+            "sectionCaption": "🏢 Developer Apps",
+            "sectionDescription": "Paginated publisher inventory for the developers listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "developerIds": {
+            "title": "Developer names",
+            "type": "array",
+            "description": "Developer names as shown on Google Play (e.g. Spotify AB, Mojang) or numeric dev ids. Shared with Developer URLs below.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["Spotify AB"]
+        },
+        "developerUrls": {
+            "title": "Developer URLs (optional)",
+            "type": "array",
+            "description": "Full Google Play developer page URLs (https://play.google.com/store/apps/developer?id=...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "developerMaxApps": {
+            "title": "Max apps per developer",
+            "type": "integer",
+            "description": "Maximum apps to collect per developer (1–200).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "enableSimilarApps": {
+            "title": "Similar Apps",
+            "type": "boolean",
+            "description": "Collect the similar-app recommendations shown on any app's page — map competitive neighborhoods.",
+            "sectionCaption": "🔗 Similar Apps",
+            "sectionDescription": "Uses the app package names or URLs listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "similarAppIds": {
+            "title": "Reference app package names",
+            "type": "array",
+            "description": "Package names to find similar apps for, e.g. com.spotify.music.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "similarAppUrls": {
+            "title": "Reference app URLs (optional)",
+            "type": "array",
+            "description": "Full Google Play app URLs to find similar apps for.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "similarMaxResults": {
+            "title": "Max similar apps per reference",
+            "type": "integer",
+            "description": "Maximum similar apps to collect per reference app (1–100).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "enableReviews": {
+            "title": "App Reviews",
+            "type": "boolean",
+            "description": "Collect featured user reviews — author, star rating, date, text, and helpful counts. Ideal for sentiment and support-issue mining.",
+            "sectionCaption": "⭐ App Reviews",
+            "sectionDescription": "Featured reviews for the apps listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "reviewAppIds": {
+            "title": "Review app package names",
+            "type": "array",
+            "description": "Package names to collect reviews for, e.g. com.spotify.music.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "reviewUrls": {
+            "title": "Review app URLs (optional)",
+            "type": "array",
+            "description": "Full Google Play app URLs to collect reviews for.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "reviewsMaxPerApp": {
+            "title": "Max reviews per app",
+            "type": "integer",
+            "description": "Maximum featured reviews to collect per app (1–50).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "reviewsSort": {
+            "title": "Review order",
+            "type": "string",
+            "description": "Which featured reviews to prefer.",
+            "default": "most_helpful",
+            "prefill": "most_helpful",
+            "editor": "select",
+            "enum": ["most_helpful", "newest", "highest", "lowest"],
+            "enumTitles": ["Most helpful", "Newest", "Highest rated", "Lowest rated"]
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Google Play URL — app page, developer page, search, category, or collection.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured app intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Google Play URLs",
+            "type": "array",
+            "description": "Any Google Play store URL: app, developer, search, category, or collection page.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://play.google.com/store/apps/details?id=com.spotify.music"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom monitoring bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time chart and review alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match the country to the Market country above (US by default).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

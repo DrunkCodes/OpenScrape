@@ -1,0 +1,22 @@
+export const LogMessages = {
+    requestRetry: 'Busy — retrying shortly…',
+    fundingPage: 'Funding announcements found on the funding & exits listing.',
+    fundingPageUnavailable: 'Funding listing unavailable right now — continuing with other sources.',
+    feedRead: (stories: number) => `Latest news feed read (${stories} stories).`,
+    feedUnavailable: 'News feed unavailable right now — continuing with other sources.',
+    startupsPage: 'Startup stories found on the startups listing.',
+    startupsPageUnavailable: 'Startups listing unavailable right now — continuing with other sources.',
+    searchFound: (term: string, found: number) => `Search for "${term}" found ${found} stories.`,
+    searchUnavailable: (term: string) => `Search for "${term}" unavailable right now — continuing.`,
+    readingStories: (count: number) => `Reading ${count} stories for companies…`,
+    companiesFromStory: (count: number, title: string) =>
+        `${count} compan${count > 1 ? 'ies' : 'y'} from “${title.slice(0, 70)}”.`,
+    noCompanyFromStory: 'No company found in a story — skipped.',
+    storySkipped: 'Skipped a story (source did not respond in time).',
+    storyNoTitle: 'Skipped a story without a readable title.',
+    leadDetailsBatch: (count: number) => `Adding lead details for ${count} companies…`,
+    leadDetailsDone: 'Lead details added where available.',
+    leadDetailsFailed: 'Lead details unavailable for this run — records were saved without them.',
+    spendingLimitReached: 'User spending limit reached — stopping further collection to avoid unpaid work.',
+    spendingLimitGraceful: 'Spending limit for this run reached — finished gracefully.',
+} as const;

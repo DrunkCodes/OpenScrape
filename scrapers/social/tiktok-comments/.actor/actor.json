@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "tiktok-comments-scraper",
+    "title": "TikTok Comments Scraper",
+    "description": "Collect TikTok comments by keyword or video URL and optionally enrich each commenter into a full creator profile. Results stream straight to your dataset, with optional real-time webhook delivery.",
+    "version": "1.1",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 1024,
+        "timeoutSecs": 36000
+    }
+}

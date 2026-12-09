@@ -1,0 +1,55 @@
+{
+  "name": "openscrape",
+  "version": "1.0.0",
+  "description": "Open-source, agent-ready collection of 110+ real-time web scrapers across business directories, jobs, e-commerce, social media, real estate, travel, and B2B platforms. Plug in your proxy and scrape via CLI or MCP.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DrunkCodes/OpenScrape.git"
+  },
+  "homepage": "https://github.com/DrunkCodes/OpenScrape#readme",
+  "bugs": {
+    "url": "https://github.com/DrunkCodes/OpenScrape/issues"
+  },
+  "keywords": [
+    "web-scraping",
+    "scraper",
+    "scrapers",
+    "ai-agents",
+    "mcp",
+    "mcp-server",
+    "lead-generation",
+    "data-extraction",
+    "google-maps-scraper",
+    "linkedin-scraper",
+    "indeed-scraper",
+    "amazon-scraper",
+    "zillow-scraper",
+    "reddit-scraper",
+    "tiktok-scraper",
+    "twitter-scraper",
+    "yelp-scraper",
+    "airbnb-scraper",
+    "ecommerce-scraper",
+    "job-scraper",
+    "real-time-data",
+    "open-source"
+  ],
+  "bin": {
+    "openscrape": "./packages/cli/bin/openscrape.mjs",
+    "openscrape-mcp": "./packages/mcp/bin/openscrape-mcp.mjs"
+  },
+  "scripts": {
+    "openscrape": "node packages/cli/bin/openscrape.mjs",
+    "mcp": "node packages/mcp/bin/openscrape-mcp.mjs",
+    "catalog:generate": "node scripts/generate-catalog.mjs",
+    "audit:secrets": "node scripts/secret-scan.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3"
+  }
+}

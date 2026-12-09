@@ -1,0 +1,405 @@
+{
+    "title": "Reddit Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSubredditPosts": {
+            "title": "Subreddit Posts",
+            "type": "boolean",
+            "description": "Fetch posts from one or more subreddits (hot, new, top, rising, controversial). Enabled by default.",
+            "sectionCaption": "🔥 Subreddit Posts",
+            "sectionDescription": "Scrape post listings from subreddits. Enabled by default.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "subreddits": {
+            "title": "Subreddits",
+            "type": "array",
+            "description": "Subreddit names or URLs (without r/ prefix is fine). Required when Subreddit Posts is enabled.",
+            "editor": "stringList",
+            "default": ["technology"],
+            "prefill": ["technology"]
+        },
+        "postSort": {
+            "title": "Post sort",
+            "type": "string",
+            "description": "How to sort subreddit post listings.",
+            "default": "hot",
+            "editor": "select",
+            "enum": ["hot", "new", "top", "rising", "controversial"],
+            "enumTitles": ["Hot", "New", "Top", "Rising", "Controversial"]
+        },
+        "postTime": {
+            "title": "Time filter",
+            "type": "string",
+            "description": "Time window for top/controversial sorts.",
+            "default": "day",
+            "editor": "select",
+            "enum": ["hour", "day", "week", "month", "year", "all"],
+            "enumTitles": ["Past hour", "Past day", "Past week", "Past month", "Past year", "All time"]
+        },
+        "postsPerSubreddit": {
+            "title": "Posts per subreddit",
+            "type": "integer",
+            "description": "Maximum posts to return per subreddit (1–1000).",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enablePostComments": {
+            "title": "Post & Comments",
+            "type": "boolean",
+            "description": "Fetch a post plus its full comment thread.",
+            "sectionCaption": "💬 Post & Comments",
+            "sectionDescription": "Scrape individual posts and nested comment threads.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "postUrls": {
+            "title": "Post URLs or IDs",
+            "type": "array",
+            "description": "Reddit post URLs or post IDs to scrape with comments.",
+            "editor": "stringList",
+            "default": []
+        },
+        "commentSort": {
+            "title": "Comment sort",
+            "type": "string",
+            "description": "Sort order for comments on each post.",
+            "default": "confidence",
+            "editor": "select",
+            "enum": ["confidence", "best", "top", "new", "controversial", "old", "qa"],
+            "enumTitles": ["Confidence", "Best", "Top", "New", "Controversial", "Old", "Q&A"]
+        },
+        "maxCommentsPerPost": {
+            "title": "Max comments per post",
+            "type": "integer",
+            "description": "Maximum comments to collect per post (1–5000).",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 5000,
+            "editor": "number"
+        },
+        "maxCommentDepth": {
+            "title": "Max comment depth",
+            "type": "integer",
+            "description": "Maximum nesting depth for comment threads.",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "expandMoreComments": {
+            "title": "Expand \"load more\" comments",
+            "type": "boolean",
+            "description": "Follow Reddit \"load more comments\" placeholders for deeper threads.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "commentTreeFormat": {
+            "title": "Comment output format",
+            "type": "string",
+            "description": "flat = one row per comment; nested = nested replies on parent rows.",
+            "default": "flat",
+            "editor": "select",
+            "enum": ["flat", "nested"],
+            "enumTitles": ["Flat (one row per comment)", "Nested (replies embedded)"]
+        },
+        "enableSearch": {
+            "title": "Search",
+            "type": "boolean",
+            "description": "Search Reddit by keyword site-wide or within subreddits.",
+            "sectionCaption": "🔎 Search",
+            "sectionDescription": "Keyword search for posts, subreddits, or users.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "Keywords to search (1–20). Required when Search is enabled.",
+            "editor": "stringList",
+            "default": []
+        },
+        "searchSubreddits": {
+            "title": "Restrict search to subreddits",
+            "type": "array",
+            "description": "Leave empty for site-wide search, or list subreddits to scope each query.",
+            "editor": "stringList",
+            "default": []
+        },
+        "searchSort": {
+            "title": "Search sort",
+            "type": "string",
+            "description": "How to sort Reddit search results.",
+            "default": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "hot", "top", "new", "comments"],
+            "enumTitles": ["Relevance", "Hot", "Top", "New", "Most comments"]
+        },
+        "searchTime": {
+            "title": "Search time filter",
+            "type": "string",
+            "description": "Time window for search results (applies to top and relevance sorts).",
+            "default": "all",
+            "editor": "select",
+            "enum": ["hour", "day", "week", "month", "year", "all"],
+            "enumTitles": ["Past hour", "Past day", "Past week", "Past month", "Past year", "All time"]
+        },
+        "searchType": {
+            "title": "Search result type",
+            "type": "string",
+            "description": "Whether to return posts, subreddits, or users from search.",
+            "default": "link",
+            "editor": "select",
+            "enum": ["link", "sr", "user"],
+            "enumTitles": ["Posts", "Subreddits", "Users"]
+        },
+        "resultsPerQuery": {
+            "title": "Results per query",
+            "type": "integer",
+            "description": "Maximum results to return per search query (1–1000).",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enableUserProfile": {
+            "title": "User Profile",
+            "type": "boolean",
+            "description": "Fetch Reddit user about info, submitted posts, and comments.",
+            "sectionCaption": "👤 User Profile",
+            "sectionDescription": "Scrape user karma, profile, posts, and comments.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "usernames": {
+            "title": "Usernames",
+            "type": "array",
+            "description": "Reddit usernames or profile URLs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "userContent": {
+            "title": "User content to fetch",
+            "type": "string",
+            "description": "Which user data to collect: profile about page, posts, comments, or all.",
+            "default": "all",
+            "editor": "select",
+            "enum": ["about", "posts", "comments", "all"],
+            "enumTitles": ["About only", "Posts only", "Comments only", "About + posts + comments"]
+        },
+        "userSort": {
+            "title": "User listing sort",
+            "type": "string",
+            "description": "Sort order for a user's submitted posts and comments.",
+            "default": "new",
+            "editor": "select",
+            "enum": ["hot", "new", "top", "rising", "controversial"],
+            "enumTitles": ["Hot", "New", "Top", "Rising", "Controversial"]
+        },
+        "itemsPerUser": {
+            "title": "Items per user",
+            "type": "integer",
+            "description": "Maximum posts or comments to return per user (1–1000).",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enableSubredditInfo": {
+            "title": "Subreddit Info",
+            "type": "boolean",
+            "description": "Fetch subreddit about page, rules, and optional moderators.",
+            "sectionCaption": "🏷️ Subreddit Info",
+            "sectionDescription": "Subreddit metadata, rules, and moderators.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "infoSubreddits": {
+            "title": "Subreddits to inspect",
+            "type": "array",
+            "description": "Subreddit names for metadata scraping.",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeRules": {
+            "title": "Include subreddit rules",
+            "type": "boolean",
+            "description": "Fetch and include the subreddit's posted rules.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includeModerators": {
+            "title": "Include moderators",
+            "type": "boolean",
+            "description": "Fetch and include the subreddit's moderator list.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "enableTrending": {
+            "title": "Trending / Popular",
+            "type": "boolean",
+            "description": "Fetch r/popular, r/all, or trending subreddits.",
+            "sectionCaption": "📈 Trending",
+            "sectionDescription": "Popular posts and trending subreddit discovery.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "trendingSource": {
+            "title": "Trending source",
+            "type": "string",
+            "description": "Which Reddit trending feed to scrape: r/popular, r/all, or trending subreddits.",
+            "default": "popular",
+            "editor": "select",
+            "enum": ["popular", "all", "trending_subreddits"],
+            "enumTitles": ["r/popular", "r/all", "Trending subreddits"]
+        },
+        "trendingSort": {
+            "title": "Trending post sort",
+            "type": "string",
+            "description": "Sort order for r/popular or r/all post listings.",
+            "default": "hot",
+            "editor": "select",
+            "enum": ["hot", "new", "top", "rising", "controversial"],
+            "enumTitles": ["Hot", "New", "Top", "Rising", "Controversial"]
+        },
+        "trendingLimit": {
+            "title": "Trending limit",
+            "type": "integer",
+            "description": "Maximum posts or trending subreddits to return (1–1000).",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Reddit URL — auto-detect post, subreddit, user, or search page.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detect and extract data from Reddit URLs.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Reddit URLs",
+            "type": "array",
+            "description": "Reddit URLs to scrape.",
+            "editor": "stringList",
+            "default": []
+        },
+        "scrapeMaxItems": {
+            "title": "Max items per URL",
+            "type": "integer",
+            "description": "Maximum items to extract when scraping listing-type Reddit URLs.",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enableCommentMonitor": {
+            "title": "Comment / Keyword Monitor",
+            "type": "boolean",
+            "description": "Scan recent posts or comments in subreddits for keyword matches — ideal for scheduled real-time monitoring.",
+            "sectionCaption": "🧵 Keyword Monitor",
+            "sectionDescription": "Match keywords in recent subreddit posts or comments.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "monitorSubreddits": {
+            "title": "Monitor subreddits",
+            "type": "array",
+            "description": "Subreddits to watch for keyword matches.",
+            "editor": "stringList",
+            "default": []
+        },
+        "monitorKeywords": {
+            "title": "Monitor keywords",
+            "type": "array",
+            "description": "Case-insensitive keywords to match in titles, bodies, or comments.",
+            "editor": "stringList",
+            "default": []
+        },
+        "monitorStream": {
+            "title": "Monitor stream",
+            "type": "string",
+            "description": "Whether to scan recent comments, posts, or both for keyword matches.",
+            "default": "comments",
+            "editor": "select",
+            "enum": ["comments", "posts", "both"],
+            "enumTitles": ["Comments only", "Posts only", "Posts + comments"]
+        },
+        "monitorLookback": {
+            "title": "Lookback items",
+            "type": "integer",
+            "description": "Number of newest posts/comments to scan per subreddit.",
+            "default": 200,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "sinceId": {
+            "title": "Since fullname (incremental)",
+            "type": "string",
+            "description": "Optional Reddit fullname (e.g. t1_abc123) — only return items newer than this ID for incremental scheduled runs.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "maxItems": {
+            "title": "Default max items",
+            "type": "integer",
+            "description": "Fallback cap used by features that do not define their own max.",
+            "sectionCaption": "⚙️ Global options",
+            "sectionDescription": "Shared limits and output options.",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "includeNsfw": {
+            "title": "Include NSFW content",
+            "type": "boolean",
+            "description": "Include posts and comments marked as over_18 (NSFW).",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includeRaw": {
+            "title": "Include raw Reddit JSON",
+            "type": "boolean",
+            "description": "Attach the full raw data object under the raw field (larger output).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "redditClientId": {
+            "title": "Reddit client ID (advanced)",
+            "type": "string",
+            "description": "Optional. Leave empty for zero-config access. Provide your own Reddit app client ID for dedicated quota.",
+            "sectionCaption": "🔑 Advanced (optional)",
+            "sectionDescription": "Optional credentials for higher scale.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "redditClientSecret": {
+            "title": "Reddit client secret (advanced)",
+            "type": "string",
+            "description": "Optional companion secret for redditClientId.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Use Apify Proxy with US Residential for best results. Leave the default unless you know you need something else.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy helps avoid rate limits on Reddit.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

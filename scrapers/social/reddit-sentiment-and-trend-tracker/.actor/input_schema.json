@@ -1,0 +1,259 @@
+{
+    "title": "Reddit Sentiment & Trend Tracker",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "termGroups": {
+            "title": "Keywords to track",
+            "type": "array",
+            "description": "One entry per keyword group on your charts. Format: Label: alias1, alias2 (aliases optional). Examples: Nvidia: NVDA, $NVDA — or just Tesla if you only need one spelling.",
+            "editor": "stringList",
+            "default": [
+                "Nvidia: NVDA, $NVDA",
+                "Bitcoin: BTC, $BTC",
+                "Tesla: TSLA, $TSLA"
+            ],
+            "prefill": [
+                "Nvidia: NVDA, $NVDA",
+                "Bitcoin: BTC, $BTC",
+                "Tesla: TSLA, $TSLA"
+            ],
+            "sectionCaption": "🎯 Keywords & targeting",
+            "sectionDescription": "What to monitor and where to look on Reddit."
+        },
+        "subreddits": {
+            "title": "Subreddits (or all of Reddit)",
+            "type": "array",
+            "description": "Communities to scan (scan mode) and to scope search queries. Add a single entry all to search site-wide, or list subreddit names (e.g. stocks, wallstreetbets).",
+            "editor": "stringList",
+            "default": ["stocks", "wallstreetbets"],
+            "prefill": ["stocks", "wallstreetbets"]
+        },
+        "mode": {
+            "title": "Discovery mode",
+            "type": "string",
+            "description": "search = run queries through keyword search; scan = pull recent posts/comments from subreddits; both = maximum coverage.",
+            "editor": "select",
+            "default": "both",
+            "enum": ["search", "scan", "both"],
+            "enumTitles": ["Search queries", "Scan subreddits", "Both"]
+        },
+        "stream": {
+            "title": "Content to track",
+            "type": "string",
+            "description": "Which content types to include when matching your terms.",
+            "editor": "select",
+            "default": "both",
+            "enum": ["posts", "comments", "both"],
+            "enumTitles": ["Posts only", "Comments only", "Posts + comments"]
+        },
+        "interval": {
+            "title": "Trend bucket interval",
+            "type": "string",
+            "description": "Time bucket size for mention volume and sentiment charts.",
+            "editor": "select",
+            "default": "day",
+            "enum": ["hour", "day", "week"],
+            "enumTitles": ["Hourly", "Daily", "Weekly"],
+            "sectionCaption": "📈 Time series output",
+            "sectionDescription": "How results are bucketed and what rows are saved."
+        },
+        "emitMentions": {
+            "title": "Save per-mention rows",
+            "type": "boolean",
+            "description": "Output one dataset row for every matched post or comment with sentiment score and snippet.",
+            "editor": "checkbox",
+            "default": true
+        },
+        "emitAggregates": {
+            "title": "Save trend buckets",
+            "type": "boolean",
+            "description": "Output chart-ready time-series rows (mentions, sentiment breakdown per bucket).",
+            "editor": "checkbox",
+            "default": true
+        },
+        "topN": {
+            "title": "Top content per term",
+            "type": "integer",
+            "description": "Capture the top N posts/comments per term ranked by score and engagement.",
+            "editor": "number",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "lexiconPreset": {
+            "title": "Sentiment preset",
+            "type": "string",
+            "description": "Built-in word list tuned for your use case. Finance adds bullish/bearish market slang.",
+            "editor": "select",
+            "default": "finance",
+            "enum": ["general", "finance", "product"],
+            "enumTitles": ["General", "Finance / crypto", "Product / brand"],
+            "sectionCaption": "🧠 Sentiment engine",
+            "sectionDescription": "Rule-based scoring by default — no external services required."
+        },
+        "customLexiconEntries": {
+            "title": "Custom sentiment words",
+            "type": "array",
+            "description": "Optional word:score pairs merged onto the preset. Score from -1 (negative) to 1 (positive). Example: moon:0.8, rug:-0.9",
+            "editor": "stringList",
+            "default": []
+        },
+        "useLlmSentiment": {
+            "title": "Use OpenAI sentiment (optional)",
+            "type": "boolean",
+            "description": "When enabled, uses OpenAI for higher-accuracy sentiment instead of the built-in lexicon.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "openaiApiKey": {
+            "title": "OpenAI API key",
+            "type": "string",
+            "description": "Required only when OpenAI sentiment is enabled above.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "searchQueries": {
+            "title": "Search query overrides",
+            "type": "array",
+            "description": "Custom search queries for search mode. Leave empty to auto-build queries from your term aliases.",
+            "editor": "stringList",
+            "default": [],
+            "sectionCaption": "🔎 Search & scan tuning",
+            "sectionDescription": "Sort, time window, and how many items to examine."
+        },
+        "searchSort": {
+            "title": "Search sort",
+            "type": "string",
+            "description": "Sort order for keyword search results.",
+            "editor": "select",
+            "default": "relevance",
+            "enum": ["relevance", "hot", "top", "new", "comments"],
+            "enumTitles": ["Relevance", "Hot", "Top", "New", "Most comments"]
+        },
+        "searchTime": {
+            "title": "Search time window",
+            "type": "string",
+            "description": "Limit search results to a recent time window.",
+            "editor": "select",
+            "default": "week",
+            "enum": ["hour", "day", "week", "month", "year", "all"],
+            "enumTitles": ["Past hour", "Past day", "Past week", "Past month", "Past year", "All time"]
+        },
+        "resultsPerTerm": {
+            "title": "Results per term (search)",
+            "type": "integer",
+            "description": "How many search results to examine per term (1–1000). Fetched in batches of 100.",
+            "editor": "number",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "lookback": {
+            "title": "Scan lookback",
+            "type": "integer",
+            "description": "How many recent posts/comments to scan per subreddit in scan mode (1–1000). Fetched in batches of 100.",
+            "editor": "number",
+            "default": 500,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "minScore": {
+            "title": "Minimum upvotes",
+            "type": "integer",
+            "description": "Skip items with fewer net upvotes than this. 0 keeps everything including brand-new posts.",
+            "editor": "number",
+            "default": 0,
+            "sectionCaption": "🧹 Filters",
+            "sectionDescription": "Quality gates applied before a match is counted."
+        },
+        "includeNsfw": {
+            "title": "Include NSFW content",
+            "type": "boolean",
+            "description": "Include posts marked NSFW (over_18). Off by default.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "ignoreKeywords": {
+            "title": "Ignore keywords",
+            "type": "array",
+            "description": "Skip any post/comment containing one of these words (case-insensitive).",
+            "editor": "stringList",
+            "default": []
+        },
+        "subredditAllowlist": {
+            "title": "Subreddit allowlist",
+            "type": "array",
+            "description": "If set, only keep matches from these subreddits.",
+            "editor": "stringList",
+            "default": []
+        },
+        "subredditDenylist": {
+            "title": "Subreddit denylist",
+            "type": "array",
+            "description": "Never count matches from these subreddits.",
+            "editor": "stringList",
+            "default": []
+        },
+        "spikeThreshold": {
+            "title": "Spike alert threshold",
+            "type": "number",
+            "description": "Fire a webhook when the latest bucket's mention count or absolute net sentiment crosses this value. 0 = disabled.",
+            "editor": "number",
+            "default": 0,
+            "sectionCaption": "🔔 Alerts & delivery",
+            "sectionDescription": "Push spike alerts and control incremental runs."
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. When set, spike alerts are POSTed here (Slack, Zapier, Make, or your own endpoint). All data is always saved to the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "Payload format for spike webhooks.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON", "Slack message"]
+        },
+        "sinceId": {
+            "title": "Since ID (incremental)",
+            "type": "string",
+            "description": "Optional item cursor — only emit matches newer than this ID. Scheduled runs also save cursors automatically.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "maxItems": {
+            "title": "Max mention rows",
+            "type": "integer",
+            "description": "Stop after this many mention rows. 0 = unlimited.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "includeRaw": {
+            "title": "Include raw source data",
+            "type": "boolean",
+            "description": "Keep original source payloads during processing for debugging. Not included in output rows.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Use Apify Proxy with US Residential for best results. Leave the default unless you know you need something else.",
+            "editor": "proxy",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy is recommended for reliable runs.",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

@@ -1,0 +1,193 @@
+{
+    "title": "Gelbe Seiten Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableCitySearch": {
+            "title": "Search by city & category",
+            "type": "boolean",
+            "description": "Search a branch within a city — the classic branchenbuch lookup. On by default with a ready-to-run demo below. NOTE: free Apify plans are limited to a small sample of results per run — upgrade to a paid plan for full, unlimited data.",
+            "sectionCaption": "🔎 Search 1 — City & category",
+            "sectionDescription": "Turn this on and fill the table below: one row per category + city. Each row returns business name, category, address, phone, website, and listing link.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "cityTasks": {
+            "title": "City search tasks",
+            "type": "array",
+            "description": "One row per category + city search. Click \"+ Add\" for every additional search. \"Max results\" governs that one row and collection continues until it is reached or the directory runs out of results.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "category": "steuerberater", "city": "berlin", "maxResults": 10 },
+                { "category": "zahnarzt", "city": "münchen", "maxResults": 10 }
+            ],
+            "default": [],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "title": "Category (branch)",
+                        "type": "string",
+                        "description": "The branch to look up, as a slug or plain words — e.g. \"steuerberater\", \"zahnarzt\", \"hotel\", \"autohändler\".",
+                        "editor": "textfield"
+                    },
+                    "city": {
+                        "title": "City",
+                        "type": "string",
+                        "description": "City for this search, e.g. \"berlin\", \"münchen\", \"hamburg\", \"köln\". Umlauts are fine.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum rows this one search may return. Collection continues until this number is reached or the directory runs out of results — whichever comes first.",
+                        "minimum": 1,
+                        "prefill": 10,
+                        "editor": "number"
+                    }
+                },
+                "required": ["category", "city"]
+            }
+        },
+        "enableKeywordSearch": {
+            "title": "Search by keyword (nationwide)",
+            "type": "boolean",
+            "description": "Search the whole directory with free-text keywords, without a city filter — e.g. \"steuerberater\", \"buchhaltung\", \"dachdecker\". Off by default; the demo rows below are ready to run the moment you switch it on.",
+            "sectionCaption": "🔎 Search 2 — Keyword (nationwide)",
+            "sectionDescription": "Free-text search across all of Germany: one keyword per row, no city needed. \"Max results\" governs that one row.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "keywordTasks": {
+            "title": "Keyword search tasks",
+            "type": "array",
+            "description": "One row per nationwide keyword search. Click \"+ Add\" for every additional keyword. \"Max results\" governs that one row.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "keyword": "buchhaltung", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "Free-text search term, e.g. \"steuerberater\", \"zahnarzt\", \"hotel\". Searched across all of Germany.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum rows this one search may return. Collection continues until this number is reached or the directory runs out of results — whichever comes first.",
+                        "minimum": 1,
+                        "prefill": 10,
+                        "editor": "number"
+                    }
+                },
+                "required": ["keyword"]
+            },
+            "default": []
+        },
+        "enableScrapeByUrl": {
+            "title": "Listing URLs",
+            "type": "boolean",
+            "description": "Collect full details for specific Gelbe Seiten listing URLs instead of (or in addition to) searches.",
+            "sectionCaption": "🔗 Listing URLs",
+            "sectionDescription": "Paste listing URLs directly (https://www.gelbeseiten.de/gsbiz/...) — you get the same output rows as a search, ideal for enriching a list you already have.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Listing URLs list",
+            "type": "array",
+            "description": "Gelbe Seiten listing URLs (https://www.gelbeseiten.de/gsbiz/...).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableEnrichment": {
+            "title": "Details & enrichment",
+            "type": "boolean",
+            "description": "Master switch for the enrichments below. Off = fast mode (only the fields the results page already shows). Every result is still exported either way — enrichment fills fields in place, it never filters or drops rows.",
+            "sectionCaption": "🎯 Details & enrichment",
+            "sectionDescription": "One master switch plus three optional enrichments — all of them fill the same row. Adds a little extra time per result.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Full listing details",
+            "type": "boolean",
+            "description": "Fill each result with description, opening hours, payment methods, coordinates, fax, and services. Applies when the master switch above is on.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableLeadDetails": {
+            "title": "Lead details (email discovery)",
+            "type": "boolean",
+            "description": "Fill contact emails and social profiles discovered on the business's own website (businesses with a website only). Applies when the master switch above is on.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Collect the aggregate rating and public customer reviews for each listing (capped per business). Applies when the master switch above is on.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "concurrency": {
+            "title": "Details concurrency",
+            "type": "integer",
+            "description": "How many detail enrichments run in parallel (1–4). Higher is faster but a bit harder on rate limits.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Speed of detail enrichment. Row counts are controlled per search, above.",
+            "editor": "number",
+            "default": 2,
+            "prefill": 2,
+            "minimum": 1,
+            "maximum": 4
+        },
+        "webhookUrl": {
+            "title": "Webhook URL (optional)",
+            "type": "string",
+            "description": "Every record is always saved to the run's dataset — a webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Webhook delivery",
+            "sectionDescription": "Stream each new row to your own URL the moment it is collected, in addition to the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enumSuggestedValues": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy is enabled by default for reliable results.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential proxy is on by default. Change this only if you need another country or your own proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

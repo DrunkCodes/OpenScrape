@@ -1,0 +1,180 @@
+{
+    "title": "YellowPages Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableBusinessSearch": {
+            "title": "Business Search",
+            "type": "boolean",
+            "description": "Live keyword + city search across the US YellowPages directory — local services, contractors, clinics, retail, and more. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔎 Business Search",
+            "sectionDescription": "Find local businesses by service and city. Every discovered business is exported — nothing is filtered out.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTerms": {
+            "title": "Search terms",
+            "type": "array",
+            "description": "What to look for, e.g. \"plumber\", \"roofing contractor\", \"dentist\", \"auto repair\", \"med spa\". Required when Business Search is on. Each term is combined with every location below.",
+            "editor": "stringList",
+            "default": ["plumber", "roofing contractor"],
+            "prefill": ["plumber", "roofing contractor"]
+        },
+        "searchLocations": {
+            "title": "Locations",
+            "type": "array",
+            "description": "US cities or areas to search, e.g. \"New York, NY\", \"Austin, TX\", \"Chicago, IL\". Required when Business Search is on.",
+            "editor": "stringList",
+            "default": ["New York, NY"],
+            "prefill": ["New York, NY"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per term + location",
+            "type": "integer",
+            "description": "Maximum businesses collected for each term/location pair (1–200). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchIncludeSponsored": {
+            "title": "Include sponsored listings",
+            "type": "boolean",
+            "description": "Off by default — organic local businesses only. Turn on to also collect sponsored placements, each flagged with sponsored=true.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full business details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType business_search, detailsFetched=true) but is enriched with the business's full profile: opening hours, payment options, extra phone numbers, social profiles, coordinates, and full categories. Adds a little extra time per record. Every discovered business is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enrichLeadDetails": {
+            "title": "Add lead details (emails & socials)",
+            "type": "boolean",
+            "description": "When on, each business keeps ONE row (leadEnriched=true) and gains public contact details from the business's own website — email addresses and social profiles (Facebook, Instagram, LinkedIn, X, YouTube, TikTok). Phone and website from the directory are always kept. Adds a little extra time per record. Every business is saved whether or not extra details are found.",
+            "sectionCaption": "🎯 Lead Details",
+            "sectionDescription": "Turn directory listings into outreach-ready leads. Enrichment is merged into the same row — never a second row, never a dropped record.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "leadDetailsSiteLookups": {
+            "title": "Extra pages checked per business website",
+            "type": "integer",
+            "description": "How many additional pages (contact, about, team) to check on a business's own website when the homepage carries no email. 1–6, default 3.",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 6,
+            "editor": "number"
+        },
+        "enableBusinessDetails": {
+            "title": "Business Details",
+            "type": "boolean",
+            "description": "Fetch the full profile for specific YellowPages businesses by URL — description, hours, payment options, extra phones, social profiles, coordinates, and ratings.",
+            "sectionCaption": "🏢 Business Details",
+            "sectionDescription": "Full profiles for the exact businesses you list below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "businessUrls": {
+            "title": "Business URLs",
+            "type": "array",
+            "description": "Full YellowPages business page URLs, e.g. https://www.yellowpages.com/new-york-ny/mip/rr-plumbing-roto-rooter-574238364",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableReviews": {
+            "title": "Reviews & Ratings",
+            "type": "boolean",
+            "description": "Collect public customer reviews and star ratings for specific businesses — reviewer name, rating, date, review text, and source.",
+            "sectionCaption": "⭐ Reviews & Ratings",
+            "sectionDescription": "Public review history for the businesses you list below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "reviewBusinessUrls": {
+            "title": "Business URLs",
+            "type": "array",
+            "description": "YellowPages business page URLs to collect reviews for, e.g. https://www.yellowpages.com/yonkers-ny/mip/roto-rooter-plumbing-water-cleanup-495364349",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.yellowpages.com/yonkers-ny/mip/roto-rooter-plumbing-water-cleanup-495364349"]
+        },
+        "maxReviewsPerBusiness": {
+            "title": "Max reviews per business",
+            "type": "integer",
+            "description": "Maximum reviews to collect for each business (1–100). Default 10.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any YellowPages URL — a business page, a search results page, or a city/category page.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured business data.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "YellowPages URLs",
+            "type": "array",
+            "description": "Any YellowPages business, search, or city/category URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.yellowpages.com/new-york-ny/mip/rr-plumbing-roto-rooter-574238364"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, or your CRM).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time lead alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended for the most reliable US local-business results.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

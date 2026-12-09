@@ -1,0 +1,146 @@
+{
+    "title": "Local.com Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Market region",
+            "type": "string",
+            "description": "Local.com publishes US-focused expert reviews. Keep US for the most reliable results.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the market for this run.",
+            "editor": "select",
+            "default": "US",
+            "prefill": "US",
+            "enum": ["US", "CA", "UK", "AU"],
+            "enumTitles": ["United States", "Canada", "United Kingdom", "Australia"]
+        },
+        "enableCategorySearch": {
+            "title": "Category Search",
+            "type": "boolean",
+            "description": "Live keyword search across Local.com expert reviews and buying guides — payroll software, SEO tools, antivirus, website builders, and more. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Category Search",
+            "sectionDescription": "Find live Local.com reviews and guides by keyword. Great for affiliate research, competitor tracking, and content gaps.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One search per keyword, e.g. payroll software. Required when Category Search is on.",
+            "editor": "stringList",
+            "default": ["payroll software", "seo tools", "antivirus"],
+            "prefill": ["payroll software", "seo tools", "antivirus"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per search",
+            "type": "integer",
+            "description": "Maximum reviews and guides to return for each keyword (1–100). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full review details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType category_search, detailsFetched=true) but is enriched with the full review summary, section outline, dates, and image. Adds a little extra time per record. When off, you get fast cards with title, page type, category, and excerpt. Every discovered result is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableCategoryDetails": {
+            "title": "Category Details",
+            "type": "boolean",
+            "description": "Collect the top-pick product leaderboard for specific Local.com category pages — product names, taglines, scores, and images.",
+            "sectionCaption": "🏆 Category Details",
+            "sectionDescription": "Top picks with scores per category page. Paste one or more Local.com category URLs.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "categoryUrls": {
+            "title": "Category URLs",
+            "type": "array",
+            "description": "Full Local.com category URLs, e.g. https://www.local.com/payroll-software.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Collect full in-depth expert reviews for specific Local.com products by URL — summary, section outline, dates, and imagery.",
+            "sectionCaption": "⭐ Reviews",
+            "sectionDescription": "One row per expert review. Paste Local.com review URLs.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "reviewUrls": {
+            "title": "Review URLs",
+            "type": "array",
+            "description": "Full Local.com review URLs, e.g. https://www.local.com/payroll-software/reviews/gusto.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Local.com URL — category page, expert review, buying guide, or search page.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured review intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Local.com URLs",
+            "type": "array",
+            "description": "Any Local.com category, review, guide, or search URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.local.com/seo-tools"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom research bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended for the most reliable results at scale.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

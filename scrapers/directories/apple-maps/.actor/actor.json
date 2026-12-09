@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "apple-maps-real-time-data",
+    "title": "Apple Maps Real-Time Data",
+    "description": "Real-time Apple Maps and Apple Business Connect place data: search by keyword & location, nearby discovery, place details, reviews, ratings, category, opening hours, website, email & social discovery, streamed to JSON.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 10000
+    }
+}

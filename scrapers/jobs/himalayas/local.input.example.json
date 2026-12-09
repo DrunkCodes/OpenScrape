@@ -1,0 +1,22 @@
+{
+    "enableJobSearch": true,
+    "jobKeywords": ["software engineer"],
+    "jobCountry": "",
+    "worldwideOnly": false,
+    "seniority": [],
+    "employmentType": [],
+    "jobSort": "relevant",
+    "jobsPerQuery": 10,
+    "fetchFullDetails": false,
+    "enableBrowseFeed": false,
+    "feedMaxJobs": 10,
+    "enableCompanyJobs": false,
+    "companySlugs": [],
+    "jobsPerCompany": 10,
+    "enableScrapeByUrl": false,
+    "jobUrls": [],
+    "webhookUrl": "",
+    "webhookFormat": "json",
+    "useProxy": false,
+    "outputFile": "output/local_results.json"
+}

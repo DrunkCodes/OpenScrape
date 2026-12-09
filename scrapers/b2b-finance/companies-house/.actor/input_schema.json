@@ -1,0 +1,394 @@
+{
+    "title": "Companies House Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "customerBrief": {
+            "title": "🎯 Describe your ideal customer in one sentence",
+            "type": "string",
+            "description": "The quickest way to start. Write a sentence and the Actor sets up the rest for you — for example \"active plumbers in Leeds with websites, up to 25 companies\", \"dissolved construction firms in Manchester\", or \"software companies in Bristol incorporated since 2020, with directors\". It reads the industry, location, company status, incorporation dates, how many companies, and which extras are worth collecting, then tells you what it decided in the run log. Anything you also fill in yourself always wins over the brief — and if you list industries below as well, the brief joins your list instead of replacing it.",
+            "sectionCaption": "⚡ Start here",
+            "sectionDescription": "One sentence in, a complete prospect list out. Leave it empty and fill in the sections below instead — the brief is a shortcut, never a requirement.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "enableIndustrySearch": {
+            "title": "Search by industry",
+            "type": "boolean",
+            "description": "Find companies by what they DO, not by what they are called — the fastest way to build a prospect list from scratch. Everything you need is in this one place: the industries, where to look, how many companies each industry should return, and whether to add full details and contact details. Leave it on and fill in at least one row below.",
+            "sectionCaption": "🏭 Search by industry",
+            "sectionDescription": "Name the trade, add a place, get one clean row per company. Each row carries its own location, so a single run can cover plumbing in Leeds, coffee shops in Bristol, and roofers across Scotland. This section is on by default.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "industrySearches": {
+            "title": "Industries to search",
+            "type": "array",
+            "description": "One row per industry. Type the trade in plain English — no industry codes needed (\"plumbing\", \"coffee shop\", \"office cleaning\", \"logistics\", \"hair salon\"). Ready-made sectors you can type instead: IT & software, Online retail & e-commerce, Marketing & advertising, Design media & photography, Construction & building, Trades & home services, Property & real estate, Recruitment & staffing, Accounting & bookkeeping, Legal services, Management consulting, Engineering & technical consulting, Architecture & planning, Environmental consulting & testing, Healthcare & medical practices, Care homes & social care, Childcare & nurseries, Restaurants cafés & takeaways, Pubs hotels & accommodation, Catering & events, Retail shops, Motor trade & vehicle repair, Freight logistics & warehousing, Cleaning & facilities management, Security & investigation, Hairdressing beauty & wellness, Fitness & sports facilities, Education & training, Travel agencies & tour operators, Veterinary services, Funeral services. You can also type an industry code such as 43220 if you already know it.",
+            "editor": "schemaBased",
+            "prefill": [
+                {
+                    "industry": "plumbing",
+                    "location": "Leeds"
+                }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "industry": {
+                        "title": "Industry",
+                        "type": "string",
+                        "description": "The trade or sector in your own words, a ready-made sector name, or an industry code.",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "City, county, or part of the registered address for this row — e.g. \"Leeds\", \"Manchester\", \"Scotland\". Leave empty for the whole UK.",
+                        "editor": "textfield"
+                    },
+                    "maxCompanies": {
+                        "title": "Max companies",
+                        "type": "number",
+                        "description": "How many companies to collect for this row. Leave empty to use the default above.",
+                        "minimum": 1,
+                        "maximum": 500,
+                        "editor": "number"
+                    }
+                },
+                "required": [
+                    "industry"
+                ]
+            }
+        },
+        "industryMaxResults": {
+            "title": "Max companies per industry row",
+            "type": "integer",
+            "description": "How many companies each industry row collects (1–500, default 10). A row of its own table can set its own number instead. Default 10 keeps runs quick and cheap to test.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "industryFullDetails": {
+            "title": "Add full company details to every company found",
+            "type": "boolean",
+            "description": "Each industry result stays ONE row but is enriched in place with nature of business, accounts dates, confirmation statement dates, and previous company names. Adds a little extra time per company. Every discovered company is always saved — nothing is ever dropped or duplicated.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "industryContactDetails": {
+            "title": "Add contact details (website, email, phone, socials)",
+            "type": "boolean",
+            "description": "Adds publicly available contact details to each company found by industry — website, email, phone, and social profiles — when they can be found. Everything is ADDED to the row; companies with nothing findable are still exported, so run cost and timing stay predictable. Adds a little extra time per company. Ideal when you want an outreach-ready list rather than just company names.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "industryCodesPerKeyword": {
+            "title": "Related industries per row",
+            "type": "integer",
+            "description": "One trade word can match several entries in the official industry list. \"plumbing\" matches plumbing installation AND plumbing wholesalers (2). \"cleaning\" matches 4 different cleaning industries. \"daycare\" matches exactly one. This is the most matches to use for each trade you type (1–5, default 3). Each match is a separate search with its own full result set, so it also multiplies how many companies that row returns: 2 matches at 10 companies each means up to 20 rows for that one row of your table. Lower it for a tighter, more literal list; raise it to sweep up related businesses. It does NOT affect ready-made sector names (they always cover every industry they stand for) or industry codes you type yourself.",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 5,
+            "editor": "number"
+        },
+        "enableNameSearch": {
+            "title": "Search by company name",
+            "type": "boolean",
+            "description": "For target lists you already know: a named business, a competitor, or a list of company numbers. Everything for this method is in this one place. It runs alongside the industry list rather than replacing it, so one run can mix prospect discovery and competitor tracking.",
+            "sectionCaption": "🔎 Search by company name",
+            "sectionDescription": "Name search matches company names, past and present — it looks for companies CALLED that, not companies that do that. Use the industry section to search by what a company does. Switched off by default; the example names below are ready to go the moment you turn it on.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Company names or numbers",
+            "type": "array",
+            "description": "One search per entry — company names (e.g. \"monzo\", \"brewdog\") or company numbers (e.g. \"09446231\", \"SC012298\"). Entries match company names, past and present, so a company that used to have the name you typed can also appear. Three well-known examples are filled in for you — replace them with your own targets.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "monzo",
+                "brewdog",
+                "deliveroo"
+            ]
+        },
+        "nameMaxResults": {
+            "title": "Max companies per name",
+            "type": "integer",
+            "description": "How many companies each name or number above returns (1–500, default 10).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "nameFullDetails": {
+            "title": "Add full company details to every company found",
+            "type": "boolean",
+            "description": "Each name result stays ONE row but is enriched in place with nature of business, accounts dates, confirmation statement dates, and previous company names.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "nameContactDetails": {
+            "title": "Add contact details (website, email, phone, socials)",
+            "type": "boolean",
+            "description": "Adds publicly available contact details to each company found by name — website, email, phone, and social profiles — when they can be found. Everything is ADDED to the row; companies with nothing findable are still exported.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchLocation": {
+            "title": "Location for every search",
+            "type": "string",
+            "description": "Match part of the registered office address, e.g. \"Manchester\", \"Leeds\", \"Scotland\". Each industry row above can carry its own location instead — this one applies to name searches and to any industry row that leaves location empty.",
+            "sectionCaption": "🎛️ Narrow the results",
+            "sectionDescription": "Refinements applied by the register itself, on top of whatever the two sections above found. Combine them to go from \"companies in this sector\" to \"live companies in this sector, of this type, formed in this window\". Setting nothing here is perfectly normal.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "searchStatus": {
+            "title": "Company status",
+            "type": "string",
+            "description": "Only return companies with this status. An industry list defaults to active companies; pick \"Any status\" to include dissolved and closed ones.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "active", "dissolved", "liquidation", "administration", "receivership", "voluntary-arrangement", "converted-closed", "insolvency-proceedings"],
+            "enumTitles": ["Any status", "Active", "Dissolved", "Liquidation", "Administration", "Receivership", "Voluntary arrangement", "Converted / closed", "Insolvency proceedings"]
+        },
+        "searchCompanyType": {
+            "title": "Company type",
+            "type": "string",
+            "description": "Only return companies of this legal type.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "ltd", "plc", "llp", "private-limited-guarant-nsc", "private-limited-guarant-nsc-limited-exemption", "private-unlimited", "private-unlimited-nsc", "limited-partnership", "scottish-partnership", "registered-society-non-jurisdictional", "industrial-and-provident-society", "royal-charter", "further-education-or-sixth-form-college-corporation", "united-kingdom-societas", "european-public-limited-liability-company-se"],
+            "enumTitles": ["Any type", "Private limited company", "Public limited company", "Limited liability partnership", "Private company limited by guarantee", "Private company limited by guarantee (exempt)", "Private unlimited company", "Private unlimited company (no share capital)", "Limited partnership", "Scottish partnership", "Registered society", "Industrial and provident society", "Royal charter company", "Further education / sixth form college", "UK Societas", "European public limited liability company (SE)"]
+        },
+        "searchIncorporatedFrom": {
+            "title": "Incorporated from (YYYY-MM-DD)",
+            "type": "string",
+            "description": "Only companies incorporated on or after this date, e.g. 2024-01-01. Ideal for reaching newly formed businesses before your competitors do.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "searchIncorporatedTo": {
+            "title": "Incorporated to (YYYY-MM-DD)",
+            "type": "string",
+            "description": "Only companies incorporated on or before this date, e.g. 2025-12-31.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "searchDissolvedFrom": {
+            "title": "Dissolved from (YYYY-MM-DD)",
+            "type": "string",
+            "description": "Only companies dissolved on or after this date.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "searchDissolvedTo": {
+            "title": "Dissolved to (YYYY-MM-DD)",
+            "type": "string",
+            "description": "Only companies dissolved on or before this date.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "searchNameExcludes": {
+            "title": "Exclude names containing",
+            "type": "string",
+            "description": "Drop companies whose name contains this text, e.g. \"HOLDINGS\" or \"(UK)\". Applied by the register, so it costs nothing extra.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "companyNumbers": {
+            "title": "Company numbers",
+            "type": "array",
+            "description": "UK company numbers, e.g. 00445790, 09446231, SC012298, NI024553. This one list feeds every company-level feature below.",
+            "sectionCaption": "🏢 Companies to look up",
+            "sectionDescription": "The shared company list. Everything in the next two sections works from it, so you only add your companies once. Companies found by the search above are NOT added here automatically — this list is for companies you already know.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "09446231"
+            ]
+        },
+        "companyUrls": {
+            "title": "Company page links",
+            "type": "array",
+            "description": "Company page links from the register, e.g. https://find-and-update.company-information.service.gov.uk/company/00445790 — the number is read from the link. Use this instead of, or as well as, the numbers above.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableCompanyDetails": {
+            "title": "Full company profile",
+            "type": "boolean",
+            "description": "Fetch the complete registered profile for each company in the list above — nature of business, accounts and confirmation statement dates, previous names, and which registry sections exist. One row per company.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "lookupContactDetails": {
+            "title": "Add contact details to these companies",
+            "type": "boolean",
+            "description": "Adds publicly available contact details — website, email, phone, and social profiles — to the companies in the list above, when they can be found. Everything is ADDED to the row; companies with nothing findable are still exported.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableOfficers": {
+            "title": "Officers & Directors",
+            "type": "boolean",
+            "description": "Directors, secretaries, and other officers for the companies above — names, roles, appointment and resignation dates, nationality, country of residence, occupation, and date of birth (month/year as published). This is the decision-maker list behind every prospect company.",
+            "sectionCaption": "📄 Company records",
+            "sectionDescription": "Company numbers in, company records out. Turn on whichever records you need for the companies listed in \"Companies to look up\" — you can enable as many as you like in one run.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "officersMaxPerCompany": {
+            "title": "Max officers per company",
+            "type": "integer",
+            "description": "Maximum officer rows per company (1–500).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "officersActiveOnly": {
+            "title": "Current officers only",
+            "type": "boolean",
+            "description": "Skip officers who have already resigned. Leave it off to also collect former directors and secretaries, which is useful for role history and risk checks.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableFilingHistory": {
+            "title": "Filing History",
+            "type": "boolean",
+            "description": "The filed document history for each company: filing date, filing type, description, notes, and a direct link to the document when one is available. One row per filing.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "filingHistoryMaxPerCompany": {
+            "title": "Max filings per company",
+            "type": "integer",
+            "description": "Maximum filing rows per company (1–1000), newest first.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enableCharges": {
+            "title": "Charges & Insolvency",
+            "type": "boolean",
+            "description": "Registered charges (mortgages) and insolvency cases: charge code, creation and delivery dates, status, persons entitled, description, plus case numbers, case types, winding-up and dissolution dates, and practitioners. Essential for credit, risk, and due-diligence lists.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "chargesMaxPerCompany": {
+            "title": "Max charges per company",
+            "type": "integer",
+            "description": "Maximum charge rows per company (1–500). Companies with no charges simply produce no extra rows.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableSignificantControl": {
+            "title": "Ownership (persons with significant control)",
+            "type": "boolean",
+            "description": "The people and companies that own or control each company: names, nature of control, notified and ceased dates, nationality, country of residence, legal form, registration number, and registered statements.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "significantControlMaxPerCompany": {
+            "title": "Max owners per company",
+            "type": "integer",
+            "description": "Maximum ownership rows per company (1–500).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any company page link from the register and get a structured company profile row back — ideal for refreshing a list of companies you already track.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "One row per company link you paste. A simple way to turn a handful of links into structured data.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Company page links",
+            "type": "array",
+            "description": "Company page links from the register, e.g. https://find-and-update.company-information.service.gov.uk/company/00445790.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also sent to this URL (CRM, Slack, Zapier, Make, n8n, Google Sheets). A failing webhook never stops the run.",
+            "sectionCaption": "🌐 Delivery & connection",
+            "sectionDescription": "How your rows leave the Actor, and how the Actor connects. NOTE: On the Apify free plan results are capped to a small sample (2 results) per run; upgrade to a paid Apify plan for full, unlimited data.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "UK residential connections are used by default for reliable results at scale. Change this only if you need custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            }
+        }
+    },
+    "required": []
+}

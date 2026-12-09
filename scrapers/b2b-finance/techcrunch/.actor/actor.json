@@ -1,0 +1,24 @@
+{
+    "actorSpecification": 1,
+    "name": "techcrunch-real-time-data-scraper",
+    "title": "TechCrunch Real-Time Data Scraper",
+    "description": "Turn TechCrunch funding coverage into structured startup leads in real time: company, round size, stage, investors, plus website, email, phone and socials for every company. Results stream to your dataset as they are found.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 10000
+    }
+}

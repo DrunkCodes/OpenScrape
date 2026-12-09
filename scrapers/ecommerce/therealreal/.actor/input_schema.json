@@ -1,0 +1,231 @@
+{
+    "title": "TheRealReal Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Search TheRealReal by keyword. On by default — prefilled so you can click Start and get results in seconds. Output size = your keyword count x the per-keyword cap below.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Volume first: keyword count times the per-keyword cap is the record count you get. Filters are optional and listed separately — they change which listings exist, never how many rows you keep.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms (e.g. gucci marmont, chanel flap bag, hermes scarf). Each keyword contributes its own rows, so output grows with the number of keywords.",
+            "editor": "stringList",
+            "default": ["gucci marmont", "chanel flap bag", "hermes scarf"],
+            "prefill": ["gucci marmont", "chanel flap bag", "hermes scarf"]
+        },
+        "searchMaxResults": {
+            "title": "Records per keyword",
+            "type": "integer",
+            "description": "How many listings to collect for each keyword. Total output = keywords x this number, bounded by the run limit. Leave the optional filters empty and this number is what you actually get.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result is the SAME row enriched with full product fields (description, material and care notes, measurements, condition report, complete image gallery). Still featureType listing_search with detailsFetched=true — never a second row, and nothing is filtered out for being incomplete. Adds a little extra time per listing. Enrichment never changes how many records you get.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results. Does not change how many rows you get.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "newest", "price_low_to_high", "price_high_to_low"],
+            "enumTitles": [
+                "Best match",
+                "Newest first",
+                "Price: Low to High",
+                "Price: High to Low"
+            ]
+        },
+        "searchBrand": {
+            "title": "Designer (optional)",
+            "type": "string",
+            "description": "Optional designer filter by name or slug, e.g. Gucci or gucci. Narrows which listings exist, so your output can be smaller than the record count you asked for. Unknown designer names are reported and the filter is skipped — nothing is faked.",
+            "sectionCaption": "🎯 Narrowing filters — optional, these reduce how many rows exist",
+            "sectionDescription": "These are selection controls, not data controls. Every listing that matches is still written to the dataset in full — nothing is dropped for being incomplete — but narrowing shrinks the pool, so the achievable record count falls below your requested count. Leave them empty for bulk price research, where predictable volume matters. Each run reports the real available count per keyword before collecting.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "searchCategory": {
+            "title": "Category (optional)",
+            "type": "string",
+            "description": "Optional category scope as this marketplace names it, e.g. women/handbags, men/shoes, jewelry/rings, watches/bracelet. Unknown categories are reported and the filter is skipped.",
+            "editor": "textfield",
+            "default": ""
+        },
+
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific TheRealReal listings by product URL, product id, or SKU.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full listing records with description, condition report, measurements, colors, and the complete image gallery.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Product ids or SKUs",
+            "type": "array",
+            "description": "TheRealReal product ids (e.g. 54592052) or SKUs (e.g. GUC2147434). Required when Listing Details is on and no URLs are given.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs",
+            "type": "array",
+            "description": "Full TheRealReal product URLs (https://www.therealreal.com/products/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "enableClosetListings": {
+            "title": "Designer Inventory",
+            "type": "boolean",
+            "description": "Collect a designer's full live inventory to track stock depth and price positioning. TheRealReal is a designer-operated consignment house rather than a peer closet marketplace, so the designer is the inventory identity here.",
+            "sectionCaption": "🏬 Designer Inventory",
+            "sectionDescription": "Live inventory depth for any designer on the marketplace. Uses the designer list below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerUsernames": {
+            "title": "Designers",
+            "type": "array",
+            "description": "Designer names or slugs, e.g. gucci, chanel, hermes, louis-vuitton. Shared by Designer Inventory, Designer Profile, and Sold Comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "sellerMaxListings": {
+            "title": "Max listings per designer",
+            "type": "integer",
+            "description": "How many live listings to collect for each designer.",
+            "editor": "number",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 200
+        },
+
+        "enableSellerProfile": {
+            "title": "Designer Profile",
+            "type": "boolean",
+            "description": "Designer-level profile: live inventory depth plus published sold-archive depth, so you can size supply and resale velocity per designer. Uses the designer list above.",
+            "sectionCaption": "👤 Designer Profile",
+            "sectionDescription": "Vet a designer's supply depth before you source or price against it.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableSoldHistory": {
+            "title": "Sold Comps",
+            "type": "boolean",
+            "description": "Collect completed (sold) listings for comps, margins and sell-through. TheRealReal publishes a site-wide sold archive, so comps can be scoped by keyword, by designer, or both.",
+            "sectionCaption": "🧾 Sold Comps",
+            "sectionDescription": "Real completed sales — scope them with your search keywords, the designer list, or both.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldMaxItems": {
+            "title": "Max sold items per scope",
+            "type": "integer",
+            "description": "How many completed listings to collect for each keyword and each designer.",
+            "editor": "number",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any TheRealReal URL — search results, category or shop page, designer page, or a single listing. The page type is detected automatically.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Direct URL processing with automatic page-type detection. Uses \"Records per keyword\" as the per-URL cap.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "TheRealReal URLs",
+            "type": "array",
+            "description": "Any TheRealReal search, category, designer, shop or listing URL. URLs from other sites are rejected.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "maxItems": {
+            "title": "Run limit (total rows)",
+            "type": "integer",
+            "description": "Maximum rows to export for the whole run, across every enabled feature. 0 = no run limit (collect everything the enabled features match). Use it to bound cost on large bulk runs, e.g. 1000 for a price-research sweep. The free-tier trial and any Apify spending limit still apply.",
+            "sectionCaption": "⚙️ Run limits & delivery",
+            "sectionDescription": "Bound the run and push each record out as it lands.",
+            "editor": "number",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "maximum": 1000000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "JSON sends the full record. Slack sends a ready-to-read message.",
+            "default": "json",
+            "prefill": "json",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON", "Slack"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy required for reliable results. TheRealReal is a US storefront, so keep the country on United States.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential proxies deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

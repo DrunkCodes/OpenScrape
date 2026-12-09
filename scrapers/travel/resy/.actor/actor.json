@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "resy-real-time-data",
+    "title": "Resy Real-Time Data",
+    "description": "Extract live Resy restaurant data at scale: multi-market venue discovery, full venue profiles, cuisines, price tiers, ratings and review counts, full addresses, coordinates, curated list memberships, photos and location IDs. Structured JSON streamed to your Apify dataset in real time, with optional webhooks.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 1024,
+        "timeoutSecs": 36000
+    }
+}

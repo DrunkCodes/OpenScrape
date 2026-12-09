@@ -1,0 +1,20 @@
+{
+    "enableTopCoins": true,
+    "vsCurrency": "usd",
+    "topCoinsLimit": 10,
+    "topCoinsOrder": "market_cap_desc",
+    "topCoinsCategory": "",
+    "topCoinsFetchFullDetails": false,
+    "enableCoinSearch": false,
+    "searchQueries": ["bitcoin", "ethereum", "solana"],
+    "coinSearchMaxResults": 10,
+    "coinSearchFetchFullDetails": false,
+    "enableCoinDetails": false,
+    "coinIds": ["bitcoin"],
+    "coinUrls": [],
+    "enableTrending": false,
+    "enableExchanges": false,
+    "exchangesLimit": 10,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": ["https://www.coingecko.com/en/coins/bitcoin"]
+}

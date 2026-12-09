@@ -1,0 +1,10 @@
+{
+    "enableSearch": true,
+    "searchTasks": [
+        { "practiceArea": "personal-injury", "location": "Austin, TX", "lawyersPerTask": 5 },
+        { "practiceArea": "family-law", "location": "Dallas, TX", "lawyersPerTask": 5 }
+    ],
+    "enableLeadDetails": true,
+    "crawlFirmSites": true,
+    "maxItems": 10
+}

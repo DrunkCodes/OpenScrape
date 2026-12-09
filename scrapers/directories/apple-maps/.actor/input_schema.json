@@ -1,0 +1,226 @@
+{
+    "title": "Apple Maps Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Keyword search",
+            "type": "boolean",
+            "description": "Search Apple Maps places by keyword and location. Enabled by default.",
+            "sectionCaption": "🔎 Search terms & locations",
+            "sectionDescription": "Run multiple keyword + location pairs in one run — each task has its own result limit. Every row includes business name, category, full address, phone number, website, rating, review count, coordinates, opening hours, and direct Apple Maps link.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Add one row per search: a keyword plus a city or area. Free trial users receive 2 places per run; upgrade to a paid Apify plan for full uncapped output.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "query": "coffee shops", "location": "Austin, TX", "placesPerQuery": 10 },
+                { "query": "pizza", "location": "Chicago, IL", "placesPerQuery": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "What to search for (e.g. \"coffee shops\", \"pizza\", \"dentists\", or a business name).",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "Where to search. City name, state, neighbourhood, or postal code (e.g. \"Austin, TX\", \"Manhattan, NY\", \"90210\").",
+                        "editor": "textfield"
+                    },
+                    "placesPerQuery": {
+                        "title": "Max places",
+                        "type": "integer",
+                        "description": "Maximum places to collect for this task. Uses the default below when omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    },
+                    "latitude": {
+                        "title": "Centre latitude",
+                        "type": "number",
+                        "description": "Optional centre latitude coordinates (e.g. 30.2672).",
+                        "editor": "number"
+                    },
+                    "longitude": {
+                        "title": "Centre longitude",
+                        "type": "number",
+                        "description": "Optional centre longitude coordinates (e.g. -97.7431).",
+                        "editor": "number"
+                    },
+                    "radiusMeters": {
+                        "title": "Radius (metres)",
+                        "type": "integer",
+                        "description": "Keep only businesses within this radius of the centre coordinates. Requires both latitude and longitude.",
+                        "minimum": 50,
+                        "maximum": 100000,
+                        "editor": "number"
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+        "placesPerQuery": {
+            "title": "Default max places per task",
+            "type": "integer",
+            "description": "Default maximum places per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+
+        "enableNearby": {
+            "title": "Nearby discovery",
+            "type": "boolean",
+            "description": "Discover businesses by category around one location without typing custom queries.",
+            "sectionCaption": "📡 Nearby discovery",
+            "sectionDescription": "Automatically search popular business categories around a city or area. Ideal for mapping local market presence and competitive intelligence. Results are tagged featureType: \"nearby\".",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "nearbyCategories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "Business categories to discover around the location below.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "restaurants", "cafes", "bars", "hotels", "gyms", "dentists", "doctors",
+                    "pharmacies", "gas_stations", "shopping", "beauty_salons", "auto_repair",
+                    "lawyers", "real_estate", "bakeries", "banks"
+                ],
+                "enumTitles": [
+                    "Restaurants", "Cafes & Coffee", "Bars & Nightlife", "Hotels", "Gyms & Fitness", "Dentists", "Doctors & Clinics",
+                    "Pharmacies", "Gas stations", "Shopping", "Beauty & Hair Salons", "Auto repair",
+                    "Lawyers & Legal", "Real estate", "Bakeries", "Banks & ATMs"
+                ]
+            },
+            "default": ["cafes", "restaurants", "hotels", "gyms", "dentists"]
+        },
+        "nearbyLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "City or area for nearby discovery (e.g. \"Austin, TX\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "placesPerCategory": {
+            "title": "Places per category",
+            "type": "integer",
+            "description": "Maximum places to collect for each selected category.",
+            "editor": "number",
+            "default": 10,
+            "minimum": 1
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape place URLs",
+            "type": "boolean",
+            "description": "Resolve specific Apple Maps place URLs into full structured records.",
+            "sectionCaption": "🔗 Scrape by URL",
+            "sectionDescription": "Paste Apple Maps place links (e.g. https://maps.apple.com/place?place-id=... or https://maps.apple.com/place?auid=...). Each link is resolved and enriched with the same rich data fields.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Apple Maps place links",
+            "type": "array",
+            "description": "One link per place, e.g. https://maps.apple.com/place?place-id=I7E9063646CAF2C87",
+            "editor": "stringList",
+            "default": [],
+            "example": ["https://maps.apple.com/place?place-id=I7E9063646CAF2C87"]
+        },
+
+        "enableLeadDetails": {
+            "title": "Enrich lead details (Website emails & socials)",
+            "type": "boolean",
+            "description": "Enrich places with contact emails and social media links mined from the business website. Every discovered business is exported to the dataset — no records are ever dropped or filtered.",
+            "sectionCaption": "📧 Lead details & enrichment",
+            "sectionDescription": "Enrich in place instead of filtering. Every business is exported with contactability tags (hasPhone, hasWebsite, hasEmail, hasHours, leadDetailsEnriched) so your runtime and pricing per 1,000 businesses remains 100% predictable.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "fetchPlaceDetails": {
+            "title": "Enrich full opening hours & amenities",
+            "type": "boolean",
+            "description": "Enrich each record in place with full weekly opening hours, amenities, reviews, and provider attribution.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+
+        "language": {
+            "title": "Language",
+            "type": "string",
+            "description": "Language for business names and categories (e.g. en-US, es-ES, de-DE).",
+            "sectionCaption": "⚙️ Delivery & limits",
+            "sectionDescription": "Global caps and export options. Free accounts receive a 2-result sample trial. Paid plans receive full uncapped data.",
+            "editor": "textfield",
+            "default": "en-US",
+            "prefill": "en-US"
+        },
+        "country": {
+            "title": "Country",
+            "type": "string",
+            "description": "Two-letter country code for geocoding and proxy routing (e.g. us, gb, ca, au).",
+            "editor": "textfield",
+            "default": "us",
+            "prefill": "us"
+        },
+        "maxItems": {
+            "title": "Max total places",
+            "type": "integer",
+            "description": "Global cap on total places collected across all tasks. Paid plans receive up to this limit; free plan accounts receive a 2-place sample.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional webhook destination. Every place record is pushed in real time to your CRM, Slack, Zapier, or webhook service.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full place record object; slack = formatted Slack message.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy is recommended and enabled by default for high reliability.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential proxy (US default). Customize only if targeting specific country locations.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

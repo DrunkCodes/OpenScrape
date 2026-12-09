@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "linkedin-people-search-scraper",
+    "title": "LinkedIn People Search Scraper",
+    "description": "Find LinkedIn people fast. Search by keyword with title, location, company, and school filters — or collect specific profiles by URL. Lightweight (512 MB), structured JSON delivered in real time. Built for recruiting, sales, research, and AI pipelines.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 3600
+    }
+}

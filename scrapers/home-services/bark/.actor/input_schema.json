@@ -1,0 +1,127 @@
+{
+    "title": "Bark Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Directory search",
+            "type": "boolean",
+            "description": "Search the Bark directory by service category and city. Enabled by default. NOTE: free Apify plans are limited to a small sample of results per run — upgrade to a paid plan for full, unlimited data.",
+            "sectionCaption": "🔎 Searches",
+            "sectionDescription": "Add one row per category/city you want. Each row returns the business name, rating, location, description, and profile link. Enable lead details below to also fill websites, emails, and social profiles.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "One row per search: pick a service category and give a city. Click \"+ Add\" for every additional search. \"Max results\" governs that one row; the run cap governs the whole run.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "category": "Accountants", "location": "New York, NY", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "title": "Category",
+                        "type": "string",
+                        "description": "Any Bark service category, e.g. \"Accountants\", \"Personal Trainers\", \"Web Design\", \"Wedding Photographers\", \"Dog Training\".",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location (optional)",
+                        "type": "string",
+                        "description": "City for this search — \"City, ST\" for the US (e.g. \"New York, NY\", \"Austin, TX\") or just \"City\" for other markets (e.g. \"London\"). Leave empty to search the category across all locations.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum rows this one search may return — the only limit you need. Leave empty to collect everything this search offers.",
+                        "minimum": 1,
+                        "prefill": 10,
+                        "editor": "number"
+                    }
+                },
+                "required": ["category"]
+            }
+        },
+        "enableScrapeByUrl": {
+            "title": "Profile URLs",
+            "type": "boolean",
+            "description": "Collect full details for specific Bark profile URLs instead of (or in addition to) directory searches.",
+            "sectionCaption": "🔗 Profile URLs",
+            "sectionDescription": "Paste profile URLs directly — you get the same output rows as a search, ideal for enriching a list you already have.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Profile URLs list",
+            "type": "array",
+            "description": "Bark profile URLs (https://www.bark.com/en/us/company/... or /en/us/b/...).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Enrich every result with full profile details: business website, contact emails, and social profiles when discoverable. Every result is still exported even when no lead details are found — nothing is filtered out. Adds a little extra time per result.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Fill business websites, emails, and social profiles on each row for outreach. Results are never filtered — you always get the complete directory listing.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "concurrency": {
+            "title": "Lead details concurrency",
+            "type": "integer",
+            "description": "How many lead-details enrichments run in parallel (1–4). Higher is faster but a bit harder on rate limits.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "How fast enrichment runs. Row counts are controlled per search, above.",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 4
+        },
+        "webhookUrl": {
+            "title": "Webhook URL (optional)",
+            "type": "string",
+            "description": "Every record is always saved to the run's dataset — a webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Webhook delivery",
+            "sectionDescription": "Stream each new row to your own URL the moment it is collected, in addition to the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enumSuggestedValues": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable results.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change this only if you need another country or your own proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

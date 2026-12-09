@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "depop-real-time-data",
+    "title": "Depop Real-Time Data",
+    "description": "Collect live Depop fashion resale data: listing search, product details, seller shops, sold history, profiles, trending, and URL collection. Checkbox features — enable only what you need. Structured JSON streamed to your dataset in real time.",
+    "version": "2.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 1024,
+        "timeoutSecs": 10000
+    }
+}

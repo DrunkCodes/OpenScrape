@@ -1,0 +1,8 @@
+{
+    "enableBusinessSearch": true,
+    "searchTasks": [
+        { "keyword": "plumber", "location": "Brooklyn, NY 11223" }
+    ],
+    "searchMaxResults": 10,
+    "searchFetchLeadDetails": false
+}

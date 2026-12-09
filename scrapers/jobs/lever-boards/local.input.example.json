@@ -1,0 +1,17 @@
+{
+    "enableBoardJobs": true,
+    "companySlugs": ["spotify"],
+    "jobKeywords": ["engineer"],
+    "jobLocation": "",
+    "jobDepartment": "",
+    "remoteOnly": false,
+    "jobDatePosted": "any",
+    "jobsPerCompany": 10,
+    "searchFetchFullDetails": false,
+    "enableScrapeByUrl": false,
+    "jobUrls": [],
+    "webhookUrl": "",
+    "webhookFormat": "json",
+    "useProxy": false,
+    "outputFile": "output/local_results.json"
+}

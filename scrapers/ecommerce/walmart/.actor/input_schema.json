@@ -1,0 +1,285 @@
+{
+  "title": "Walmart Real-Time Data",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "country": {
+      "title": "Marketplace country",
+      "type": "string",
+      "description": "Walmart marketplace. Currently US (walmart.com) and CA (walmart.ca). Drives domain and currency.",
+      "sectionCaption": "🌍 Marketplace",
+      "sectionDescription": "Select the Walmart store. US recommended for maximum coverage and data richness.",
+      "editor": "select",
+      "default": "US",
+      "enum": ["US", "CA"],
+      "enumTitles": ["United States (walmart.com)", "Canada (walmart.ca)"]
+    },
+
+    "enableProductSearch": {
+      "title": "Product Search",
+      "type": "boolean",
+      "description": "Search Walmart by keyword. Returns rich cards with price, badges, fulfillment signals, ratings.",
+      "sectionCaption": "🔍 Product Search",
+      "sectionDescription": "Keyword search (default enabled). Returns position, price, wasPrice, unit price, badges, pickup/delivery estimates.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "searchKeywords": {
+      "title": "Search keywords",
+      "type": "array",
+      "description": "Keywords to search (e.g. \"wireless mouse\", \"tide\"). 1-20 supported.",
+      "editor": "stringList",
+      "default": ["wireless mouse"],
+      "prefill": ["wireless mouse"]
+    },
+    "searchMaxResultsPerKeyword": {
+      "title": "Max results per keyword",
+      "type": "integer",
+      "description": "Maximum products per keyword (1-200).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "searchMaxPages": {
+      "title": "Max pages per keyword",
+      "type": "integer",
+      "description": "How many search result pages to crawl.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "searchSort": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "How to sort search results.",
+      "default": "best_match",
+      "editor": "select",
+      "enum": ["best_match", "price_low", "price_high", "rating", "newest", "best_seller"],
+      "enumTitles": ["Best Match", "Price: Low to High", "Price: High to Low", "Customer Rating", "Newest", "Best Sellers"]
+    },
+    "searchScrapeReviews": {
+      "title": "Scrape reviews from search results",
+      "type": "boolean",
+      "description": "When Product Reviews is also enabled, automatically fetch reviews (and product ratings) for items found in search. Works standalone with search + reviews only — no manual reviewItemIds needed.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "searchReviewsMaxProducts": {
+      "title": "Max products to review per keyword",
+      "type": "integer",
+      "description": "How many search-result products to pull reviews for per keyword (1-50). Defaults to max results per keyword.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 50
+    },
+
+    "enableProductDetails": {
+      "title": "Product Details",
+      "type": "boolean",
+      "description": "Fetch extremely rich PDP data (40-60+ fields): specs, dimensions, variants, fulfillment, seller, images, etc.",
+      "sectionCaption": "📦 Product Details",
+      "sectionDescription": "The richest feature. Provide item IDs (numeric) or full URLs. Includes parsed specs, variant matrix, pickup/delivery signals.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "itemIds": {
+      "title": "Item IDs",
+      "type": "array",
+      "description": "Walmart numeric item IDs (usItemId), e.g. 13802306327 or 10450124. Primary identifier.",
+      "editor": "stringList",
+      "default": []
+    },
+    "productUrls": {
+      "title": "Product URLs",
+      "type": "array",
+      "description": "Full Walmart product page URLs (https://www.walmart.com/ip/...). Alternative to itemIds.",
+      "editor": "stringList",
+      "default": []
+    },
+    "includeVariants": {
+      "title": "Include variants",
+      "type": "boolean",
+      "description": "Extract full variant matrix with per-option pricing and stock.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeSpecs": {
+      "title": "Include specifications",
+      "type": "boolean",
+      "description": "Extract full specifications map + parsed dimensions.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeFulfillment": {
+      "title": "Include fulfillment",
+      "type": "boolean",
+      "description": "Extract pickup, delivery estimates, Walmart+ signals, shipping options.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeImages": {
+      "title": "Include images",
+      "type": "boolean",
+      "description": "Return full image gallery URLs.",
+      "default": true,
+      "editor": "checkbox"
+    },
+
+    "enableProductReviews": {
+      "title": "Product Reviews",
+      "type": "boolean",
+      "description": "Paginated customer reviews including photos when available.",
+      "sectionCaption": "⭐ Product Reviews",
+      "sectionDescription": "Pull reviews with text, rating, author, verified flag, helpful votes, and customer-uploaded photos.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "reviewItemIds": {
+      "title": "Review item IDs",
+      "type": "array",
+      "description": "Numeric item IDs to fetch reviews for. Optional when searchScrapeReviews is enabled with Product Search.",
+      "editor": "stringList",
+      "default": []
+    },
+    "reviewsMaxPerProduct": {
+      "title": "Max reviews per item",
+      "type": "integer",
+      "description": "How many reviews to collect per product (1-100).",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "reviewsSortBy": {
+      "title": "Reviews sort",
+      "type": "string",
+      "description": "Sort order for reviews.",
+      "default": "newest",
+      "editor": "select",
+      "enum": ["recommended", "newest", "oldest", "highest", "lowest"],
+      "enumTitles": ["Recommended", "Newest first", "Oldest first", "Highest rated", "Lowest rated"]
+    },
+
+    "enableScrapeByUrl": {
+      "title": "Scrape By URL",
+      "type": "boolean",
+      "description": "Paste any Walmart URL (search, PDP, deals, category). Auto-detects page type and extracts rich data.",
+      "sectionCaption": "🔗 Scrape By URL",
+      "sectionDescription": "Flexible scraper. Good for one-off pages or when you have direct links.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "scrapeUrls": {
+      "title": "URLs to scrape",
+      "type": "array",
+      "description": "Any walmart.com or walmart.ca URLs.",
+      "editor": "stringList",
+      "default": []
+    },
+    "scrapeMaxPages": {
+      "title": "Max pages (for list pages)",
+      "type": "integer",
+      "description": "Follow pagination on search/category/deals pages.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 10
+    },
+
+    "enableDeals": {
+      "title": "Deals & Rollbacks",
+      "type": "boolean",
+      "description": "Scrape today's deals, rollbacks, clearance, and special buys.",
+      "sectionCaption": "🏷️ Deals & Rollbacks",
+      "sectionDescription": "Get discount %, badges, and rich product data from deal hubs.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "dealsType": {
+      "title": "Deals type",
+      "type": "string",
+      "description": "Filter deal type.",
+      "default": "all",
+      "editor": "select",
+      "enum": ["all", "rollbacks", "clearance", "special_buy", "flash"],
+      "enumTitles": ["All Deals", "Rollbacks", "Clearance", "Special Buys", "Flash Deals"]
+    },
+    "dealsMaxProducts": {
+      "title": "Max deal products",
+      "type": "integer",
+      "description": "Maximum deal items to return.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 200
+    },
+
+    "enableBestSellers": {
+      "title": "Best Sellers / Trending",
+      "type": "boolean",
+      "description": "Ranked best sellers or trending products from category hubs.",
+      "sectionCaption": "🏆 Best Sellers & Trending",
+      "sectionDescription": "Rank + rich product data from best-seller or popular lists.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "bestSellersCategoryUrls": {
+      "title": "Best seller category URLs",
+      "type": "array",
+      "description": "Direct category or best-seller page URLs.",
+      "editor": "stringList",
+      "default": []
+    },
+    "bestSellerMaxProducts": {
+      "title": "Max best seller products",
+      "type": "integer",
+      "description": "Limit per category.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 200
+    },
+
+    "enableCategoryBrowse": {
+      "title": "Category Browse",
+      "type": "boolean",
+      "description": "Browse any Walmart department or category URL and get rich product grids.",
+      "sectionCaption": "📂 Category Browse",
+      "sectionDescription": "Great for broad assortment scraping or category monitoring.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "categoryUrls": {
+      "title": "Category URLs",
+      "type": "array",
+      "description": "e.g. https://www.walmart.com/browse/electronics/3944_1089430",
+      "editor": "stringList",
+      "default": []
+    },
+    "categoryMaxPages": {
+      "title": "Max pages to browse",
+      "type": "integer",
+      "description": "Pagination depth.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 5
+    },
+
+    "maxItems": {
+      "title": "Global max items",
+      "type": "integer",
+      "description": "Safety cap applied across features when no specific max is set.",
+      "default": 100,
+      "minimum": 1
+    },
+
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Residential proxies are strongly recommended for Walmart. Apify Residential or your own provider.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": ["RESIDENTIAL"],
+        "apifyProxyCountry": "US"
+      }
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,11 @@
+{
+    "enableSearch": true,
+    "searchTasks": [
+        { "what": "industrial packaging", "country": "Germany", "maxResults": 10 },
+        { "what": "adhesive tape", "maxResults": 10 }
+    ],
+    "maxResultsPerTask": 10,
+    "enableLeadDetails": true,
+    "maxItems": 20,
+    "useProxy": true
+}

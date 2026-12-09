@@ -1,0 +1,216 @@
+{
+    "title": "Trustpilot Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableCompanySearch": {
+            "title": "Company search",
+            "type": "boolean",
+            "description": "Search Trustpilot by company keyword. Enabled by default. Every match is exported with company name, website, email, phone, rating, review volume and categories.",
+            "sectionCaption": "🔎 Company search",
+            "sectionDescription": "Run several keyword searches in one run. Each row is one keyword; matches stream to your dataset as they are collected. Turn on Company details below to add the full profile to each row.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Primary input. Add one row per keyword. Optional country routes the search to a regional Trustpilot market (e.g. \"uk\", \"de\").",
+            "editor": "schemaBased",
+            "prefill": [
+                { "query": "airbnb", "maxResults": 10 },
+                { "query": "stripe", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "Company name, brand or service to search for (e.g. \"airbnb\", \"stripe\", \"booking.com\").",
+                        "editor": "textfield"
+                    },
+                    "country": {
+                        "title": "Market",
+                        "type": "string",
+                        "description": "Optional two-letter market code for a regional Trustpilot site (e.g. \"us\", \"uk\", \"de\", \"fr\"). Leave empty for the global market.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max companies",
+                        "type": "integer",
+                        "description": "Maximum companies for this task. Uses the global value below when omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+        "searchMaxResults": {
+            "title": "Default max companies per keyword",
+            "type": "integer",
+            "description": "Default maximum companies per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxPagesPerTask": {
+            "title": "Max result pages per task",
+            "type": "integer",
+            "description": "How many result pages of the same search or category to collect (safety cap for very large runs).",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 50
+        },
+
+        "enableCompanyDetails": {
+            "title": "Company details",
+            "type": "boolean",
+            "description": "Enrich every company in place with its full profile: verified status, registered address, all categories, response behaviour, and the freshest rating and review volume. Every company is still exported even when a profile has little detail — this adds a little extra time per record.",
+            "sectionCaption": "🏢 Company details",
+            "sectionDescription": "Enrichment ADDS fields to each company row — it never filters rows out, so your output count and run cost stay predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+
+        "enableCategoryBrowse": {
+            "title": "Category browse",
+            "type": "boolean",
+            "description": "Discover companies listed under a Trustpilot category (e.g. \"electronics_technology\", \"travel\", \"banking\"). Off by default.",
+            "sectionCaption": "🗂️ Category browse",
+            "sectionDescription": "Add one or more category slugs. Each company is exported as its own row and enriched when Company details is on.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "categories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "Category slugs to browse, one per line (e.g. electronics_technology, travel_vacation, money_insurance).",
+            "editor": "stringList",
+            "default": []
+        },
+        "categoryMaxResults": {
+            "title": "Max companies per category",
+            "type": "integer",
+            "description": "Maximum companies to collect from each category.",
+            "editor": "number",
+            "default": 50,
+            "prefill": 50,
+            "minimum": 1
+        },
+
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Collect customer reviews for specific companies as their own dataset rows (author, rating, title, text, date, language, helpful votes, company reply). off by default because it adds extra records per company.",
+            "sectionCaption": "⭐ Reviews",
+            "sectionDescription": "Each review is written as its own row linked to the company, so you can analyse sentiment, track competitors or feed review data into an LLM.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "reviewUrls": {
+            "title": "Companies for reviews",
+            "type": "array",
+            "description": "Trustpilot company links or bare domains to collect reviews from (e.g. https://www.trustpilot.com/review/stripe.com or stripe.com), one per line.",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxReviewsPerCompany": {
+            "title": "Max reviews per company",
+            "type": "integer",
+            "description": "Maximum number of reviews to collect from each company.",
+            "editor": "number",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect specific Trustpilot company profiles instead of searching.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste Trustpilot company profile links (or bare domains) to collect exactly those profiles — same output as search, enriched when Company details is enabled.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Company links",
+            "type": "array",
+            "description": "Trustpilot company links or bare domains (e.g. https://www.trustpilot.com/review/stripe.com), one per line.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+). NOTE: on the Apify free plan this Actor is limited to a 2-result free trial per run; upgrade to a paid Apify plan for full, unlimited output. See the README 'Free plan & paid plans' section.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 1000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many detail lookups to run in parallel (1–8). Higher is faster and uses the same number of requests; 8 is a good default.",
+            "editor": "number",
+            "default": 8,
+            "prefill": 8,
+            "minimum": 1,
+            "maximum": 8
+        },
+
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Stream each new record to your own systems in real time, in addition to the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (United States) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential proxy is on by default. Change the market here only if you need a different country, or supply custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "reddit-sentiment-trend-tracker",
+    "title": "Reddit Sentiment & Trend Tracker",
+    "description": "Track mention volume and sentiment over time for stocks, brands, products, and topics across Reddit. Outputs per-mention rows and chart-ready time-series buckets.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 900
+    }
+}

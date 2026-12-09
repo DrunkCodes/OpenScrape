@@ -1,0 +1,112 @@
+{
+    "title": "Working Nomads Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobSearch": {
+            "title": "Job search",
+            "type": "boolean",
+            "description": "Search live Working Nomads remote-job listings by keyword, category, and location. On by default.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Searches the live remote-jobs feed. Keywords match against title, company, description, and tags; categories narrow to a job family. Results stream to the dataset as they are finalized.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Search terms matched against job title, company, description, and tags (e.g. \"software engineer\", \"customer support\"). Leave empty to browse the whole live feed.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer", "data analyst"]
+        },
+        "jobCategories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "Narrow results to job families: Administration, Consulting, Customer Success, Design, Development, Education, Finance, Healthcare, Human Resources, Legal, Management, Marketing, Sales, System Administration, Writing. Leave empty for all categories.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "jobLocation": {
+            "title": "Location filter",
+            "type": "string",
+            "description": "Optional location filter matched against each job's listed locations (e.g. \"United States\", \"Europe\", \"Global\"). Leave empty for all locations.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobsMaxResults": {
+            "title": "Max jobs per keyword",
+            "type": "integer",
+            "description": "Cap the number of job rows collected per keyword. Each keyword gets its own capped pass, so two keywords can yield up to twice this cap. With no keywords, it caps the single browse pass. This is the main cost lever. 0 = no cap.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 0
+        },
+        "enableJobDetails": {
+            "title": "Enable job details",
+            "type": "boolean",
+            "description": "Enrich each job row in place with its direct apply link (resolved per job). Every job is still exported even when no apply link is found (nothing is dropped). Adds a little extra time per record. Off by default for the fastest runs.",
+            "sectionCaption": "🎯 Job details & links",
+            "sectionDescription": "Details are ADDED to the same row when available — every job is exported either way, so timing and pricing stay predictable. NOTE: On the Apify free plan results are capped to a small sample (2 results) per run — upgrade to a paid Apify plan to get full, unlimited data. Results stream to the dataset as they are finalized and can also be delivered to a webhook in real time.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape by URL",
+            "type": "boolean",
+            "description": "Collect structured job rows from individual Working Nomads job URLs you paste below. Off by default — turn on and add job URLs.",
+            "sectionCaption": "🔗 Scrape by URL",
+            "sectionDescription": "Paste Working Nomads job URLs (workingnomads.com/job/...) to collect them as structured rows — useful for refreshing a list you already have.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "jobUrls": {
+            "title": "Job URLs",
+            "type": "array",
+            "description": "Working Nomads job page URLs to collect (only used when Scrape by URL is enabled).",
+            "editor": "stringList",
+            "default": []
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also delivered to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection. Change here only if you need a different country or custom proxy URLs.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

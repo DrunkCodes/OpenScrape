@@ -1,0 +1,258 @@
+{
+    "title": "FindLaw Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearchLawyers": {
+            "title": "Lawyer search",
+            "type": "boolean",
+            "description": "Search for attorneys by practice area and location. Enabled by default.",
+            "sectionCaption": "🔎 Lawyer search",
+            "sectionDescription": "Add one row per search task — a practice area in a city or state. Tasks run in parallel (up to 4 at once), and every result is kept: name, phone, website, address, practice areas, ratings and more. Leave the practice area empty to pull every attorney in that location.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Add one row per search. Fill in State (e.g. \"Florida\" or \"FL\"), and optionally a City. Leave Max results empty to use the default below.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "practiceArea": "personal injury", "state": "Florida", "city": "Miami", "maxResults": 10 },
+                { "practiceArea": "criminal defense", "state": "New York", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "practiceArea": {
+                        "title": "Practice area",
+                        "type": "string",
+                        "description": "e.g. \"personal injury\", \"criminal defense\", \"divorce\", \"estate planning\". Common aliases like \"car accident\" are mapped automatically. Leave empty to include every practice area in that location.",
+                        "editor": "textfield"
+                    },
+                    "state": {
+                        "title": "State",
+                        "type": "string",
+                        "description": "US state name or abbreviation (e.g. \"California\", \"CA\"). Required.",
+                        "editor": "textfield"
+                    },
+                    "city": {
+                        "title": "City",
+                        "type": "string",
+                        "description": "City for this task (e.g. \"Los Angeles\"). Leave empty to cover the whole state — the state's cities are then worked through in turn until the task's limit is reached.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "How many attorneys this task may export. Leave empty to use the default below.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["state"]
+            }
+        },
+        "searchMaxResultsPerTask": {
+            "title": "Default max results per task",
+            "type": "integer",
+            "description": "How many attorneys each task may export when its own Max results is left empty. Defaults to a small sample of 10 — raise it for a deeper pull per market. The run-wide \"Max total items\" still applies on top. On the Apify free plan each run exports only a small sample — see the README.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100000
+        },
+        "searchDepth": {
+            "title": "Max depth per task",
+            "type": "integer",
+            "description": "How far into each task's results to go (1–100). Higher values collect more per task — usually you want the task's Max results to do the limiting instead.",
+            "editor": "number",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 100
+        },
+
+        "enableSearchFirms": {
+            "title": "Law firm search",
+            "type": "boolean",
+            "description": "Search for law firms by practice area and location instead of individual attorneys.",
+            "sectionCaption": "🏢 Law firm search",
+            "sectionDescription": "Same task list as above, but for firms — firm name, phone, website, address, attorneys listed, and ratings.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "firmSearchTasks": {
+            "title": "Firm search tasks",
+            "type": "array",
+            "description": "Add one row per firm search. Same columns as the lawyer search above.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "practiceArea": "personal injury", "state": "Texas", "city": "Houston", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "practiceArea": {
+                        "title": "Practice area",
+                        "type": "string",
+                        "description": "e.g. \"personal injury\", \"family law\". Leave empty to include every practice area in that location.",
+                        "editor": "textfield"
+                    },
+                    "state": {
+                        "title": "State",
+                        "type": "string",
+                        "description": "US state name or abbreviation (e.g. \"Texas\", \"TX\"). Required.",
+                        "editor": "textfield"
+                    },
+                    "city": {
+                        "title": "City",
+                        "type": "string",
+                        "description": "City for this task. Leave empty to cover the whole state (its cities are worked through in turn).",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "How many firms this task may export. Leave empty to use the default below.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["state"]
+            }
+        },
+        "firmSearchMaxResultsPerTask": {
+            "title": "Default max results per task",
+            "type": "integer",
+            "description": "How many firms each task may export when its own Max results is left empty. Defaults to a small sample of 10 — raise it for a deeper pull per market.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100000
+        },
+        "firmSearchDepth": {
+            "title": "Max depth per task",
+            "type": "integer",
+            "description": "How far into each firm task's results to go (1–100).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100
+        },
+
+        "enableLawyerProfiles": {
+            "title": "Lawyer profiles",
+            "type": "boolean",
+            "description": "Collect full details for specific attorney profile URLs you already have.",
+            "sectionCaption": "👤 Lawyer profiles",
+            "sectionDescription": "Skip searching and go straight to the profiles you care about.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "lawyerUrls": {
+            "title": "Lawyer profile URLs",
+            "type": "array",
+            "description": "FindLaw attorney profile URLs, one per line.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "enableFirmProfiles": {
+            "title": "Firm profiles",
+            "type": "boolean",
+            "description": "Collect full details for specific law firm profile URLs you already have.",
+            "sectionCaption": "🏛️ Firm profiles",
+            "sectionDescription": "Skip searching and go straight to the firm profiles you care about.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "firmUrls": {
+            "title": "Firm profile URLs",
+            "type": "array",
+            "description": "FindLaw firm profile URLs, one per line.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape by URL",
+            "type": "boolean",
+            "description": "Paste any directory listing URL — lawyers or firms are detected automatically.",
+            "sectionCaption": "🔗 Scrape by URL",
+            "sectionDescription": "Use this when you already know the exact listing page you want.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "Directory URLs to collect, one per line.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Visit each attorney/firm profile for phone, email, website, and social profiles. Adds a little extra time per business, but every business still goes to the dataset. Recommended for lead generation.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "With lead details on, each row is enriched with the contact details the directory and the practice's own website list. Results are NEVER filtered — you always get the complete set, so runtime stays predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000). NOTE: On the Apify free plan the global total is capped to a small sample per run; paid plans get the full value you set here. See the README.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared caps and delivery settings across all features.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable data collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

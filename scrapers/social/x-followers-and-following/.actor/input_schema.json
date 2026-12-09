@@ -1,0 +1,103 @@
+{
+    "title": "X Followers & Following Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "usernames": {
+            "title": "Usernames",
+            "type": "array",
+            "description": "X (Twitter) handles to export, without the @ (e.g. nasa, openai). Their followers and/or following will be scraped based on the relationships you select.",
+            "editor": "stringList",
+            "prefill": ["nasa"],
+            "default": []
+        },
+        "userIds": {
+            "title": "User IDs (optional)",
+            "type": "array",
+            "description": "Numeric X user IDs to export. Use this to skip username resolution when you already know the account IDs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "relationships": {
+            "title": "Relationships to export",
+            "type": "array",
+            "description": "Which social graphs to export for each account. 'followers' = accounts that follow them; 'following' = accounts they follow; 'verified_followers' = only verified followers; 'subscriptions' = paid subscriptions. Each selected relationship is exported for every account.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["followers", "following", "verified_followers", "subscriptions"],
+                "enumTitles": ["Followers", "Following", "Verified followers", "Subscriptions"]
+            },
+            "default": ["followers", "following"],
+            "prefill": ["followers", "following"]
+        },
+        "maxUsersPerAccount": {
+            "title": "Max users per account (per relationship)",
+            "type": "integer",
+            "description": "Maximum users to export for each account, for each selected relationship. Set 0 for unlimited (export the entire graph, bounded only by Max items). Example: 100 with followers+following returns up to 100 followers AND up to 100 following per account. NOTE: On the Apify free plan this is capped to a small sample per account; paid plans get the full value. See the README for current free-tier limits.",
+            "default": 100,
+            "prefill": 100,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "minFollowers": {
+            "title": "Minimum followers filter",
+            "type": "integer",
+            "description": "Only keep exported users who have at least this many followers. Useful for building lead lists of larger accounts. 0 = no filter.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "maxItems": {
+            "title": "Max items (global)",
+            "type": "integer",
+            "description": "Hard ceiling on the total number of users exported in this run, across all accounts and relationships. This is the main cost lever. Lower it to keep runs small. NOTE: On the Apify free plan the global total is capped to a small sample per run; paid plans get the full value you set here. See the README for current free-tier limits.",
+            "sectionCaption": "⚙️ Advanced",
+            "sectionDescription": "Global limit and retry behavior. Defaults are safe — you rarely need to change these.",
+            "default": 100000,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "pageSize": {
+            "title": "Page size (per request)",
+            "type": "integer",
+            "description": "How many users to request per page. This does NOT limit your total results — the Actor keeps paginating until it hits Max users per account or Max items. Higher values mean fewer requests. Default 1000.",
+            "default": 1000,
+            "prefill": 1000,
+            "minimum": 1,
+            "editor": "number"
+        },
+        "maxRetries": {
+            "title": "Max retries",
+            "type": "integer",
+            "description": "How many times to automatically retry a request when the data source is rate-limited or returns a temporary server error.",
+            "default": 5,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "retryBaseDelayMs": {
+            "title": "Retry base delay (ms)",
+            "type": "integer",
+            "description": "Initial wait before the first retry. Grows exponentially on each subsequent retry.",
+            "default": 2000,
+            "minimum": 100,
+            "editor": "number"
+        },
+        "retryMaxDelayMs": {
+            "title": "Retry max delay (ms)",
+            "type": "integer",
+            "description": "Maximum wait between retries, regardless of exponential growth.",
+            "default": 30000,
+            "minimum": 1000,
+            "editor": "number"
+        },
+        "includeRaw": {
+            "title": "Include raw payload",
+            "type": "boolean",
+            "description": "Attach the untouched source payload for each user under a 'raw' field. For power users who want every available attribute.",
+            "default": false,
+            "editor": "checkbox"
+        }
+    },
+    "required": []
+}

@@ -1,0 +1,29 @@
+{
+  "name": "wayfair-real-time-data",
+  "version": "0.1.0",
+  "description": "Apify Actor for real-time Wayfair data: rich product search, details (specs, dimensions, variants, verified), reviews, deals, category browse, media. US + other marketplaces.",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "npm run start:dev",
+    "start:dev": "node ./node_modules/tsx/dist/cli.mjs src/main.ts",
+    "start:local": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts",
+    "start:prod": "node dist/main.js",
+    "build": "npx tsc",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "apify": "^3.3.2",
+    "cheerio": "^1.0.0",
+    "crawlee": "^3.13.2",
+    "playwright": "^1.51.0"
+  },
+  "devDependencies": {
+    "@apify/tsconfig": "^0.1.1",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "author": "",
+  "license": "MIT"
+}

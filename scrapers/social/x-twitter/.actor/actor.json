@@ -1,0 +1,24 @@
+{
+    "actorSpecification": 1,
+    "name": "x-real-time-data",
+    "title": "X Real-Time Data",
+    "description": "Real-time X (Twitter) data as structured JSON: search, profiles, timelines, tweet details, engagement, followers, lists, communities, spaces, and more. Enable only the features you need.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 256,
+        "timeoutSecs": 3600
+    }
+}

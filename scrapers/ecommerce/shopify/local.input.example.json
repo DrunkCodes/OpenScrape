@@ -1,0 +1,12 @@
+{
+    "enableDirectoryBrowse": true,
+    "searchTasks": [
+        {
+            "niche": "clothing",
+            "country": "US",
+            "maxResults": 10
+        }
+    ],
+    "enableLeadDetails": true,
+    "enrichThemeApps": false
+}

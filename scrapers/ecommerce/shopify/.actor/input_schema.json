@@ -1,0 +1,169 @@
+{
+    "title": "Shopify Real-Time Data Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableDirectoryBrowse": {
+            "title": "Directory & niche search",
+            "type": "boolean",
+            "description": "Discover stores by niche from the merchant directory. Enabled by default.",
+            "sectionCaption": "Discovery & Search",
+            "sectionDescription": "Search Shopify merchants across 400+ niches. Free-tier users get 2 stores per run (upgrade to a paid Apify plan for unlimited stores).",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Define niches, keywords, or countries to discover. Multiple tasks run concurrently.",
+            "editor": "schemaBased",
+            "prefill": [
+                {
+                    "niche": "clothing",
+                    "country": "US",
+                    "maxResults": 10
+                }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "niche": {
+                        "title": "Niche / Category",
+                        "type": "string",
+                        "description": "Store niche (e.g. clothing, jewelry, skincare, pet, coffee, sneakers).",
+                        "editor": "textfield"
+                    },
+                    "keyword": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "Optional search keyword or brand term.",
+                        "editor": "textfield"
+                    },
+                    "country": {
+                        "title": "Country filter",
+                        "type": "string",
+                        "description": "2-letter country code or country name (e.g. US, UK, CA, AU).",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max stores for task",
+                        "type": "integer",
+                        "description": "How many stores to collect for this task. The run's total is the sum of this value across every task you add. Free accounts are limited to 2 results per run.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                }
+            }
+        },
+        "enableKeywordSearch": {
+            "title": "Enable keyword discovery",
+            "type": "boolean",
+            "description": "Enable full-text multi-keyword discovery across merchant niches.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "keywords": {
+            "title": "Keywords list (optional)",
+            "type": "array",
+            "description": "Keywords to search across store directories.",
+            "editor": "stringList",
+            "items": {
+                "type": "string"
+            }
+        },
+        "enableStoreDetails": {
+            "title": "Direct store URL lookup",
+            "type": "boolean",
+            "description": "Enrich specific store domains or URLs directly without niche searching.",
+            "sectionCaption": "Direct Store Lookup",
+            "sectionDescription": "Supply direct store website URLs to extract emails, phones, social links, theme, and installed apps.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "storeUrls": {
+            "title": "Store URLs",
+            "type": "array",
+            "description": "List of Shopify store website URLs to enrich (e.g. https://gymshark.com).",
+            "editor": "stringList",
+            "items": {
+                "type": "string"
+            }
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Enrich stores with verified contact emails, phone numbers, and social media handles. Every merchant is still exported even if some contacts are missing. Adds a little extra time per business.",
+            "sectionCaption": "Lead Enrichment & Apps",
+            "sectionDescription": "Turn on contact and tech stack enrichment. Output remains complete and predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enrichThemeApps": {
+            "title": "Enrich Shopify theme & installed apps",
+            "type": "boolean",
+            "description": "Detect active Shopify theme name and list of installed Shopify apps for each store.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enrichCatalogIntel": {
+            "title": "Enrich catalog intelligence",
+            "type": "boolean",
+            "description": "Add structured catalog intelligence per store: verified catalog size, price spectrum, promotion intensity, freshness and availability signals, plus best-seller, new-arrival and top-discount lineups. Adds a little extra time per store.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an additional real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "Webhooks",
+            "sectionDescription": "Stream each new record to your own service as soon as it is exported. Delivery failures never stop the run or the dataset writes.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full store record object; slack = Slack-formatted message block.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": [
+                "json",
+                "slack"
+            ],
+            "enumTitles": [
+                "JSON (full record)",
+                "Slack message"
+            ]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable store and directory collection.",
+            "sectionCaption": "Connection",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": [
+                    "RESIDENTIAL"
+                ],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": [
+                    "RESIDENTIAL"
+                ],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

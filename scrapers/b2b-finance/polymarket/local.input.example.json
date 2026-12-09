@@ -1,0 +1,22 @@
+{
+    "enableMarketSearch": true,
+    "searchQueries": ["bitcoin", "fed rate decision"],
+    "searchMaxResults": 5,
+    "searchIncludeClosed": false,
+    "searchFetchFullDetails": false,
+    "enableMarketDetails": false,
+    "marketSlugs": [],
+    "conditionIds": [],
+    "marketUrls": [],
+    "includeOrderBook": false,
+    "enableMarketTrades": false,
+    "tradesMaxPerMarket": 10,
+    "enableWalletActivity": false,
+    "walletAddresses": [],
+    "activityMaxPerWallet": 20,
+    "enableWalletPositions": false,
+    "positionsMaxPerWallet": 20,
+    "enableWalletProfile": false,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": []
+}

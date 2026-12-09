@@ -1,0 +1,181 @@
+{
+    "title": "Checkatrade Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Trade & area search",
+            "type": "boolean",
+            "description": "Search Checkatrade by trade and area (town, county, or postcode). Enabled by default.",
+            "sectionCaption": "🔎 Trade & area search",
+            "sectionDescription": "Run several trade + area pairs in one run. Every row includes business name, profile link, score, review count, and area. Turn on Profile & lead details below to add contact and company information.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Primary input. Add one row per search: a trade plus a UK area (town/county name or postcode).",
+            "editor": "schemaBased",
+            "prefill": [
+                { "trade": "Plumber", "location": "Bristol", "maxResults": 10 },
+                { "trade": "Electrician", "location": "London", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "trade": {
+                        "title": "Trade",
+                        "type": "string",
+                        "description": "Trade or service (e.g. \"Plumber\", \"Electrician\", \"Builder\", \"Roofer\", \"Painter-Decorator\", \"Handyman\"). Common job titles are mapped to the right trade automatically.",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Area",
+                        "type": "string",
+                        "description": "UK town or county (e.g. \"Bristol\", \"Leeds\", \"City Of Edinburgh\") or a postcode area (e.g. \"KT1\", \"BS30\").",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max businesses",
+                        "type": "integer",
+                        "description": "Maximum businesses for this task. Uses the global default below when omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["trade", "location"]
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max businesses per task",
+            "type": "integer",
+            "description": "Default maximum businesses per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxPagesPerTask": {
+            "title": "Max result pages per task",
+            "type": "integer",
+            "description": "How many result pages of the same search to collect (safety cap for very large runs).",
+            "editor": "number",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "enableProfileDetails": {
+            "title": "Profile & lead details",
+            "type": "boolean",
+            "description": "Enrich every business in place with its full profile: trading description, phone number, service area, skills and services, vetting information, membership date, and customer review signals. Every business is still exported even when a profile has little detail — this adds a little extra time per business.",
+            "sectionCaption": "🎯 Profile & lead details",
+            "sectionDescription": "Enrichment ADDS fields to each business row — it never filters rows out, so your output count and run cost stay predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "maxReviewsPerProfile": {
+            "title": "Reviews to include per profile",
+            "type": "integer",
+            "description": "How many recent customer reviews to attach to each business when profile details are on (0 disables review capture).",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 0,
+            "maximum": 20
+        },
+        "enableContactDiscovery": {
+            "title": "Contact discovery (website, email, socials)",
+            "type": "boolean",
+            "description": "Adds the business's own website, contact emails, extra phone numbers, and social profiles where they are publicly available and verified against the business name and area. Off by default because it adds extra time per business.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect specific Checkatrade business profiles instead of searching.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste Checkatrade business profile links to collect exactly those profiles — same output as search, enriched when profile details are enabled.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Profile URLs",
+            "type": "array",
+            "description": "Checkatrade business profile links to collect (one per line), e.g. https://www.checkatrade.com/trades/hqplumbing",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+). Note: the run also respects your max total charge for this run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many detail lookups to run in parallel (1–8). Higher is faster; 4 is a good default.",
+            "editor": "number",
+            "default": 4,
+            "prefill": 4,
+            "minimum": 1,
+            "maximum": 8
+        },
+        "delayBetweenRequestsMs": {
+            "title": "Delay between requests (ms)",
+            "type": "integer",
+            "description": "Polite pacing between collections (0–5000 ms). Higher values are slower but gentler.",
+            "editor": "number",
+            "default": 1200,
+            "prefill": 1200,
+            "minimum": 0,
+            "maximum": 5000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (United Kingdom) is enabled by default for reliable collection of this UK directory.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential proxy is on by default and required for reliable UK results. Change the country here only if you need a different route, or supply custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            }
+        }
+    },
+    "required": []
+}

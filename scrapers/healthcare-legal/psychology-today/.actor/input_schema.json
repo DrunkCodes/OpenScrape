@@ -1,0 +1,146 @@
+{
+    "title": "Psychology Today Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Directory search",
+            "type": "boolean",
+            "description": "Search the Psychology Today directory by city and category. Enabled by default. NOTE: free Apify plans are limited to a small sample of results per run — upgrade to a paid plan for full, unlimited data.",
+            "sectionCaption": "🔎 Searches",
+            "sectionDescription": "Add one row per city you want. Each row returns name, credentials, address, phone, and profile link. Enable lead details below to also fill websites, emails, and social profiles.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "One row per search: pick a category and give a city in \"City, ST\" format. Click \"+ Add\" for every additional city. \"Max results\" governs that one row; \"Max total items\" (below) caps the whole run.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "category": "therapists", "specialty": "", "location": "New York, NY", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "title": "Category",
+                        "type": "string",
+                        "description": "Therapists or psychiatrists (any value containing \"psychiatr\" selects psychiatrists).",
+                        "editor": "select",
+                        "enumSuggestedValues": ["therapists", "psychiatrists"],
+                        "enumTitles": ["Therapists", "Psychiatrists"],
+                        "default": "therapists"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "City for this search, in \"City, ST\" format (e.g. \"New York, NY\", \"Austin, TX\").",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum rows this one search may return — the only limit you need. Leave empty to collect everything this city offers.",
+                        "minimum": 1,
+                        "prefill": 10,
+                        "editor": "number"
+                    },
+                    "specialty": {
+                        "title": "Specialty (optional)",
+                        "type": "string",
+                        "description": "Practice-area filter, e.g. \"anxiety\", \"depression\", \"adhd\", \"trauma and ptsd\". Leave empty for all specialties.",
+                        "editor": "textfield"
+                    }
+                },
+                "required": ["location"]
+            }
+        },
+        "enableScrapeByUrl": {
+            "title": "Profile URLs",
+            "type": "boolean",
+            "description": "Collect full details for specific Psychology Today profile URLs instead of (or in addition to) city searches.",
+            "sectionCaption": "🔗 Profile URLs",
+            "sectionDescription": "Paste profile URLs directly — you get the same output rows as a search, ideal for enriching a list you already have.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Profile URLs list",
+            "type": "array",
+            "description": "Psychology Today profile URLs (https://www.psychologytoday.com/us/therapists/... or /psychiatrists/...).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Enrich every result with lead details: practice website, contact emails, and social profiles when discoverable. Every result is still exported even when no lead details are found — nothing is filtered out. Adds a little extra time per result.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Fill practice websites, emails, and social profiles on each row for outreach. Results are never filtered — you always get the complete directory listing.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchMaxPages": {
+            "title": "Max pages per search",
+            "type": "integer",
+            "description": "Search depth per task — how deep to go in the results list for each location (safety cap for very large runs). Higher = more results available per location.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "How deep and how fast each search runs. Row counts are controlled per search, above.",
+            "editor": "number",
+            "default": 5,
+            "prefill": 1,
+            "minimum": 1,
+            "maximum": 15
+        },
+        "concurrency": {
+            "title": "Lead details concurrency",
+            "type": "integer",
+            "description": "How many lead-details enrichments run in parallel (1–4). Higher is faster but a bit harder on rate limits.",
+            "editor": "number",
+            "default": 2,
+            "prefill": 2,
+            "minimum": 1,
+            "maximum": 4
+        },
+        "webhookUrl": {
+            "title": "Webhook URL (optional)",
+            "type": "string",
+            "description": "Every record is always saved to the run's dataset — a webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Webhook delivery",
+            "sectionDescription": "Stream each new row to your own URL the moment it is collected, in addition to the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enumSuggestedValues": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable results.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change this only if you need another country or your own proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

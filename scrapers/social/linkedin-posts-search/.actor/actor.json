@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "linkedin-posts-search-scraper",
+    "title": "LinkedIn Posts Search Scraper",
+    "description": "Fast, lightweight LinkedIn post collection. Search by keyword with filters, collect from post URLs, or load from profile feeds. Structured JSON streamed in real time — LLM-ready.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 3600
+    }
+}

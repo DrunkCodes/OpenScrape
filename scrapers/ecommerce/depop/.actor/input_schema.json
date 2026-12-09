@@ -1,0 +1,338 @@
+{
+    "title": "Depop Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Region",
+            "type": "string",
+            "description": "Marketplace region. Affects language, currency preference, and recommended proxy country.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the Depop market for this run.",
+            "editor": "select",
+            "default": "US",
+            "prefill": "US",
+            "enum": [
+                "US",
+                "UK",
+                "AU"
+            ],
+            "enumTitles": [
+                "United States (USD)",
+                "United Kingdom (GBP)",
+                "Australia (AUD)"
+            ]
+        },
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Search Depop by keyword and optional filters. On by default — prefilled so you can click Start immediately.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live listings by keyword, brand, size, condition, and price.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms (e.g. vintage jeans, nike dunk, carhartt). Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": [
+                "vintage jeans"
+            ],
+            "prefill": [
+                "vintage jeans"
+            ]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results.",
+            "default": "newest",
+            "prefill": "newest",
+            "editor": "select",
+            "enum": [
+                "relevance",
+                "newest",
+                "price-low",
+                "price-high"
+            ],
+            "enumTitles": [
+                "Relevance",
+                "Newest first",
+                "Price: Low to High",
+                "Price: High to Low"
+            ]
+        },
+        "searchBrand": {
+            "title": "Brand filter (optional)",
+            "type": "string",
+            "description": "Limit results to a brand name (e.g. Nike, Levi's, Carhartt).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchSize": {
+            "title": "Size filter (optional)",
+            "type": "string",
+            "description": "e.g. M, L, 8, 10, 32\".",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchCondition": {
+            "title": "Condition filter",
+            "type": "string",
+            "description": "Filter by item condition.",
+            "default": "",
+            "editor": "select",
+            "enum": [
+                "",
+                "brand_new",
+                "used_like_new",
+                "used_good",
+                "used_fair"
+            ],
+            "enumTitles": [
+                "Any",
+                "Brand new",
+                "Used – like new",
+                "Used – good",
+                "Used – fair"
+            ]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum price in the selected region currency.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum price in the selected region currency.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchOnSale": {
+            "title": "On sale only",
+            "type": "boolean",
+            "description": "Prefer discounted / reduced-price listings when available.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchCategory": {
+            "title": "Category hint (optional)",
+            "type": "string",
+            "description": "Optional category words to refine the search (e.g. jeans, tops, shoes).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchFetchFullDetails": {
+            "title": "Fetch full listing details for search results",
+            "type": "boolean",
+            "description": "When on, each search result is one row with full product fields merged in (description, gallery, shipping, condition, likes, seller). Still featureType listing_search — not a second row. Uses Max results per keyword as the volume limit. Extra requests — richer output.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch full product data for specific listing IDs, slugs, or URLs.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, gallery, shipping, condition, likes, and seller context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingSlugs": {
+            "title": "Listing slugs / IDs",
+            "type": "array",
+            "description": "Product slugs or numeric IDs. Example: username-item-title-abcd",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs",
+            "type": "array",
+            "description": "Full Depop product URLs (https://www.depop.com/products/…).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "sellerUsernames": {
+            "title": "Seller usernames",
+            "type": "array",
+            "description": "Depop usernames without @. Used by Seller Profile and Scrape By URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "jes626"
+            ]
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Fetch seller bio, verification, website, and contact signals from the bio.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same sellerUsernames list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Depop URL — product, search, shop, brand, or category.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects page type and returns structured data.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Depop URLs",
+            "type": "array",
+            "description": "Any Depop search, product, shop, brand, or category URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "https://www.depop.com/search/?q=vintage+levis"
+            ]
+        },
+        "scrapeMaxPages": {
+            "title": "Max pages per URL",
+            "type": "integer",
+            "description": "Pagination depth for search/shop URLs (1–20).",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "enableTrending": {
+            "title": "Trending / Category",
+            "type": "boolean",
+            "description": "Pull a discovery feed for a niche or category keyword.",
+            "sectionCaption": "📈 Trending / Category",
+            "sectionDescription": "streetwear, vintage, footwear, y2k, jeans, and more.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "trendingCategory": {
+            "title": "Category or trend",
+            "type": "string",
+            "description": "e.g. streetwear, vintage, footwear, womens, mens, y2k, jeans",
+            "default": "streetwear",
+            "prefill": "streetwear",
+            "editor": "textfield"
+        },
+        "trendingMaxItems": {
+            "title": "Max trending items",
+            "type": "integer",
+            "description": "Maximum trending listings to collect (1–200).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "extractSellerContacts": {
+            "title": "Extract seller contact signals",
+            "type": "boolean",
+            "description": "Parse emails, phones, Instagram, and WhatsApp cues from seller bios.",
+            "sectionCaption": "✨ Options",
+            "sectionDescription": "Optional extras for profiles and shipping fields.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "includeSoldHistory": {
+            "title": "Include sold flags on listings",
+            "type": "boolean",
+            "description": "When available, mark sold status on listing rows (in addition to the Sold History feature).",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "includeShippingDetails": {
+            "title": "Include shipping details",
+            "type": "boolean",
+            "description": "Include shipping cost, method, and origin when present.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "maxItems": {
+            "title": "Global max items (optional)",
+            "type": "integer",
+            "description": "Hard cap across all features for this run. Leave empty for no global cap.",
+            "sectionCaption": "⚙️ Run limits & delivery",
+            "sectionDescription": "Control run size and optional real-time webhooks. Free plan: up to 2 results per run.",
+            "minimum": 1,
+            "maximum": 10000,
+            "editor": "number"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (CRM, Slack, Zapier, Make, n8n, custom backend).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": [
+                "json",
+                "slack"
+            ],
+            "enumTitles": [
+                "JSON (full record)",
+                "Slack message"
+            ]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match country to the Region above (US / GB / AU).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential proxies deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": [
+                    "RESIDENTIAL"
+                ],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": [
+                    "RESIDENTIAL"
+                ],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

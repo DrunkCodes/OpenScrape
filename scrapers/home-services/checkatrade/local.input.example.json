@@ -1,0 +1,9 @@
+{
+  "enableSearch": true,
+  "searchTasks": [
+    { "trade": "Plumber", "location": "Bristol", "maxResults": 10 }
+  ],
+  "enableProfileDetails": true,
+  "maxItems": 10,
+  "useProxy": true
+}

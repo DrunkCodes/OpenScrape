@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "redfin-real-time-data-scraper",
+    "title": "Redfin Real-Time Data Scraper",
+    "description": "Collect US real estate listings and listing-agent lead details from any supported metro: price, beds, baths, size, lot, year built, days on market, HOA, location, status, and agent contact details. Structured JSON streamed to your dataset in real time.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 10000
+    }
+}

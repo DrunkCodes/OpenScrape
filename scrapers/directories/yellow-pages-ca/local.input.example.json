@@ -1,0 +1,11 @@
+{
+    "enableSearch": true,
+    "searchTasks": [
+        { "what": "plumber", "where": "Toronto, ON", "maxResults": 10 },
+        { "what": "restaurant", "where": "Montreal, QC", "maxResults": 10 }
+    ],
+    "maxResultsPerTask": 10,
+    "enableLeadDetails": true,
+    "maxItems": 20,
+    "useProxy": true
+}

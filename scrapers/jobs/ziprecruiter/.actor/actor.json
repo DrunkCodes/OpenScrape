@@ -1,0 +1,26 @@
+{
+    "actorSpecification": 1,
+    "name": "ziprecruiter-job-real-time-data",
+    "title": "ZipRecruiter Job Real-Time Data",
+    "description": "Collect ZipRecruiter job listings at scale: keyword search with experience, workplace, salary, and skills filters, company jobs mode, URL import, and real-time dataset streaming. Fast, lightweight runs — results stream to your dataset as they are found.",
+    "version": "1.2",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 3600
+    }
+}

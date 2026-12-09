@@ -1,0 +1,275 @@
+{
+    "title": "Bing Maps Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Keyword search",
+            "type": "boolean",
+            "description": "Search Bing Maps by keyword and location. Enabled by default.",
+            "sectionCaption": "🔎 Search terms & locations",
+            "sectionDescription": "Run multiple keyword + location pairs in one run — each task has its own result limit. Every row includes name, category, address, phone, website, rating, review count, coordinates, and a direct Bing Maps link when Bing lists them. Tip: the location can be a city, a neighbourhood, or a postal code — a ZIP code concentrates results in that area far more tightly than a city name.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Add one row per search: a keyword plus a city or area. Note: this is a paid Actor — free (non-paying) Apify accounts receive a free sample of 2 businesses with an upgrade reminder, while paid plans get the full dataset.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "query": "coffee shops", "location": "Seattle, WA" },
+                { "query": "plumbers", "location": "Austin, TX" }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "What to search for (e.g. \"coffee shops\", \"plumbers\", \"hotels\" or a business name).",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "Where to search. A city (\"Seattle, WA\"), a neighbourhood (\"downtown Austin\"), or a postal code (\"78701\") — a postal code is the most precise text option and returns businesses clustered in that area.",
+                        "editor": "textfield"
+                    },
+                    "placesPerQuery": {
+                        "title": "Max businesses",
+                        "type": "integer",
+                        "description": "Maximum businesses for this task. Uses the default below when omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    },
+                    "latitude": {
+                        "title": "Centre latitude",
+                        "type": "number",
+                        "description": "Optional exact centre. Supply this together with longitude to get an exact circle (and a distance on every row). Copy coordinates from Bing Maps or any map tool.",
+                        "editor": "number"
+                    },
+                    "longitude": {
+                        "title": "Centre longitude",
+                        "type": "number",
+                        "description": "Optional exact centre longitude — required when latitude or radiusMeters is set.",
+                        "editor": "number"
+                    },
+                    "radiusMeters": {
+                        "title": "Radius (metres)",
+                        "type": "integer",
+                        "description": "Keep only businesses within this many metres of the centre above. Requires both coordinates; without them the run fails with a clear message rather than returning un-filtered results. Every kept row includes distanceMeters.",
+                        "minimum": 50,
+                        "maximum": 100000,
+                        "editor": "number"
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+        "placesPerQuery": {
+            "title": "Default max businesses per task",
+            "type": "integer",
+            "description": "Default maximum businesses per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1
+        },
+        "maxPagesPerQuery": {
+            "title": "Max depth per task",
+            "type": "integer",
+            "description": "How deep this Actor collects for each task. The default is generous — lower it for quick test runs.",
+            "editor": "number",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 100
+        },
+
+        "enableNearby": {
+            "title": "Nearby discovery",
+            "type": "boolean",
+            "description": "Discover businesses by category around one location, without typing keywords yourself.",
+            "sectionCaption": "📡 Nearby discovery",
+            "sectionDescription": "Automatically search a set of business categories around a city or area. Ideal for mapping a local market, territory planning, and competitor discovery. Results are tagged featureType: \"nearby\".",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "nearbyCategories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "Business categories to discover around the location below. All are used when none are selected.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "restaurants", "hotels", "cafes", "bars", "gyms", "dentists", "doctors",
+                    "pharmacies", "gas_stations", "parking", "shopping", "beauty_salons",
+                    "auto_repair", "lawyers", "real_estate", "schools", "banks", "hospitals"
+                ],
+                "enumTitles": [
+                    "Restaurants", "Hotels", "Cafes", "Bars", "Gyms", "Dentists", "Doctors",
+                    "Pharmacies", "Gas stations", "Parking", "Shopping", "Beauty salons",
+                    "Auto repair", "Lawyers", "Real estate", "Schools", "Banks", "Hospitals"
+                ]
+            },
+            "default": ["restaurants", "hotels", "cafes", "dentists", "gyms"]
+        },
+        "nearbyLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "City or area for nearby discovery (e.g. \"Miami, FL\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "placesPerCategory": {
+            "title": "Businesses per category",
+            "type": "integer",
+            "description": "Maximum businesses to collect for each selected category.",
+            "editor": "number",
+            "default": 20,
+            "minimum": 1
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape business links",
+            "type": "boolean",
+            "description": "Resolve specific Bing Maps business links into the same enriched records as a search. Turns on automatically when you paste links below — untick to ignore the list.",
+            "sectionCaption": "🔗 Scrape by URL",
+            "sectionDescription": "Already have the businesses? Paste their Bing Maps links (the bingUrl value in your dataset, or the address bar of a business page) and get the same field-rich record for each one. Lead filters are not applied here: every link you list is exported. Each row is tagged featureType: \"scrape_by_url\" with sourceUrl and linkMatch so you can trace it.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Bing Maps business links",
+            "type": "array",
+            "description": "One link per business, e.g. https://www.bing.com/maps?q=Business+Name&filters=ypid:\"…\". Links that are not Bing Maps business links are skipped with a note in the log.",
+            "editor": "stringList",
+            "default": [],
+            "example": ["https://www.bing.com/maps?q=Storyville%20Coffee%20Pike%20Place&filters=ypid%3A%22YN6230075ECE10B067%22"]
+        },
+
+        "minRating": {
+            "title": "Minimum rating",
+            "type": "number",
+            "description": "Keep only businesses rated at least this high (0–5). Leave empty for no rating filter.",
+            "sectionCaption": "🎯 Filters — build a lead list",
+            "sectionDescription": "Narrow results to contactable, high-quality businesses. Filters apply to search and nearby results alike.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 5
+        },
+        "requirePhone": {
+            "title": "Require a phone number",
+            "type": "boolean",
+            "description": "Only keep businesses that list a phone number.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "requireWebsite": {
+            "title": "Require a website",
+            "type": "boolean",
+            "description": "Only keep businesses that list a website.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "categoryFilter": {
+            "title": "Category contains",
+            "type": "string",
+            "description": "Keep only businesses whose category contains this text (e.g. \"dentist\", \"hotel\", \"plumb\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "excludeClosed": {
+            "title": "Exclude closed businesses",
+            "type": "boolean",
+            "description": "Skip permanently and temporarily closed businesses.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+
+        "fetchPlaceDetails": {
+            "title": "Fetch address breakdown & opening hours",
+            "type": "boolean",
+            "description": "Add structured street/city/state/postal-code fields and the weekly opening-hours schedule to each business. Adds a little extra time and cost per business.",
+            "sectionCaption": "📧 Enrichment",
+            "sectionDescription": "Deepen each record with structured location data and contact details. Enrichment is optional and never blocks results — a business that cannot be enriched is still exported.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "fetchEmails": {
+            "title": "Find emails & social profiles",
+            "type": "boolean",
+            "description": "Visit the business website and discover contact emails plus social profiles (adds emails[] and socials[]). Best opt-in for lead generation and outreach lists.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+
+        "language": {
+            "title": "Language",
+            "type": "string",
+            "description": "Language for business names and addresses (e.g. en, es, de).",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and delivery options. This is a paid Actor: free accounts receive a free sample of 2 businesses plus an upgrade reminder, and paid plans get the full dataset.",
+            "editor": "textfield",
+            "default": "en",
+            "prefill": "en"
+        },
+        "country": {
+            "title": "Country",
+            "type": "string",
+            "description": "Two-letter country code used for localized results and proxy routing (e.g. us, uk, ca).",
+            "editor": "textfield",
+            "default": "us",
+            "prefill": "us"
+        },
+        "maxItems": {
+            "title": "Max total businesses",
+            "type": "integer",
+            "description": "Global cap on dataset rows for this run. Note: on the Apify free plan only a small free sample is exported (2 businesses) — a paid plan is required for the full dataset. Paying users are never capped by the plan; only this setting applies.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push to your own system (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable Bing Maps collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change it only if you need another country or your own proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

@@ -1,0 +1,30 @@
+/**
+ * Minimal shape returned by Actor.pushData / Actor.charge on pay-per-event Actors.
+ */
+export interface ChargeResultLike {
+    eventChargeLimitReached?: boolean;
+    chargedCount?: number;
+    chargeableWithinLimit?: Record<string, number>;
+}
+
+export function isSpendingLimitReached(chargeResult?: ChargeResultLike | void): boolean {
+    if (!chargeResult) return false;
+    if (chargeResult.eventChargeLimitReached === true) return true;
+
+    const room = chargeResult.chargeableWithinLimit;
+    if (room && typeof room === 'object') {
+        const values = Object.values(room);
+        if (values.length > 0 && values.every((n) => !n || n <= 0)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** Thrown when the PPE budget is exhausted so collection aborts cleanly. */
+export class SpendingLimitReachedError extends Error {
+    constructor(message = 'Spending limit reached') {
+        super(message);
+        this.name = 'SpendingLimitReachedError';
+    }
+}

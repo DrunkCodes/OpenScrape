@@ -1,0 +1,27 @@
+{
+    "enableBusinessSearch": true,
+    "searchTerms": [
+        "plumber",
+        "roofing contractor"
+    ],
+    "searchLocations": [
+        "New York, NY"
+    ],
+    "searchMaxResults": 10,
+    "searchFetchFullDetails": false,
+    "enrichLeadDetails": false,
+    "leadDetailsSiteLookups": 3,
+    "enableBusinessDetails": false,
+    "businessUrls": [],
+    "enableReviews": false,
+    "reviewBusinessUrls": [
+        "https://www.citysearch.com/profile/18581644"
+    ],
+    "maxReviewsPerBusiness": 10,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": [
+        "https://www.citysearch.com/profile/18581644"
+    ],
+    "webhookUrl": "",
+    "webhookFormat": "json"
+}

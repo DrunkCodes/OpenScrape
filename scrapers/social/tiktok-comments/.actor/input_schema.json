@@ -1,0 +1,144 @@
+{
+    "title": "TikTok Comments Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableKeywordComments": {
+            "title": "Find Videos By Keyword",
+            "type": "boolean",
+            "description": "Search TikTok by topic, then scrape comments on the top matching videos. On by default with a sample keyword so you can click Start immediately.",
+            "sectionCaption": "🎬 Find Videos By Keyword",
+            "sectionDescription": "Enter one or more topics. The actor finds popular videos for each topic, then loads comments on the top results. You control how many videos per keyword and how many comments per video.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "commentKeywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Topics to find videos for (e.g. dance, cooking, skincare). Comments are scraped from the top results.",
+            "editor": "stringList",
+            "default": ["dance"],
+            "prefill": ["dance"]
+        },
+        "commentSearchMaxVideos": {
+            "title": "Videos per keyword",
+            "type": "integer",
+            "description": "How many videos to take from each keyword (1–50).",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "commentsMaxResults": {
+            "title": "Max comments per video",
+            "type": "integer",
+            "description": "Maximum comments to save per video (1–100).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "commentMinDiggs": {
+            "title": "Min comment likes",
+            "type": "integer",
+            "description": "Keep only comments with at least this many likes (0 = no filter).",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "enrichKeywordCommenters": {
+            "title": "Enrich commenter profiles",
+            "type": "boolean",
+            "description": "After scraping comments from keyword videos, turn each unique commenter into a full creator profile (followers, likes, bio, verification, bio link) as a separate account row.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableUrlComments": {
+            "title": "Find Videos By URL & Video IDs",
+            "type": "boolean",
+            "description": "Paste exact video links or numeric IDs to scrape their comments. Off by default — useful when you already have target videos.",
+            "sectionCaption": "🔗 Find Videos By URL & Video IDs",
+            "sectionDescription": "Paste full TikTok video URLs or numeric IDs. One or more entries — all are processed. The same shared comments limits (max per video, min likes) apply. Optional enrichment works the same way.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "commentVideoUrls": {
+            "title": "Video URLs",
+            "type": "array",
+            "description": "Full TikTok video URLs such as https://www.tiktok.com/@user/video/ID.",
+            "editor": "stringList",
+            "default": ["https://www.tiktok.com/@minervawells19950/video/7316816041844296992"],
+            "prefill": ["https://www.tiktok.com/@minervawells19950/video/7316816041844296992"]
+        },
+        "commentVideoIds": {
+            "title": "Video IDs",
+            "type": "array",
+            "description": "Numeric video IDs as an alternative to URLs.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enrichUrlCommenters": {
+            "title": "Enrich commenter profiles",
+            "type": "boolean",
+            "description": "After scraping comments from these URLs, turn each unique commenter into a full creator profile (followers, likes, bio, verification, bio link) as a separate account row.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enrichMaxProfiles": {
+            "title": "Max profiles to enrich",
+            "type": "integer",
+            "description": "Cap how many unique commenter profiles to fetch when enrichment is on (1–2000).",
+            "default": 200,
+            "prefill": 200,
+            "minimum": 1,
+            "maximum": 2000,
+            "editor": "number"
+        },
+
+        "region": {
+            "title": "Market / region",
+            "type": "string",
+            "description": "TikTok market used for content ranking. Two-letter code (US, GB, FR, …).",
+            "sectionCaption": "⚙️ Output & delivery",
+            "sectionDescription": "Records stream to the dataset as they are collected. Use the limits in each section to control volume. Optional real-time webhook POSTs every row.",
+            "editor": "textfield",
+            "default": "US",
+            "prefill": "US"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is saved to the dataset — this webhook is an additional real-time push to your own endpoint (CRM, Slack, Zapier, custom API).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = short Slack-friendly message.",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"],
+            "default": "json",
+            "prefill": "json"
+        },
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Attach extended source fragments on each enriched profile. Larger output — for advanced users.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        }
+    }
+}

@@ -1,0 +1,470 @@
+{
+    "title": "LinkedIn Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobs": {
+            "title": "Jobs",
+            "type": "boolean",
+            "description": "Scrape LinkedIn job postings with full descriptions and hiring criteria. Enabled by default.",
+            "sectionCaption": "💼 Jobs",
+            "sectionDescription": "Fast LinkedIn Jobs Search Filter: keywords, title, company, location, experience level, employment type, workplace type, date posted, and sort order. Up to 1,000 jobs per keyword.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Main job search keywords — same as the LinkedIn Jobs search box. One search per keyword.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer"]
+        },
+        "jobTitle": {
+            "title": "Job title",
+            "type": "string",
+            "description": "Title filter (e.g. \"Software Engineer\"). Combined with keywords for precise LinkedIn Jobs results.",
+            "editor": "textfield",
+            "default": "Software Engineer",
+            "prefill": "Software Engineer"
+        },
+        "jobCompany": {
+            "title": "Company",
+            "type": "string",
+            "description": "Company filter — search jobs at a specific company (e.g. \"Google\", \"Stripe\"). Leave empty for any company.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobLocation": {
+            "title": "Job location",
+            "type": "string",
+            "description": "Location to search jobs in (e.g. \"United States\", \"London\", \"Remote\").",
+            "editor": "textfield",
+            "default": "United States",
+            "prefill": "United States"
+        },
+        "jobExperienceLevels": {
+            "title": "Experience levels",
+            "type": "array",
+            "description": "Filter jobs by experience level.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["internship", "entry", "associate", "mid_senior", "director", "executive"],
+                "enumTitles": ["Internship", "Entry level", "Associate", "Mid-Senior", "Director", "Executive"]
+            },
+            "default": ["internship", "entry", "associate", "mid_senior", "director", "executive"],
+            "prefill": ["internship", "entry", "associate", "mid_senior", "director", "executive"]
+        },
+        "jobTypes": {
+            "title": "Job types",
+            "type": "array",
+            "description": "Filter jobs by employment type.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["full_time", "part_time", "contract", "temporary", "internship", "volunteer"],
+                "enumTitles": ["Full-time", "Part-time", "Contract", "Temporary", "Internship", "Volunteer"]
+            },
+            "default": ["full_time", "part_time", "contract", "temporary", "internship", "volunteer"],
+            "prefill": ["full_time", "part_time", "contract", "temporary", "internship", "volunteer"]
+        },
+        "jobRemote": {
+            "title": "Workplace type",
+            "type": "array",
+            "description": "Filter jobs by on-site / remote / hybrid.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["onsite", "remote", "hybrid"],
+                "enumTitles": ["On-site", "Remote", "Hybrid"]
+            },
+            "default": ["onsite", "remote", "hybrid"],
+            "prefill": ["onsite", "remote", "hybrid"]
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return jobs posted within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "jobSort": {
+            "title": "Sort jobs by",
+            "type": "string",
+            "description": "Relevance or most recent.",
+            "editor": "select",
+            "enum": ["relevance", "date"],
+            "enumTitles": ["Relevance", "Most recent"],
+            "default": "relevance",
+            "prefill": "relevance"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per keyword",
+            "type": "integer",
+            "description": "Maximum jobs to return per keyword (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "fetchJobDetails": {
+            "title": "Fetch full job details",
+            "type": "boolean",
+            "description": "Fetch each job's full description and criteria (seniority, employment type, function, industry). Slightly slower but much richer.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+
+        "enableProfiles": {
+            "title": "People Search",
+            "type": "boolean",
+            "description": "Find and scrape LinkedIn people profiles by URL/handle or by keyword with LinkedIn search filters.",
+            "sectionCaption": "👤 People Search",
+            "sectionDescription": "Two modes: scrape specific profiles by URL or handle, or discover people by keyword with title, location, company, industry, and school filters. Up to 1,000 profiles per keyword.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "profileSearchMode": {
+            "title": "Search mode",
+            "type": "string",
+            "description": "Choose how to find people: direct URLs/handles or keyword discovery.",
+            "editor": "select",
+            "enum": ["url", "keyword"],
+            "enumTitles": ["By URL or handle", "By keyword"],
+            "default": "url"
+        },
+        "profileUrls": {
+            "title": "Profile URLs or handles",
+            "type": "array",
+            "description": "LinkedIn profile URLs (https://www.linkedin.com/in/xxx) or bare handles.",
+            "editor": "stringList",
+            "default": []
+        },
+        "profileKeywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Search keywords (e.g. \"software engineer\", \"data scientist fintech\"). Combine with filters below.",
+            "editor": "stringList",
+            "default": []
+        },
+        "profileLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "Geographic filter (e.g. \"San Francisco Bay Area\", \"London\", \"United States\"). Strongly recommended for people search.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "profileTitle": {
+            "title": "Title / role",
+            "type": "string",
+            "description": "Job title filter (e.g. \"Software Engineer\", \"Product Manager\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "profileCurrentCompany": {
+            "title": "Current company",
+            "type": "string",
+            "description": "Filter by current employer (e.g. \"Google\", \"Microsoft\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "profilePastCompany": {
+            "title": "Past company",
+            "type": "string",
+            "description": "Filter by past employer.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "profileIndustry": {
+            "title": "Industry",
+            "type": "string",
+            "description": "Industry filter (e.g. \"Financial Services\", \"Information Technology\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "profileSchool": {
+            "title": "School",
+            "type": "string",
+            "description": "School filter (e.g. \"Stanford University\", \"MIT\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "profilesPerQuery": {
+            "title": "Profiles per keyword",
+            "type": "integer",
+            "description": "Maximum profiles to return per keyword (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+
+        "enableCompanies": {
+            "title": "Companies",
+            "type": "boolean",
+            "description": "Find and scrape LinkedIn company pages by URL/name or by keyword with LinkedIn company filters.",
+            "sectionCaption": "🏢 Companies",
+            "sectionDescription": "Two modes: scrape specific companies by URL or universal name, or discover companies by keyword with location, industry, size, and headquarters filters. Up to 1,000 companies per keyword.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "companySearchMode": {
+            "title": "Search mode",
+            "type": "string",
+            "description": "Choose how to find companies: direct URLs/names or keyword discovery.",
+            "editor": "select",
+            "enum": ["url", "keyword"],
+            "enumTitles": ["By URL or name", "By keyword"],
+            "default": "url"
+        },
+        "companyUrls": {
+            "title": "Company URLs or names",
+            "type": "array",
+            "description": "LinkedIn company URLs (https://www.linkedin.com/company/xxx) or bare universal names.",
+            "editor": "stringList",
+            "default": []
+        },
+        "companyKeywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Search keywords (e.g. \"fintech\", \"AI startup\"). Combine with filters below.",
+            "editor": "stringList",
+            "default": []
+        },
+        "companyLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "Geographic filter for company search.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "companyIndustry": {
+            "title": "Industry",
+            "type": "string",
+            "description": "Industry filter (e.g. \"Financial Services\", \"Software Development\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "companySize": {
+            "title": "Company size",
+            "type": "string",
+            "description": "Company size filter (e.g. \"51-200 employees\", \"1001-5000\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "companyHeadquarters": {
+            "title": "Headquarters",
+            "type": "string",
+            "description": "HQ location filter (e.g. \"San Francisco\", \"London\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "companiesPerQuery": {
+            "title": "Companies per keyword",
+            "type": "integer",
+            "description": "Maximum companies to return per keyword (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "companyDiscoveryViaJobs": {
+            "title": "Also discover companies via jobs",
+            "type": "boolean",
+            "description": "For keyword company search, also find companies actively hiring for the query via LinkedIn Jobs.",
+            "editor": "checkbox",
+            "default": true
+        },
+
+        "enablePosts": {
+            "title": "Posts & Activity",
+            "type": "boolean",
+            "description": "Scrape LinkedIn posts by URL, from a profile's activity feed, or by keyword with filters.",
+            "sectionCaption": "📝 Posts & Activity",
+            "sectionDescription": "Three modes: scrape post URLs directly, load recent posts from profile URLs, or discover posts by keyword with author, company, topic, date posted, and relevance filters. Includes post text, author, reactions, and top comments.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "postSearchMode": {
+            "title": "Search mode",
+            "type": "string",
+            "description": "Choose how to find posts.",
+            "editor": "select",
+            "enum": ["url", "profile", "keyword"],
+            "enumTitles": ["By post URL", "By profile URL", "By keyword"],
+            "default": "url"
+        },
+        "postUrls": {
+            "title": "Post URLs",
+            "type": "array",
+            "description": "LinkedIn post or activity URLs (full URLs or urn:li:activity:... references).",
+            "editor": "stringList",
+            "default": []
+        },
+        "activityProfiles": {
+            "title": "Profile URLs",
+            "type": "array",
+            "description": "LinkedIn profile URLs or handles — loads recent posts from each profile's activity feed.",
+            "editor": "stringList",
+            "default": []
+        },
+        "postsPerProfile": {
+            "title": "Posts per profile",
+            "type": "integer",
+            "description": "Maximum posts to fetch per profile URL (1–500).",
+            "editor": "number",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 500
+        },
+        "postKeywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Search keywords for post/content discovery (e.g. \"AI regulation\", \"product launch\").",
+            "editor": "stringList",
+            "default": []
+        },
+        "postLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "Geographic filter for post search.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "postAuthor": {
+            "title": "Post author",
+            "type": "string",
+            "description": "Author name filter for post search.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "postCompany": {
+            "title": "Post company",
+            "type": "string",
+            "description": "Company filter — finds posts from or about a company.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "postTopic": {
+            "title": "Topic",
+            "type": "string",
+            "description": "Topic or theme filter (combined with keywords).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "postDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return posts published within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"],
+            "default": "any"
+        },
+        "postSort": {
+            "title": "Sort posts by",
+            "type": "string",
+            "description": "Relevance or most recent.",
+            "editor": "select",
+            "enum": ["relevance", "date"],
+            "enumTitles": ["Relevance", "Most recent"],
+            "default": "relevance"
+        },
+        "postsPerQuery": {
+            "title": "Posts per keyword",
+            "type": "integer",
+            "description": "Maximum posts to return per keyword (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "includeComments": {
+            "title": "Include top comments",
+            "type": "boolean",
+            "description": "Include top comments on each post (author name, comment text, like count).",
+            "editor": "checkbox",
+            "default": true
+        },
+
+        "enableEnrichment": {
+            "title": "Enable enrichment",
+            "type": "boolean",
+            "description": "Augment profiles and companies with additional data points from external sources.",
+            "sectionCaption": "✨ Enrichment",
+            "sectionDescription": "Adds corporate emails, Wikidata facts, GitHub developer data, and company-website contact emails to profiles and companies.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "enrichEmailPatterns": {
+            "title": "Corporate emails",
+            "type": "boolean",
+            "description": "Generate likely email addresses from a person's name and company domain (first.last@domain, flast@domain, …).",
+            "editor": "checkbox",
+            "default": true
+        },
+        "enrichWikidata": {
+            "title": "Wikidata facts",
+            "type": "boolean",
+            "description": "Enrich people and companies with Wikidata (description, official website, social links).",
+            "editor": "checkbox",
+            "default": true
+        },
+        "enrichGithub": {
+            "title": "GitHub developer data",
+            "type": "boolean",
+            "description": "If a GitHub profile is linked, pull bio, company, blog, location, repos, and followers.",
+            "editor": "checkbox",
+            "default": true
+        },
+        "enrichCompanyWebsite": {
+            "title": "Company website contacts",
+            "type": "boolean",
+            "description": "Fetch the company website and extract contact emails from home and contact pages.",
+            "editor": "checkbox",
+            "default": true
+        },
+
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on the total number of records across all features.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 1000,
+            "minimum": 1,
+            "maximum": 100000
+        },
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Attach the raw source payload under the raw field. Larger output.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Use Residential US proxy for best results and to avoid throttling.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy strongly recommended for LinkedIn.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

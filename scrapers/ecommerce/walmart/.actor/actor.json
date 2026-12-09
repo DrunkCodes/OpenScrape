@@ -1,0 +1,35 @@
+{
+    "actorSpecification": 1,
+    "name": "walmart-real-time-data",
+    "title": "Walmart Real-Time Data",
+    "description": "Live Walmart product data — search, ultra-rich details (40-60+ fields), reviews with photos, deals/rollbacks, best sellers, category browse. Checkbox features + residential proxy + CAPTCHA support. Perfect for price intelligence, inventory signals, and catalog work.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-crawlee-playwright"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 2048,
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 2048,
+        "timeoutSecs": 900,
+        "input": {
+            "country": "US",
+            "enableProductSearch": true,
+            "searchKeywords": ["wireless mouse"],
+            "searchMaxResultsPerKeyword": 10,
+            "searchMaxPages": 1,
+            "searchSort": "best_match"
+        }
+    }
+}

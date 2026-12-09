@@ -1,0 +1,22 @@
+{
+    "country": "GB",
+    "enableJobSearch": true,
+    "jobKeywords": ["python developer"],
+    "jobLocation": "London",
+    "jobType": "any",
+    "jobDaysBack": "7",
+    "radiusMiles": 50,
+    "remoteOnly": false,
+    "jobsPerQuery": 10,
+    "fetchJobDetails": false,
+    "enableJobDetails": false,
+    "jobIds": [],
+    "jobUrls": [],
+    "enableCompanyJobs": false,
+    "companyNames": [],
+    "jobsPerCompany": 10,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": [],
+    "webhookUrl": "",
+    "webhookFormat": "json"
+}

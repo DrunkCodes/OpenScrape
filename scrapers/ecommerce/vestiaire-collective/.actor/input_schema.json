@@ -1,0 +1,210 @@
+{
+    "title": "Vestiaire Collective Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search across Vestiaire Collective — designer pieces, streetwear, and vintage finds. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live listings by keyword and price window. Great for sourcing designer denim, gorpcore, Y2K, and vintage designer finds.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms, e.g. \"vintage 90s levis 501\", \"carhartt detroit jacket\", \"patagonia fleece\", \"chanel vintage bag\". Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"],
+            "prefill": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results. \"Newest first\" is ideal for deal alerts on fresh inventory.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "price_low_to_high", "price_high_to_low", "newest"],
+            "enumTitles": ["Relevance", "Price: Low to High", "Price: High to Low", "Newest first"]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum listing price in the selected market currency. Applied after collection as a result filter (the marketplace does not expose this as a search parameter).",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum listing price — pair with \"Newest first\" sort to catch underpriced steals fast. Applied after collection as a result filter (the marketplace does not expose this as a search parameter).",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType listing_search, detailsFetched=true) but is enriched with description, fabric/material, style tags, full image gallery, and seller shipping discounts. Adds a little extra time per listing. When off, you get fast search cards with price, title, brand, size, and condition. Every discovered item is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific Vestiaire Collective listings by URL or numeric listing ID.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, fabric/material, style tags, image gallery, condition, and seller context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs (optional)",
+            "type": "array",
+            "description": "Numeric listing IDs, e.g. 66450862 (the digits at the end of a listing URL).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs (optional)",
+            "type": "array",
+            "description": "Full Vestiaire Collective listing URLs (https://www.vestiairecollective.com/...-12345678.shtml).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableClosetListings": {
+            "title": "Seller Inventory (Closet Listings)",
+            "type": "boolean",
+            "description": "Collect the full active inventory of any seller profile — track competitor stock and repricing moves.",
+            "sectionCaption": "👚 Seller Inventory (Closet Listings)",
+            "sectionDescription": "Paginated seller inventory for the profiles listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerUsernames": {
+            "title": "Seller usernames / profile IDs",
+            "type": "array",
+            "description": "Vestiaire Collective seller usernames or numeric profile IDs (e.g. sexxxyvintage or 32717740). Shared by Seller Inventory, Seller Profile, and Sell-Through Stats.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "sellerMaxListings": {
+            "title": "Max listings per seller",
+            "type": "integer",
+            "description": "Maximum active listings to collect per seller (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract reseller stats: items sold, closet size, followers, verification badges, bio, location, and shipping speed.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same sellerUsernames list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldHistory": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Per-seller sell-through statistics: items listed, items sold, sell-through rate, shipping speed, and community standing. The marketplace does not expose a public per-item sold feed — this is the closest available equivalent and is what the output contains.",
+            "sectionCaption": "🧾 Sold Item Comps / History",
+            "sectionDescription": "Uses the same sellerUsernames list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Vestiaire Collective URL — search results, seller profile, category page, brand feed, or single listing.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured catalog intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Vestiaire Collective URLs",
+            "type": "array",
+            "description": "Any Vestiaire Collective search, seller profile, category, brand, or listing URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.vestiairecollective.com/search/?q=vintage%20carhartt"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time deal alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "country": {
+            "title": "Market region",
+            "type": "string",
+            "description": "Vestiaire Collective market region. Affects currency and the recommended proxy country.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the Vestiaire Collective market for this run.",
+            "editor": "select",
+            "default": "US",
+            "prefill": "US",
+            "enum": ["US", "UK", "FR", "DE", "IT", "ES"],
+            "enumTitles": ["United States (USD)", "United Kingdom (GBP)", "France (EUR)", "Germany (EUR)", "Italy (EUR)", "Spain (EUR)"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match the country to the Market region above (US by default).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

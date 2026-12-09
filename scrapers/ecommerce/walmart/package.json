@@ -1,0 +1,32 @@
+{
+  "name": "walmart-real-time-data",
+  "version": "1.0.0",
+  "description": "Apify Actor for real-time Walmart data: rich product search, ultra-detailed PDP specs, reviews with photos, deals/rollbacks, best sellers, category browse, and URL scraping. Extremely rich data points for pricing, availability, and catalog use cases.",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "npm run start:dev",
+    "start:dev": "node ./node_modules/tsx/dist/cli.mjs src/main.ts",
+    "start:local": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts",
+    "start:prod": "node dist/main.js",
+    "build": "node ./node_modules/typescript/lib/tsc.js",
+    "test:parsers": "node scripts/verify-parsers.mjs",
+    "test:details": "node scripts/test-details-parser.mjs",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "apify": "^3.3.2",
+    "cheerio": "^1.0.0",
+    "crawlee": "^3.13.2",
+    "playwright": "^1.51.0"
+  },
+  "devDependencies": {
+    "@apify/tsconfig": "^0.1.1",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "author": "",
+  "license": "MIT"
+}

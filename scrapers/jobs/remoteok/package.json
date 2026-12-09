@@ -1,0 +1,27 @@
+{
+  "name": "remote-ok-job-scraper",
+  "version": "1.0.0",
+  "description": "Apify Actor for fast Remote OK job listings: keyword search, tags, filters, job links, and real-time dataset streaming.",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "npm run start:dev",
+    "start:dev": "node ./node_modules/tsx/dist/cli.mjs src/main.ts",
+    "start:local": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts",
+    "start:prod": "node dist/main.js",
+    "build": "node ./node_modules/typescript/lib/tsc.js"
+  },
+  "dependencies": {
+    "apify": "^3.3.2",
+    "cheerio": "^1.0.0",
+    "got-scraping": "^4.0.12"
+  },
+  "devDependencies": {
+    "@apify/tsconfig": "^0.1.1",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "author": "",
+  "license": "MIT"
+}

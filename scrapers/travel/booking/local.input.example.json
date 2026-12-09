@@ -1,0 +1,11 @@
+{
+    "enableListingDiscovery": true,
+    "listingTasks": [
+        { "destination": "Lisbon, Portugal", "maxItems": 30 },
+        { "destination": "Barcelona, Spain", "maxItems": 30 }
+    ],
+    "includeMarketBreakdown": false,
+    "maxItems": 100,
+    "useProxy": true,
+    "outputFile": "output/local_results.json"
+}

@@ -1,0 +1,24 @@
+{
+    "region": "US",
+    "enableBusinessSearch": true,
+    "searchTasks": [
+        { "keyword": "plumbers", "location": "New York, NY", "maxResults": 10 },
+        { "keyword": "roofing contractors", "location": "Los Angeles, CA", "maxResults": 10 }
+    ],
+    "searchMaxResults": 10,
+    "searchSort": "relevance",
+    "searchAccreditedOnly": false,
+    "searchFetchFullDetails": false,
+    "enableBusinessDetails": false,
+    "profileUrls": [
+        "https://www.bbb.org/us/ny/new-york/profile/plumber/daniels-plumbing-services-0121-87144493"
+    ],
+    "enableReviewsComplaints": false,
+    "reviewsMaxItems": 10,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": [
+        "https://www.bbb.org/search?find_country=USA&find_loc=New+York%2C+NY&find_text=plumbers"
+    ],
+    "webhookUrl": "",
+    "webhookFormat": "json"
+}

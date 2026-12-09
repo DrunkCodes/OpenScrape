@@ -1,0 +1,24 @@
+{
+    "actorSpecification": 1,
+    "name": "yelp-real-time-data",
+    "title": "Yelp Real-Time Data",
+    "description": "Extract live Yelp business data as clean, structured JSON — search results, full business profiles, reviews, photos, categories, and events. Includes contact enrichment, email discovery, filtering, webhooks, and AI/LLM-ready output.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 1024,
+        "timeoutSecs": 36000
+    }
+}

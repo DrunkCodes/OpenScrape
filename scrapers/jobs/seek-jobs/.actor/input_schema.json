@@ -1,0 +1,217 @@
+{
+    "title": "Seek Jobs Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobSearch": {
+            "title": "Job search",
+            "type": "boolean",
+            "description": "Search Seek Jobs by keyword, title, company, and location with filters — the same way you would in the Seek app.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Keyword search with title, company, location, employment type, workplace type, date posted, and sort order. Up to 1,000 jobs per keyword.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Main job search keywords. One search per keyword — e.g. software engineer, data analyst, project manager.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer"]
+        },
+        "jobTitle": {
+            "title": "Job title",
+            "type": "string",
+            "description": "Optional title filter (e.g. Software Engineer). Combined with keywords for more precise results.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobCompany": {
+            "title": "Company",
+            "type": "string",
+            "description": "Optional company filter — jobs at a specific employer (e.g. Atlassian, Canva). Leave empty for any company.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobLocation": {
+            "title": "Job location",
+            "type": "string",
+            "description": "Location to search jobs in (e.g. Sydney NSW 2000, Melbourne VIC, Auckland).",
+            "editor": "textfield",
+            "default": "Sydney NSW 2000",
+            "prefill": "Sydney NSW 2000"
+        },
+        "jobTypes": {
+            "title": "Job types",
+            "type": "array",
+            "description": "Filter jobs by employment type. Leave empty for all types.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["fulltime", "parttime", "contract", "casual"],
+                "enumTitles": ["Full-time", "Part-time", "Contract", "Casual"]
+            },
+            "default": [],
+            "prefill": []
+        },
+        "jobRemote": {
+            "title": "Workplace type",
+            "type": "array",
+            "description": "Filter jobs by on-site, remote, or hybrid.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["onsite", "remote", "hybrid"],
+                "enumTitles": ["On-site", "Remote", "Hybrid"]
+            },
+            "default": ["onsite", "remote", "hybrid"],
+            "prefill": ["onsite", "remote", "hybrid"]
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return jobs posted within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "3days", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 3 days", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "jobSort": {
+            "title": "Sort jobs by",
+            "type": "string",
+            "description": "Relevance or most recent.",
+            "editor": "select",
+            "enum": ["relevance", "date"],
+            "enumTitles": ["Relevance", "Most recent"],
+            "default": "relevance",
+            "prefill": "relevance"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per keyword",
+            "type": "integer",
+            "description": "Maximum jobs to return per keyword (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "enableCompanyJobs": {
+            "title": "Company jobs",
+            "type": "boolean",
+            "description": "Collect open positions from specific employers on Seek.",
+            "sectionCaption": "🏢 Company jobs",
+            "sectionDescription": "Gather all open roles from company profiles. Add one company name per row.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "companyNames": {
+            "title": "Company names",
+            "type": "array",
+            "description": "Employer names as listed on Seek (e.g. Atlassian, Canva, Xero).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "jobsPerCompany": {
+            "title": "Jobs per company",
+            "type": "integer",
+            "description": "Maximum jobs to return per company (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "enableScrapeByUrl": {
+            "title": "Job links",
+            "type": "boolean",
+            "description": "Collect structured data from individual Seek job page links you already have.",
+            "sectionCaption": "🔗 Job links",
+            "sectionDescription": "Paste one or more Seek job page URLs to get full structured records with descriptions.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "jobUrls": {
+            "title": "Job URLs",
+            "type": "array",
+            "description": "Seek job page URLs you want to collect (e.g. https://www.seek.com.au/job/93190629).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "fetchJobDetails": {
+            "title": "Fetch full job details",
+            "type": "boolean",
+            "description": "Include each job's full description and enriched fields. Slightly slower but much richer output.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Output options, webhook delivery, and global limits. Results stream to your dataset in real time — safe for long runs.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "includeRaw": {
+            "title": "Include extended data",
+            "type": "boolean",
+            "description": "Attach extended record data under the raw field. Larger output — for advanced users.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an additional real-time push. When set, each new record is also sent to this URL (CRM, Slack, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "country": {
+            "title": "Country",
+            "type": "string",
+            "description": "Target market: au (Australia), nz (New Zealand), uk, sg, hk, id, th, my (Malaysia), ph (Philippines).",
+            "editor": "textfield",
+            "default": "au",
+            "prefill": "au"
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Maximum total job records across all enabled modes (up to 10,000).",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "proxyConfiguration": {
+            "title": "Connection settings",
+            "type": "object",
+            "description": "Residential connection in the target market recommended for best results and consistent throughput.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential connection in the target market recommended for reliable, high-volume runs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "AU"
+            }
+        }
+    }
+}

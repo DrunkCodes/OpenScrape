@@ -1,0 +1,126 @@
+{
+    "title": "Guardian Jobs Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobSearch": {
+            "title": "Job search",
+            "type": "boolean",
+            "description": "Search live Guardian Jobs listings by keyword and location. Returns fast cards: title, employer, location, salary when shown, snippet, and closing info. On by default.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Search Guardian Jobs the way you would on the site: keywords plus an optional location. Each keyword runs its own search; results stream to the dataset as they are finalized.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Keywords for the Guardian Jobs search box, e.g. \"teacher\", \"charity fundraiser\", \"marketing manager\". One search runs per keyword.",
+            "editor": "stringList",
+            "default": ["teacher"],
+            "prefill": ["teacher"]
+        },
+        "jobLocation": {
+            "title": "Job location",
+            "type": "string",
+            "description": "Location to search in, e.g. \"London\", \"Manchester\", \"Remote\". Leave empty to search everywhere in the UK.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": "London"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per search",
+            "type": "integer",
+            "description": "Cap the number of jobs collected per keyword search. This is the main cost lever for job search.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "fetchFullDetails": {
+            "title": "Fetch full details",
+            "type": "boolean",
+            "description": "Enrich each job row in place with its full description, salary range, contract, hours, employer, and closing date. Every job is still exported even when details are unavailable (nothing is dropped). Adds a little extra time per record.",
+            "sectionCaption": "✨ Enrichment",
+            "sectionDescription": "Full details are ADDED to the same row when available — every job is exported either way, so timing and pricing stay predictable. Off by default for the fastest demo.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "enableCompanyJobs": {
+            "title": "Company jobs",
+            "type": "boolean",
+            "description": "Collect live openings at specific employers by name, e.g. \"NHS\", \"Oxfam\". Runs one Guardian Jobs search per employer. Off by default — turn on and add employer names.",
+            "sectionCaption": "🏢 Company jobs",
+            "sectionDescription": "Paste employer names to collect their current openings as job rows — useful for competitive hiring intel and target-employer watchlists.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "companyNames": {
+            "title": "Company names",
+            "type": "array",
+            "description": "Employer names to collect openings for (only used when Company jobs is enabled).",
+            "editor": "stringList",
+            "default": []
+        },
+        "jobsPerCompany": {
+            "title": "Jobs per company",
+            "type": "integer",
+            "description": "Cap the number of jobs collected per employer.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape by URL",
+            "type": "boolean",
+            "description": "Collect full job records from explicit Guardian Jobs URLs (jobs.theguardian.com/job/...). Off by default — turn on and paste URLs.",
+            "sectionCaption": "🔗 Scrape by URL",
+            "sectionDescription": "Paste Guardian Jobs page URLs to collect them as full detail rows — useful for refreshing saved shortlists.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "jobUrls": {
+            "title": "Job URLs",
+            "type": "array",
+            "description": "Guardian Jobs page URLs to collect (only used when Scrape by URL is enabled).",
+            "editor": "stringList",
+            "default": []
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also delivered to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "📣 Delivery",
+            "sectionDescription": "Results stream to the dataset as they are finalized and can also be delivered to a webhook in real time. NOTE: On the Apify free plan results are capped to a small sample (2 results) per run — upgrade to a paid Apify plan to get full, unlimited data.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "Payload format for the webhook push: raw JSON record, or a Slack-friendly message.",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON", "Slack message"],
+            "default": "json"
+        },
+        "proxyConfiguration": {
+            "title": "Proxy configuration",
+            "type": "object",
+            "description": "Proxy for Guardian Jobs collection. Residential UK proxies are recommended for the freshest results.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "GB"
+            }
+        }
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "leadzkit-scraper-realtor",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node --import tsx src/index.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "got-scraping": "^4.2.1",
+    "playwright": "^1.62.1",
+    "tough-cookie": "^5.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/tough-cookie": "^4.0.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT"
+}

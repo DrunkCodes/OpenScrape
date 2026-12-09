@@ -1,0 +1,262 @@
+{
+    "title": "Reddit Lead & Intent Finder",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "topicKeywords": {
+            "title": "Topic keywords",
+            "type": "array",
+            "description": "Product category, competitor names, or topics a lead must mention (e.g. \"CRM\", \"hubspot\", \"project management\"). By default a lead must match a topic keyword AND an intent phrase. Highly recommended.",
+            "editor": "stringList",
+            "prefill": ["CRM", "hubspot"],
+            "sectionCaption": "🎯 Targeting",
+            "sectionDescription": "What you sell and where to look. Combine topic keywords with discovery sources."
+        },
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "Queries to run through Reddit search when using search mode (site-wide or scoped to the subreddits below). Example: \"best CRM for startups\", \"hubspot alternative\".",
+            "editor": "stringList",
+            "prefill": ["best CRM for startups", "hubspot alternative"]
+        },
+        "subreddits": {
+            "title": "Subreddits (or all of Reddit)",
+            "type": "array",
+            "description": "Subreddits to scan for recent posts/comments (scan mode) and to scope search queries. To search across ALL of Reddit instead of specific communities, add a single entry: all. Otherwise list one or more subreddit names or URLs (e.g. smallbusiness, r/sales).",
+            "editor": "stringList",
+            "prefill": ["smallbusiness", "sales"]
+        },
+        "mode": {
+            "title": "Discovery mode",
+            "type": "string",
+            "description": "search = run your queries through Reddit search; scan = pull recent posts/comments from subreddits; both = do both.",
+            "editor": "select",
+            "default": "both",
+            "enum": ["search", "scan", "both"],
+            "enumTitles": ["Search queries", "Scan subreddits", "Both"]
+        },
+        "stream": {
+            "title": "Content to scan",
+            "type": "string",
+            "description": "Which content to analyse in scan mode. Search mode always returns posts.",
+            "editor": "select",
+            "default": "posts",
+            "enum": ["posts", "comments", "both"],
+            "enumTitles": ["Posts", "Comments", "Posts + comments"]
+        },
+        "intentPresets": {
+            "title": "Intent categories",
+            "type": "array",
+            "description": "Built-in intent categories to detect. Leave empty to use all of them.",
+            "editor": "select",
+            "default": ["seeking_recommendation", "alternative_seeking", "problem_help", "pain_point", "buying_intent"],
+            "prefill": ["seeking_recommendation", "alternative_seeking", "problem_help", "pain_point", "buying_intent"],
+            "items": {
+                "type": "string",
+                "enum": ["seeking_recommendation", "alternative_seeking", "problem_help", "pain_point", "buying_intent"],
+                "enumTitles": ["Seeking recommendation", "Alternative seeking", "Problem / help", "Pain point", "Buying intent"]
+            },
+            "sectionCaption": "🧠 Intent engine",
+            "sectionDescription": "How buying/help intent is detected."
+        },
+        "customIntentPhrases": {
+            "title": "Custom intent phrases",
+            "type": "array",
+            "description": "Extra phrases (or regex when match mode is regex) that signal intent, added on top of the selected presets.",
+            "editor": "stringList",
+            "default": []
+        },
+        "matchMode": {
+            "title": "Match mode",
+            "type": "string",
+            "description": "substring = phrase appears anywhere; word = whole-word match; regex = treat every phrase as a regular expression.",
+            "editor": "select",
+            "default": "substring",
+            "enum": ["substring", "word", "regex"],
+            "enumTitles": ["Substring", "Whole word", "Regex"]
+        },
+        "caseSensitive": {
+            "title": "Case sensitive matching",
+            "type": "boolean",
+            "description": "Match intent phrases and custom patterns case-sensitively. Off by default.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "requireTopicMatch": {
+            "title": "Require a topic keyword match",
+            "type": "boolean",
+            "description": "When on, a lead must match at least one topic keyword AND an intent phrase. Turn off to return any intent match.",
+            "editor": "checkbox",
+            "default": true
+        },
+        "ignoreKeywords": {
+            "title": "Ignore keywords",
+            "type": "array",
+            "description": "Skip any post/comment that contains one of these words (e.g. giveaway, hiring, meme).",
+            "editor": "stringList",
+            "default": []
+        },
+        "searchSort": {
+            "title": "Search sort",
+            "type": "string",
+            "description": "Sort order for Reddit search results (search mode).",
+            "editor": "select",
+            "default": "relevance",
+            "enum": ["relevance", "hot", "top", "new", "comments"],
+            "enumTitles": ["Relevance", "Hot", "Top", "New", "Most comments"],
+            "sectionCaption": "🔎 Search & scan tuning",
+            "sectionDescription": "Sort, time window, and how many items to look at."
+        },
+        "searchTime": {
+            "title": "Search time window",
+            "type": "string",
+            "description": "Time filter for search results (applies to relevance/top sorts).",
+            "editor": "select",
+            "default": "all",
+            "enum": ["hour", "day", "week", "month", "year", "all"],
+            "enumTitles": ["Past hour", "Past day", "Past week", "Past month", "Past year", "All time"]
+        },
+        "resultsPerQuery": {
+            "title": "Results per query",
+            "type": "integer",
+            "description": "How many search results to examine per query (1–1000). Pages in batches of 100.",
+            "editor": "number",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "lookback": {
+            "title": "Scan lookback",
+            "type": "integer",
+            "description": "How many recent posts/comments to scan per subreddit in scan mode (1–1000). Pages in batches of 100.",
+            "editor": "number",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "enrichAuthor": {
+            "title": "Enrich author profile",
+            "type": "boolean",
+            "description": "Fetch each lead author's karma, account age, and verified status. Also enables bot/throwaway filtering.",
+            "editor": "checkbox",
+            "default": false,
+            "sectionCaption": "👤 Author quality filters",
+            "sectionDescription": "Filter out bots and throwaway accounts."
+        },
+        "minAccountAgeDays": {
+            "title": "Minimum account age (days)",
+            "type": "integer",
+            "description": "Drop leads whose author account is younger than this many days. 0 = no minimum. Requires author enrichment (auto-enabled when set).",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "minKarma": {
+            "title": "Minimum total karma",
+            "type": "integer",
+            "description": "Drop leads whose author has less than this total karma. 0 = no minimum. Requires author enrichment (auto-enabled when set).",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "minRelevance": {
+            "title": "Minimum relevance score",
+            "type": "integer",
+            "description": "Only return leads scoring at or above this value (0–100). Each lead's relevance score blends four signals: how strong the intent is, how many of your topic keywords it matches, how recent it is, and how much engagement (upvotes) it has — see scoreBreakdown on every lead. Guide: 0 = keep all matches (most volume); 40–55 = balanced quality (good default); 60–75 = only strong, on-topic, high-intent leads; 80+ = very strict, fewer but hottest leads.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 100,
+            "sectionCaption": "🧹 Lead filters",
+            "sectionDescription": "Quality gates applied to every candidate lead."
+        },
+        "minScore": {
+            "title": "Minimum Reddit upvotes",
+            "type": "integer",
+            "description": "Only keep posts/comments with at least this many net upvotes (upvotes minus downvotes — the number shown on Reddit). 0 = keep everything (recommended for finding fresh leads, since brand-new posts usually sit at 1). Set to 5–20 to focus on threads that already have some visibility/validation. Higher values can hide new leads.",
+            "editor": "number",
+            "default": 0
+        },
+        "includeNsfw": {
+            "title": "Include NSFW content",
+            "type": "boolean",
+            "description": "Include posts marked over_18 (NSFW). Off by default.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "excludeLockedOrRemoved": {
+            "title": "Exclude locked / removed",
+            "type": "boolean",
+            "description": "Skip locked or removed posts (and stickied comments) since you can't reply to them.",
+            "editor": "checkbox",
+            "default": true
+        },
+        "authorAllowlist": {
+            "title": "Author allowlist",
+            "type": "array",
+            "description": "If set, only return leads from these usernames.",
+            "editor": "stringList",
+            "default": []
+        },
+        "authorDenylist": {
+            "title": "Author denylist",
+            "type": "array",
+            "description": "Never return leads from these usernames.",
+            "editor": "stringList",
+            "default": []
+        },
+        "sinceId": {
+            "title": "Since fullname (incremental)",
+            "type": "string",
+            "description": "Optional Reddit fullname (e.g. t3_abc123). Only return leads newer than this ID. Scheduled runs also persist a per-source cursor automatically.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "maxLeads": {
+            "title": "Max leads",
+            "type": "integer",
+            "description": "Stop after this many leads. 0 = unlimited.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every lead is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new lead is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": "",
+            "sectionCaption": "🔔 Delivery & output",
+            "sectionDescription": "Push new leads out and control output size."
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full lead object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full lead)", "Slack message"]
+        },
+        "includeRaw": {
+            "title": "Include raw Reddit JSON",
+            "type": "boolean",
+            "description": "Attach the full raw Reddit object under the raw field (larger output).",
+            "editor": "checkbox",
+            "default": false
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Use Apify Proxy with US Residential for best results. Leave the default unless you know you need something else.",
+            "editor": "proxy",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Optional proxy for more reliable scheduled runs.",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

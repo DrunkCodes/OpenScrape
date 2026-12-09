@@ -1,0 +1,26 @@
+{
+    "collectListings": true,
+    "locations": ["Austin, TX"],
+    "maxListingsPerMarket": 20,
+    "maxListings": 20,
+    "includeHostDetails": false,
+
+    "collectHosts": false,
+    "hostLocations": [],
+    "maxHosts": 20,
+
+    "enrichListings": false,
+    "listingUrls": [],
+    "maxListingsFromUrls": 20,
+
+    "checkIn": "",
+    "checkOut": "",
+    "adults": 2,
+    "roomTypes": [],
+    "maxItems": 50,
+    "maxRetries": 3,
+    "webhookUrl": "",
+    "webhookFormat": "json",
+    "useProxy": true,
+    "outputFile": "output/local_results.jsonl"
+}

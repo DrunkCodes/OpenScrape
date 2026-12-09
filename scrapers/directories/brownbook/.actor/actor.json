@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "brownbook-real-time-data",
+    "title": "Brownbook Real-Time Data",
+    "description": "Collect Brownbook business directory data at scale: worldwide companies by keyword and location, full company profiles with reviews, and lead enrichment with emails and social profiles. Structured JSON streamed to your dataset in real time.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 10000
+    }
+}

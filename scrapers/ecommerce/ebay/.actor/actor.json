@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "ebay-real-time-data",
+    "title": "eBay Real-Time Data",
+    "description": "Scrape real-time eBay data via pure HTTP (no browser): product search, details, seller feedback, seller profile, catalog product, deals, category browse, and URL scraping. Eight checkbox features across 20 marketplaces — enable only what you need.",
+    "version": "1.1",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-empty"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 36000
+    }
+}

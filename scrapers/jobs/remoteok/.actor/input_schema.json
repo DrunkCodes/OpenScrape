@@ -1,0 +1,151 @@
+{
+    "title": "Remote OK Job Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobSearch": {
+            "title": "Job search",
+            "type": "boolean",
+            "description": "Search Remote OK jobs by keyword, tag, company, and location. Enabled by default.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Run keyword and tag searches in one run. Each keyword can be combined with tags for precise remote job discovery. Results include full descriptions, salary, and apply links when listed.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Main search terms — matched against title, company, description, and tags. One search pass per keyword.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer", "data scientist"]
+        },
+        "jobTags": {
+            "title": "Job tags",
+            "type": "array",
+            "description": "Remote OK skill and role tags (e.g. dev, python, react, design, marketing). Add multiple tags to widen coverage in a single run.",
+            "editor": "stringList",
+            "default": ["dev"],
+            "prefill": ["dev", "python"]
+        },
+        "jobTitle": {
+            "title": "Title filter",
+            "type": "string",
+            "description": "Optional extra filter on job title (e.g. Senior Engineer).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobCompany": {
+            "title": "Company filter",
+            "type": "string",
+            "description": "Optional employer filter — partial match on company name.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobLocation": {
+            "title": "Location filter",
+            "type": "string",
+            "description": "Optional location filter (e.g. United States, Europe, Worldwide).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return jobs posted within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"],
+            "default": "month",
+            "prefill": "month"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per keyword/tag",
+            "type": "integer",
+            "description": "Maximum jobs to return per keyword or tag combination (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "enableScrapeByUrl": {
+            "title": "Job links",
+            "type": "boolean",
+            "description": "Collect structured data from individual Remote OK job page URLs.",
+            "sectionCaption": "🔗 Job links",
+            "sectionDescription": "Paste Remote OK job URLs to enrich a list you already have — title, company, salary, tags, and full description on every row.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "jobUrls": {
+            "title": "Job URLs",
+            "type": "array",
+            "description": "Remote OK job page URLs to collect.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "includeRaw": {
+            "title": "Include extended data",
+            "type": "boolean",
+            "description": "Attach extended record data under the raw field. Larger output — for advanced workflows only.",
+            "sectionCaption": "⚙️ Output & delivery",
+            "sectionDescription": "Streaming, webhooks, and global limits. Every record is always written to your Apify dataset in real time.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional HTTPS endpoint. Each record is always saved to the dataset — the webhook sends an additional real-time POST per job (CRM, Slack, Zapier, Make, custom pipelines).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full job record. slack = compact Slack incoming-webhook message.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Maximum total job records across all enabled modes in this run.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 500,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify proxy configuration. Residential US proxy is recommended for consistent throughput on large runs.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential US proxy recommended for reliable, high-volume runs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

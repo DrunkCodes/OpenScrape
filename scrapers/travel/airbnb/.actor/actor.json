@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "airbnb-real-time-data",
+    "title": "Airbnb Real-Time Data",
+    "description": "Collect Airbnb market data at scale: listing discovery across multiple markets, host and portfolio aggregation, listing URL enrichment, and webhook delivery. Clean, flat JSON streamed to your dataset as it runs.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 3600
+    }
+}

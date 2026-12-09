@@ -1,0 +1,250 @@
+{
+    "title": "OpenCorporates Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableCompanySearch": {
+            "title": "Company Search",
+            "type": "boolean",
+            "description": "Live company search across 140+ jurisdictions — company names, previous names, and registration numbers. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Company Search",
+            "sectionDescription": "Find companies by name. Each keyword runs as its own search, and every match becomes one row. Great for building prospect lists by sector, country, or legal type.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Company names or keywords",
+            "type": "array",
+            "description": "One search per entry — company names or keywords, e.g. \"monzo\", \"tesco\", \"solar panels\". Required when Company Search is on.",
+            "editor": "stringList",
+            "default": ["monzo", "tesla"],
+            "prefill": ["monzo", "tesla"]
+        },
+        "searchMaxResults": {
+            "title": "Max companies per search",
+            "type": "integer",
+            "description": "Maximum company rows to collect for each entry above (1–500). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full company details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType company_search, detailsFetched=true) but is enriched in place with the full company profile: legal type, status, registered address, industry codes, previous names, branches, officer and owner counts, and every other public fact the jurisdiction publishes. Adds a little extra time per company. When off, you get fast cards with name, number, jurisdiction, status, address, and previous names. Every discovered company is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchJurisdiction": {
+            "title": "Jurisdiction",
+            "type": "string",
+            "description": "Optional. Restrict results to one register using its jurisdiction code, e.g. \"gb\" (United Kingdom), \"us_de\" (Delaware), \"ca_bc\" (British Columbia), \"de\" (Germany), \"br\" (Brazil). Leave empty to search every jurisdiction.",
+            "sectionCaption": "🎛️ Search filters (optional)",
+            "sectionDescription": "Narrow a search by jurisdiction, legal type, status, or result order. Filters are applied by the source itself — leave them empty for a plain name search.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "searchCompanyType": {
+            "title": "Company type",
+            "type": "string",
+            "description": "Optional. Only companies of this legal type, exactly as the register names it — e.g. \"Private Limited Company\", \"Public Limited Company\", \"Limited Liability Company\", \"Corporation\".",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "searchStatus": {
+            "title": "Company status",
+            "type": "string",
+            "description": "Optional. Return every company, or only active / inactive ones.",
+            "editor": "select",
+            "default": "all",
+            "prefill": "all",
+            "enum": ["all", "active", "inactive"],
+            "enumTitles": ["Any status", "Active only", "Inactive only"]
+        },
+        "searchSort": {
+            "title": "Result order",
+            "type": "string",
+            "description": "Optional. How results are ordered: alphabetical by name, or by incorporation date.",
+            "editor": "select",
+            "default": "name",
+            "prefill": "name",
+            "enum": ["name", "oldest", "newest"],
+            "enumTitles": ["Company name, alphabetical", "Oldest incorporated first", "Newest incorporated first"]
+        },
+        "enableOfficerSearch": {
+            "title": "People & Officers",
+            "type": "boolean",
+            "description": "Search directors, officers, and other registered persons by name and get every company appointment attached to them — role, company, jurisdiction, and appointment dates. This is the fastest way to map who runs a business before you approach it.",
+            "sectionCaption": "👥 People & Officers",
+            "sectionDescription": "Find people behind companies. One row per person/company appointment.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "officerKeywords": {
+            "title": "Person names or surnames",
+            "type": "array",
+            "description": "One search per entry — a full name or surname, e.g. \"Piracha\", \"Smith\". Required when People & Officers is on.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["Piracha"]
+        },
+        "officerMaxResults": {
+            "title": "Max people per search",
+            "type": "integer",
+            "description": "Maximum people rows to collect for each entry above (1–500).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "officerJurisdiction": {
+            "title": "Jurisdiction",
+            "type": "string",
+            "description": "Optional. Restrict people search to one register using its jurisdiction code, e.g. \"gb\" or \"us_mi\".",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "officerStatus": {
+            "title": "Appointment status",
+            "type": "string",
+            "description": "Optional. Every appointment, or only current / former ones.",
+            "editor": "select",
+            "default": "all",
+            "prefill": "all",
+            "enum": ["all", "active", "inactive"],
+            "enumTitles": ["Any appointment", "Current appointments", "Former appointments"]
+        },
+        "enableCompanyDetails": {
+            "title": "Company Details",
+            "type": "boolean",
+            "description": "Full public profile for each company in the shared company list below: legal type, status, registered address, industry codes, previous names, branches, officer and owner counts, plus any jurisdiction-specific facts that register publishes (agent, latest accounts date, other identifiers).",
+            "sectionCaption": "🏢 Company Details",
+            "sectionDescription": "One row per company you name below. Filings and Ownership use the same list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "companyRefs": {
+            "title": "Companies",
+            "type": "array",
+            "description": "Company page links from OpenCorporates (e.g. https://opencorporates.com/companies/gb/00445790) or jurisdiction/number pairs (e.g. gb/00445790). Required when Company Details, Filings, or Ownership & Control is on.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://opencorporates.com/companies/gb/00445790"]
+        },
+        "enableFilings": {
+            "title": "Filings",
+            "type": "boolean",
+            "description": "One row per document a company has filed: filing date, title, and description, newest first, with a link to the public record. Ideal for watching what a company is doing — new share issues, name changes, strike-off notices, annual returns.",
+            "sectionCaption": "🧾 Filings",
+            "sectionDescription": "One row per filed document for the companies in the shared list above.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "filingsMaxPerCompany": {
+            "title": "Max filings per company",
+            "type": "integer",
+            "description": "Maximum filing rows to collect for each company (1–500), newest first.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableOwnership": {
+            "title": "Ownership & Control",
+            "type": "boolean",
+            "description": "One row per published control record for each company: who owns or controls it, the control mechanisms behind that claim (share ownership, voting rights, right to appoint directors) with their percentage ranges, the owner's nationality and country of residence where published, and the ultimate-beneficial-owner flag.",
+            "sectionCaption": "🔎 Ownership & Control",
+            "sectionDescription": "One row per control record for the companies in the shared list above — the beneficial-ownership layer behind every company.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "ownershipMaxPerCompany": {
+            "title": "Max control records per company",
+            "type": "integer",
+            "description": "Maximum ownership rows to collect for each company (1–500).",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableLeadDetails": {
+            "title": "Lead details enrich",
+            "type": "boolean",
+            "description": "Add publicly available contact details to each company row — website, email, phone, and social profiles — when they can be found. Everything is ADDED to the row; companies with no findable details are still exported, so run cost and timing stay predictable. A site is only reported when its domain carries the company's own name, and only when it yields a usable contact, so a row never points at a directory or an unrelated site. Adds a little extra time per company.",
+            "sectionCaption": "🎯 Lead details & delivery",
+            "sectionDescription": "Contact details are additive only — rows are never dropped. NOTE: On the Apify free plan results are capped to a small sample (2 results) per run; upgrade to a paid Apify plan for full, unlimited data.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (CRM, Slack, Zapier, Make, n8n, Google Sheets).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any company, person, or ownership record link from OpenCorporates and get a structured row back — ideal for refreshing a list you already track. The kind of row is detected from the link itself, so one list can mix all three.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "One row per link you paste.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Record links",
+            "type": "array",
+            "description": "Company page, person, or ownership record links from OpenCorporates, e.g. https://opencorporates.com/companies/gb/00445790.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://opencorporates.com/companies/gb/00445790"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential connections are used by default for reliable results at scale. Change here only if you need custom proxy URLs or a different egress country.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections are enabled by default — the source covers 140+ jurisdictions worldwide.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

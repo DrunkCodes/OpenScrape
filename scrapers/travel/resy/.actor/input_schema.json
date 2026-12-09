@@ -1,0 +1,202 @@
+{
+    "title": "Resy Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Venue Discovery",
+            "type": "boolean",
+            "description": "Discover restaurants by keyword and market. Enabled by default.",
+            "sectionCaption": "🍽️ Venue Discovery",
+            "sectionDescription": "Add one row per keyword + market (e.g. \"sushi\" in \"New York, NY\"). Run as many markets as you like in a single run — every venue streams to your dataset as it is collected, with cuisine, price tier, rating, review count, full address, coordinates and curated list memberships.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "One row per market, plus an optional keyword. Leave the keyword empty to collect every venue in the market.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "keyword": "sushi", "location": "New York, NY", "maxItems": 10 },
+                { "keyword": "italian", "location": "Chicago, IL", "maxItems": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "Optional. A cuisine, dish, dining style, list name or venue name (e.g. \"sushi\", \"steakhouse\", \"brunch\", \"Date Night\"). Matches against the venue name, cuisine, neighborhood, city and curated list memberships. Leave empty for the whole market.",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Market",
+                        "type": "string",
+                        "description": "City or area for this task (e.g. \"New York, NY\", \"Austin, TX\", \"Toronto\", \"London\"). Dozens of major markets are recognized out of the box.",
+                        "editor": "textfield"
+                    },
+                    "maxItems": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum venues for this task. Uses the global Max items value if omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    },
+                    "partySize": {
+                        "title": "Party size",
+                        "type": "integer",
+                        "description": "Party size used when sizing venue availability. Default 2.",
+                        "minimum": 1,
+                        "maximum": 20,
+                        "editor": "number"
+                    },
+                    "day": {
+                        "title": "Day",
+                        "type": "string",
+                        "description": "Optional day in YYYY-MM-DD format. Defaults to a few days out.",
+                        "editor": "textfield"
+                    },
+                    "latitude": {
+                        "title": "Latitude (advanced)",
+                        "type": "number",
+                        "description": "Optional. Use explicit coordinates for a custom area instead of the market centre.",
+                        "editor": "number"
+                    },
+                    "longitude": {
+                        "title": "Longitude (advanced)",
+                        "type": "number",
+                        "description": "Optional. Use explicit coordinates for a custom area instead of the market centre.",
+                        "editor": "number"
+                    }
+                },
+                "required": ["location"]
+            }
+        },
+        "maxPagesPerTask": {
+            "title": "Max collection depth per market",
+            "type": "integer",
+            "description": "Safety ceiling on how deep each market is collected for very large runs. Raise it for the biggest markets. NOTE: on the Apify free plan this Actor returns only a small free sample (2 results) — upgrade to a paid Apify plan for full, unlimited output.",
+            "editor": "number",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500
+        },
+
+        "enableCatalogScan": {
+            "title": "Full Catalog Scan",
+            "type": "boolean",
+            "description": "Scan the complete venue catalog and keep only the venues matching your scope filters. Ideal for national or multi-country projects.",
+            "sectionCaption": "🌍 Full Catalog Scan",
+            "sectionDescription": "Walk the entire catalog and narrow it down with country, region, city and keyword filters. Results stream to your dataset as they are found, so memory stays flat even on very deep scans. NOTE: on the Apify free plan this Actor returns only a small free sample (2 results) — upgrade to a paid Apify plan for full, unlimited output.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "catalogCountries": {
+            "title": "Countries",
+            "type": "array",
+            "description": "Keep only venues in these countries. Accepts ISO codes (\"US\", \"CA\", \"GB\") or country names. Leave empty for all countries.",
+            "editor": "stringList",
+            "default": []
+        },
+        "catalogRegions": {
+            "title": "States / regions",
+            "type": "array",
+            "description": "Keep only venues in these states, provinces or regions (e.g. \"TX\", \"Ontario\", \"NY\"). Leave empty for all regions.",
+            "editor": "stringList",
+            "default": []
+        },
+        "catalogCities": {
+            "title": "Cities",
+            "type": "array",
+            "description": "Keep only venues in these cities or neighbourhoods (e.g. \"Austin\", \"Brooklyn\"). Leave empty for all cities.",
+            "editor": "stringList",
+            "default": []
+        },
+        "catalogKeyword": {
+            "title": "Keyword",
+            "type": "string",
+            "description": "Optional keyword applied to the whole catalog scan. Matches the venue name, cuisine, neighbourhood, city and curated list memberships.",
+            "editor": "textfield",
+            "default": ""
+        },
+
+        "enableVenueDetails": {
+            "title": "Venue Details",
+            "type": "boolean",
+            "description": "Get a complete structured profile for specific Resy venues you already know about.",
+            "sectionCaption": "📍 Venue Details",
+            "sectionDescription": "Already have a list of Resy venues? Paste the venue URLs and/or numeric venue IDs to receive the full profile for each one — cuisine, price tier, rating, review count, full address, cross streets, coordinates, curated list memberships, descriptions and photos.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "venueUrls": {
+            "title": "Venue URLs",
+            "type": "array",
+            "description": "Resy venue URLs (e.g. https://resy.com/cities/new-york-ny/venues/caviar-cafe) or Resy deep links. These resolve quickly and precisely.",
+            "editor": "stringList",
+            "default": []
+        },
+        "venueIds": {
+            "title": "Venue IDs",
+            "type": "array",
+            "description": "Numeric Resy venue IDs. These are resolved from the catalog, so allowing a little extra time per ID is expected.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "enableContactEnrichment": {
+            "title": "Contact enrichment (website, phone, email)",
+            "type": "boolean",
+            "description": "Also resolve each venue's own website, phone number, email addresses and social profiles. Off by default — it adds a little extra time per venue. NOTE: on the Apify free plan this Actor returns only a small free sample (2 results) — upgrade to a paid Apify plan for full, unlimited output.",
+            "sectionCaption": "📇 Contact Enrichment",
+            "sectionDescription": "Turn this on to make the output directly contactable. For every venue, the venue's own website and phone number are resolved and then that website is read for email addresses and social profiles — these are added to the same record. Venue listings publish no phone numbers or email addresses of their own, so this is the only way to get outreach-ready leads. Details are attached only when the venue is confidently identified: an uncertain result is recorded in `enrichmentStatus` and the record is saved unchanged, so another business's details are never attached. Runs on venues that publish coordinates, which all three features provide.",
+            "default": false,
+            "editor": "checkbox"
+        },
+
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on dataset rows for this run across all features. Set it high for large runs. NOTE: on the Apify free plan this Actor returns a small free sample (2 results) — upgrade to a paid Apify plan for full, unlimited output.",
+            "sectionCaption": "⚙️ Output & Limits",
+            "sectionDescription": "Global output limits and optional real-time delivery to your own systems.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 1000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets). Full output requires a paid Apify plan.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy is enabled by default for reliable Resy collection. No setup needed.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "The Apify residential proxy is recommended and enabled by default. You can switch country here for markets outside the United States.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

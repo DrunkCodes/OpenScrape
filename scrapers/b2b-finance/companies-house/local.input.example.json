@@ -1,0 +1,19 @@
+{
+    "customerBrief": "",
+    "enableIndustrySearch": true,
+    "industrySearches": [
+        { "industry": "plumbing", "location": "Leeds" },
+        { "industry": "Restaurants cafés & takeaways", "location": "Bristol", "maxCompanies": 5 }
+    ],
+    "industryMaxResults": 10,
+    "industryFullDetails": false,
+    "industryContactDetails": false,
+    "industryCodesPerKeyword": 3,
+    "enableNameSearch": false,
+    "searchKeywords": ["monzo", "brewdog", "deliveroo"],
+    "nameMaxResults": 10,
+    "nameFullDetails": false,
+    "nameContactDetails": false,
+    "lookupContactDetails": false,
+    "webhookFormat": "json"
+}

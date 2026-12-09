@@ -1,0 +1,255 @@
+{
+    "title": "OfferUp Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search across OfferUp — thrift brands, streetwear, workwear, and vintage finds. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live local listings by keyword, category, condition, distance, and price — in the market you choose by ZIP code. Great for sourcing vintage tees, designer denim, workwear, gorpcore, furniture, and Y2K finds.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms, e.g. \"carhartt detroit jacket\", \"vintage 90s levis 501\", \"patagonia fleece\", \"mid century lamp\". Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"],
+            "prefill": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "\"Just listed\" is ideal for deal alerts on fresh inventory; \"Closest first\" is best for local pickup flips.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "newest", "price_low_to_high", "price_high_to_low", "distance"],
+            "enumTitles": ["Best match", "Just listed (newest first)", "Price: Low to High", "Price: High to Low", "Closest first"]
+        },
+        "searchCategory": {
+            "title": "Category",
+            "type": "string",
+            "description": "Limit the search to a top-level OfferUp category.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "1", "2", "3", "4", "5", "6"],
+            "enumTitles": [
+                "All categories",
+                "Electronics & Media",
+                "Home & Garden",
+                "Clothing, Shoes, & Accessories",
+                "Baby & Kids",
+                "Vehicles",
+                "Toys, Games, & Hobbies"
+            ]
+        },
+        "searchCondition": {
+            "title": "Condition",
+            "type": "string",
+            "description": "Filter by item condition — the same condition values OfferUp sellers pick when posting.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "NEW", "OPEN_BOX", "REFURBISHED", "USED", "BROKEN", "OTHER"],
+            "enumTitles": ["Any", "New", "Open box", "Refurbished", "Used", "For parts / broken", "Other"]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum listing price in USD.",
+            "minimum": 0,
+            "maximum": 1000000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum listing price — pair with \"Just listed\" sort to catch underpriced steals fast.",
+            "minimum": 0,
+            "maximum": 1000000,
+            "editor": "number"
+        },
+        "searchLocation": {
+            "title": "Target location (optional)",
+            "type": "string",
+            "description": "Pick your market by ZIP code. Prefilled with 10001 (New York) so the demo run returns real, local listings right away — replace it with your own ZIP, or clear it to search the connection's own area instead. Enter any 5-digit US ZIP code — the city you source, flip, or resell in — and every keyword search returns listings from that area. More ZIPs to try: 90210 Los Angeles, 60601 Chicago, 78701 Austin, 33139 Miami Beach, 85004 Phoenix, 97209 Portland, 30303 Atlanta, 19103 Philadelphia. 'Local distance' below is measured from this ZIP, so 10001 + 10 miles gives New York City listings while 90210 + 10 miles gives Los Angeles listings. Use a ZIP rather than a city name — a ZIP always pins to a real market — and note a ZIP+4 like 90210-1234 also works. The run log names the area it locked onto, e.g. 'Target area resolved: Beverly Hills, CA 90210', so you can confirm it before reading the dataset.",
+            "default": "10001",
+            "prefill": "10001",
+            "editor": "textfield"
+        },
+        "searchRadius": {
+            "title": "Local distance",
+            "type": "string",
+            "description": "How far out from your Target location above to search. If no Target location is set, it is measured from the connection's own area. OfferUp is a local marketplace, so wider distances find more inventory — Maximum (50 miles) is the default.",
+            "default": "50",
+            "prefill": "50",
+            "editor": "select",
+            "enum": ["5", "10", "20", "30", "50"],
+            "enumTitles": ["5 miles", "10 miles", "20 miles", "30 miles",                "Maximum (50 miles)"
+            ]
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType listing_search, detailsFetched=true) but is enriched with the full description, condition, item specifics, view count, photo gallery, shipping options, and seller details. Adds a little extra time per listing. When off, you get fast search cards with price, title, image, condition, and local area. Every discovered item is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific OfferUp listings by URL or listing ID.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, condition, item specifics, gallery, view count, shipping options, local pickup flags, and seller details.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs (optional)",
+            "type": "array",
+            "description": "OfferUp listing IDs, e.g. fd27264b-4ff8-31e4-af7c-8694782e253b.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs (optional)",
+            "type": "array",
+            "description": "Full OfferUp item URLs (https://offerup.com/item/detail/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableSellerListings": {
+            "title": "Seller Listings",
+            "type": "boolean",
+            "description": "Collect the full active inventory of any seller, thrift shop, or liquidator on OfferUp — track competitor stock and repricing moves.",
+            "sectionCaption": "🏪 Seller Listings",
+            "sectionDescription": "Seller inventory for the seller IDs listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerIds": {
+            "title": "Seller IDs",
+            "type": "array",
+            "description": "OfferUp seller IDs (the numeric id in a seller's profile URL, e.g. 91145407). Shared by Seller Listings, Seller Profile, and Sold Comps. Tip: a seller ID is included on every listing row this Actor exports.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "sellerMaxListings": {
+            "title": "Max listings per seller",
+            "type": "integer",
+            "description": "Maximum active listings to collect per seller (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract seller stats: display name, verification, follower count, local area, and inventory size.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same sellerIds list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldHistory": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Collect sold and completed listings for real market comps, resale margins, and sell-through analysis. OfferUp keeps a live inventory, so sold history is collected from sold-state listings on a seller's inventory plus any sold listing URLs/IDs you provide.",
+            "sectionCaption": "🧾 Sold Item Comps / History",
+            "sectionDescription": "Historical sold items for the sellers listed above — the data behind pricing decisions.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldMaxItems": {
+            "title": "Max sold items per seller",
+            "type": "integer",
+            "description": "Maximum sold listings to check per seller (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any OfferUp URL — search results, category page, seller inventory, or a single item listing.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured catalog intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "OfferUp URLs",
+            "type": "array",
+            "description": "Any OfferUp search, category, seller, or item URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://offerup.com/search?q=vintage%20carhartt"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time deal alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential connections recommended — OfferUp localizes results by region, and residential connections deliver the most reliable results at scale.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

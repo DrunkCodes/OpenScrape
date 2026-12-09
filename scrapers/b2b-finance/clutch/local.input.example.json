@@ -1,0 +1,11 @@
+{
+    "enableCompanySearch": true,
+    "searchTasks": [{ "service": "developers", "location": "New York", "maxResults": 10 }],
+    "enableCompanyDetails": false,
+    "enableReviews": false,
+    "reviewsPerCompany": 10,
+    "enableLeadDetails": false,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": [],
+    "concurrency": 2
+}

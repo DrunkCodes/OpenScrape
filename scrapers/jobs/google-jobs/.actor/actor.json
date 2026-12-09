@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "google-jobs-scraper",
+    "title": "Google Jobs Real-Time Data",
+    "description": "Collect Google Jobs and Google Careers listings in real time. Search by keyword and location with filters, stream structured JSON to your dataset, and power automations, dashboards, and AI workflows.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 1024,
+        "timeoutSecs": 3600
+    }
+}

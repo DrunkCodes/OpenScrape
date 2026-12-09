@@ -1,0 +1,27 @@
+{
+  "name": "mercari-real-time-data",
+  "version": "1.0.0",
+  "description": "Mercari Real-Time Data — live resale market intelligence for thrift, vintage, and streetwear resellers. Listing search, full details enrichment, closet listings, seller profiles, sold comps, and URL collection. Structured JSON streamed to your dataset.",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "npm run start:dev",
+    "start:dev": "node ./node_modules/tsx/dist/cli.mjs src/main.ts",
+    "start:local": "node ./node_modules/tsx/dist/cli.mjs private/local-dev.ts",
+    "start:prod": "node dist/main.js",
+    "build": "node ./node_modules/typescript/lib/tsc.js",
+    "typecheck": "node ./node_modules/typescript/lib/tsc.js --noEmit"
+  },
+  "dependencies": {
+    "apify": "^3.3.2",
+    "got-scraping": "^4.0.12"
+  },
+  "devDependencies": {
+    "@apify/tsconfig": "^0.1.1",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "author": "",
+  "license": "MIT"
+}

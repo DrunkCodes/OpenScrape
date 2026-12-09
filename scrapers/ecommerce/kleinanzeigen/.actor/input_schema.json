@@ -1,0 +1,241 @@
+{
+    "title": "Kleinanzeigen Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search across Kleinanzeigen — thrift brands, streetwear, and vintage finds. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live listings by keyword, size, condition, and price. Great for sourcing vintage tees, designer denim, workwear, gorpcore, and Y2K. Free Apify plans are capped at 2 results per run — see the README.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms — German works best, e.g. \"carhartt detroit jacke\", \"vintage levis 501\", \"patagonia fleece\". Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt detroit jacke", "vintage levis 501", "patagonia fleece"],
+            "prefill": ["carhartt detroit jacke", "vintage levis 501", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results. \"Newest first\" is ideal for deal alerts on fresh inventory.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "newest", "price_low_to_high", "price_high_to_low"],
+            "enumTitles": ["Relevance", "Newest first", "Price: Low to High", "Price: High to Low"]
+        },
+        "searchCategory": {
+            "title": "Category slug (optional)",
+            "type": "string",
+            "description": "Narrow the search to a category using its URL slug, e.g. \"kleidung-herren\" (men's clothing), \"mode-beauty\" (fashion & beauty), \"mобilitaet\" uses its own slug. Copy the slug from a category page URL like /s-kleidung-herren/…/k0c160.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchSize": {
+            "title": "Size filter (optional)",
+            "type": "string",
+            "description": "Free-text size hint that must appear in the listing tags, e.g. M, L, XL, 48, 42x32.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchCondition": {
+            "title": "Condition filter",
+            "type": "string",
+            "description": "Filter by item condition as offered by the marketplace's catalog filters.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "new_with_tags", "new", "like_new", "ok", "alright"],
+            "enumTitles": ["Any", "New with tag", "New", "Very good (like new)", "Good", "Fair (alright)"]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum listing price in EUR.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum listing price in EUR — pair with \"Newest first\" sort to catch underpriced steals fast.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchLeadDetails": {
+            "title": "Tag buy-now & wanted leads",
+            "type": "boolean",
+            "description": "When on, every row additionally carries is_buy_now (fixed \"Direkt kaufen\" price) and is_wanted (\"Gesucht\" buyer ads) tags. Every discovered listing still goes to the dataset — results are never filtered, so run volume stays predictable. Filter downstream in your own tooling. Costs nothing extra: the tags are read from the same listing card.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType listing_search, detailsFetched=true) but is enriched with description, size/condition specifics, full image gallery, brand, color, and seller context. Adds a little extra time per listing. When off, you get fast search cards with price, title, tags, and location. Every discovered item is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific Kleinanzeigen listings by URL or ad ID.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, size/condition/color specifics, image gallery, shipping, and seller context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs (optional)",
+            "type": "array",
+            "description": "Kleinanzeigen ad IDs, e.g. 3524930885.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs (optional)",
+            "type": "array",
+            "description": "Full Kleinanzeigen listing URLs (https://www.kleinanzeigen.de/s-anzeige/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableClosetListings": {
+            "title": "Seller Inventory (closet)",
+            "type": "boolean",
+            "description": "Collect the full active inventory of any seller — track competitor stock and repricing moves. Identified by numeric seller ID.",
+            "sectionCaption": "👚 Seller Inventory",
+            "sectionDescription": "Paginated inventory for the seller IDs listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerIds": {
+            "title": "Seller IDs",
+            "type": "array",
+            "description": "Numeric Kleinanzeigen seller IDs (from the seller page URL, e.g. userId=33915083 → 33915083). Shared by Seller Inventory, Seller Profile, and Sold Comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["33915083"]
+        },
+        "sellerMaxListings": {
+            "title": "Max inventory listings per seller",
+            "type": "integer",
+            "description": "Maximum active listings to collect per seller (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract seller stats: display name, badges, active listings count, member since, and reputation when available.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same sellerIds list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldHistory": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Sell-through snapshot per seller: current inventory with per-item sold status, for comps and sell-through analysis. (The marketplace does not publish a completed-sales feed — this is the closest public equivalent; see README.)",
+            "sectionCaption": "🧾 Sold Item Comps / History",
+            "sectionDescription": "Inventory snapshot with sold-status flags for the sellers listed above.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldMaxItems": {
+            "title": "Max items per seller",
+            "type": "integer",
+            "description": "Maximum inventory rows to collect per seller for comps (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Kleinanzeigen URL — search results, seller inventory, category page, or single listing.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured catalog intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Kleinanzeigen URLs",
+            "type": "array",
+            "description": "Any Kleinanzeigen search, seller inventory, category, or listing URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.kleinanzeigen.de/s-suchanfrage.html?keywords=carhartt+jacke&sortBy=creationTime"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time deal alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Kleinanzeigen is a German marketplace — German (DE) residential egress delivers the most reliable results at scale.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "DE"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "DE"
+            }
+        }
+    },
+    "required": []
+}

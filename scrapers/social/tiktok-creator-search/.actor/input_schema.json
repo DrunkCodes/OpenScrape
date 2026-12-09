@@ -1,0 +1,194 @@
+{
+    "title": "TikTok Creator Search Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "kwEnable": {
+            "title": "Discover by keyword",
+            "type": "boolean",
+            "description": "Discover new creators by topic, then load each full profile. Every creator row can also embed their latest videos.",
+            "sectionCaption": "🔎 Discover by keyword",
+            "sectionDescription": "Search by topic, then optionally enrich each creator and apply filters.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "accountKeywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Topics to search (e.g. cooking, gym tips).",
+            "editor": "stringList",
+            "default": ["cooking"],
+            "prefill": ["cooking"]
+        },
+        "accountsPerKeyword": {
+            "title": "Creators per keyword",
+            "type": "integer",
+            "description": "Maximum creators to keep from each keyword (1–50).",
+            "default": 15,
+            "prefill": 15,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "kwIncludeRecentVideos": {
+            "title": "Include each creator’s recent videos",
+            "type": "boolean",
+            "description": "When on, every discovered creator row also contains their latest videos in a “recentVideos” column.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "kwRecentVideosMax": {
+            "title": "Recent videos per creator",
+            "type": "integer",
+            "description": "Maximum recent videos attached to each discovered creator row.",
+            "default": 12,
+            "prefill": 12,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "kwVideoEngagement": {
+            "title": "Full video stats",
+            "type": "boolean",
+            "description": "Adds plays, likes, comments, shares, music, duration, and cover to each recent video.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "kwVideoAccountDetails": {
+            "title": "Creator details on each video",
+            "type": "boolean",
+            "description": "Adds the creator’s followers, bio, and verified status onto each recent-video entry.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "kwVideoMinPlays": {
+            "title": "Min plays per video",
+            "type": "integer",
+            "description": "Only keep recent videos at or above this play count (0 = no filter).",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "kwVideoPublishedWithin": {
+            "title": "Published within",
+            "type": "string",
+            "description": "Only keep recent videos published in this time window.",
+            "editor": "select",
+            "enum": ["any", "7d", "30d", "90d"],
+            "enumTitles": ["Any time", "Past 7 days", "Past 30 days", "Past 90 days"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "urlEnable": {
+            "title": "Discover by username / URL",
+            "type": "boolean",
+            "description": "Look up known creator profiles by handle or profile link. Every creator is saved as one row with full profile and (optionally) recent videos.",
+            "sectionCaption": "👤 Discover by username / URL",
+            "sectionDescription": "Open specific profiles by username or link, then optionally enrich each creator.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "accountUsernames": {
+            "title": "Usernames",
+            "type": "array",
+            "description": "TikTok usernames without @ (e.g. charlidamelio).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "accountUrls": {
+            "title": "Profile links",
+            "type": "array",
+            "description": "Full profile links such as https://www.tiktok.com/@username.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "urlIncludeRecentVideos": {
+            "title": "Include each creator’s recent videos",
+            "type": "boolean",
+            "description": "When on, every creator row also contains their latest videos in a “recentVideos” column — no extra rows are created.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "urlRecentVideosMax": {
+            "title": "Recent videos per creator",
+            "type": "integer",
+            "description": "Maximum recent videos attached to each creator row in this section.",
+            "default": 12,
+            "prefill": 12,
+            "minimum": 1,
+            "maximum": 50,
+            "editor": "number"
+        },
+        "urlVideoEngagement": {
+            "title": "Full video stats",
+            "type": "boolean",
+            "description": "Adds plays, likes, comments, shares, music, duration, and cover to each recent video.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "urlVideoAccountDetails": {
+            "title": "Creator details on each video",
+            "type": "boolean",
+            "description": "Adds the creator’s followers, bio, and verified status onto each recent-video entry.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "urlVideoMinPlays": {
+            "title": "Min plays per video",
+            "type": "integer",
+            "description": "Only keep recent videos at or above this play count (0 = no filter).",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "urlVideoPublishedWithin": {
+            "title": "Published within",
+            "type": "string",
+            "description": "Only keep recent videos published in this time window.",
+            "editor": "select",
+            "enum": ["any", "7d", "30d", "90d"],
+            "enumTitles": ["Any time", "Past 7 days", "Past 30 days", "Past 90 days"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every creator is always saved to the run’s dataset as it is collected — this webhook is an extra real-time push (CRM, Slack, Zapier, Make, custom API).",
+            "sectionCaption": "⚙️ Output & delivery",
+            "sectionDescription": "Creators stream to the dataset as they are found, so long runs stay fast and stable. Volume is controlled by the limits in each section. An optional webhook can POST each creator in real time.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full creator record; slack = short Slack-friendly message.",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"],
+            "default": "json",
+            "prefill": "json"
+        },
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Attach extended source fragments to each record. Larger output — for advanced users only.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        }
+    }
+}

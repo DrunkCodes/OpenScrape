@@ -1,0 +1,296 @@
+{
+    "title": "ThredUp Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Region",
+            "type": "string",
+            "description": "Marketplace region. Affects pricing region and the recommended connection region.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the ThredUp market for this run.",
+            "editor": "select",
+            "default": "US",
+            "prefill": "US",
+            "enum": ["US", "UK"],
+            "enumTitles": ["United States (USD)", "United Kingdom (GBP)"]
+        },
+
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Search ThredUp by keyword. On by default — prefilled so you can click Start and get results in seconds. Output size is set by the keyword count and the per-keyword cap below, and is reported at the start of every run.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Volume first: your keyword count times the per-keyword cap is the record count you get.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms (e.g. carhartt detroit jacket, vintage 90s levis 501, patagonia fleece). Each keyword contributes its own rows, so output grows with the number of keywords.",
+            "editor": "stringList",
+            "default": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"],
+            "prefill": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Records per keyword",
+            "type": "integer",
+            "description": "How many listings to collect for each keyword. Total output = keywords x this number, bounded by the run limit. Leave the narrowing filters below empty and this number is what you actually get.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result is the SAME row enriched with full product fields (description, fabric/material tags, style tags, full image gallery, measurements, seller shipping terms). Still featureType listing_search with detailsFetched=true — never a second row, and nothing is filtered out for being incomplete. Adds a little extra time per listing. Enrichment never changes how many records you get.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results. Does not change how many rows you get.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "newest_first", "price_low_high", "price_high_low", "marked_down_at_desc", "recommended"],
+            "enumTitles": [
+                "Relevance",
+                "Newest first",
+                "Price: Low to High",
+                "Price: High to Low",
+                "Recently discounted",
+                "Recommended"
+            ]
+        },
+
+        "searchBrand": {
+            "title": "Brand / designer (optional)",
+            "type": "string",
+            "description": "Optional brand filter, e.g. Carhartt. Narrows which listings exist, so your output can be smaller than the record count you asked for.",
+            "sectionCaption": "🎯 Narrowing filters — optional, these reduce how many rows exist",
+            "sectionDescription": "These are selection controls, not data controls. Every listing that matches is still written to the dataset in full — nothing is dropped for being incomplete — but narrowing shrinks the pool, so the achievable record count falls below your requested count. Leave them empty for bulk price research, where predictable volume matters. Each run reports the real available count per keyword before collecting.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "searchDepartment": {
+            "title": "Department (optional)",
+            "type": "string",
+            "description": "Optional department scope, e.g. women, men, kids, home. Narrows the pool.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "searchCondition": {
+            "title": "Condition (optional)",
+            "type": "string",
+            "description": "Optional condition filter as this marketplace labels it, e.g. excellent, good, fair. Narrows the pool.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "number",
+            "description": "Lowest listing price to include. Narrows the pool.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 1000000
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "number",
+            "description": "Highest listing price to include. Narrows the pool.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 1000000
+        },
+        "searchListedWithinDays": {
+            "title": "Listed within days (optional)",
+            "type": "integer",
+            "description": "Only keep recently listed inventory — ideal for deal alerts where you want fresh finds only. Narrows the pool, so leave it empty for bulk price research.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 365
+        },
+        "labelLuxuryBrands": {
+            "title": "Luxury brand tier labels",
+            "type": "boolean",
+            "description": "Tag every listing with the marketplace's own luxury brand grouping — without removing anything. Listings outside the tier are still written in full, and there are no duplicate rows. Adds a little extra time per keyword, but the record count stays exactly what you asked for, so runs stay priceable. Each listing gets brand_tier, is_luxury_brand, and a per-keyword luxury share in the run log.",
+            "sectionCaption": "🏷️ Grading labels — tag listings, never filter them",
+            "sectionDescription": "Labels grade what you collected instead of deciding what you collect. Every discovered listing is written to the dataset in full whether it matches the label or not, so output volume stays predictable: 1,000 requested listings stay 1,000 records. Use these when you want to price or sort on a quality signal without shrinking the pool — filter on the label fields afterwards, in your own tooling. Off by default.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "labelMinDiscountPercent": {
+            "title": "Discount target % (optional)",
+            "type": "integer",
+            "description": "Savings off retail to grade against, e.g. 30. Every listing is still exported; each row gains meets_discount_target so you can isolate deep discounts without shrinking the run. Leave empty to skip this label.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 95
+        },
+
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific ThredUp listings by item number or URL.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full listing records with description, fabric, care, features, measurements, and the complete image gallery.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Item numbers",
+            "type": "array",
+            "description": "ThredUp item numbers, e.g. 1500810136. Required when Listing Details is on and no URLs are given.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs",
+            "type": "array",
+            "description": "Full ThredUp product URLs (https://www.thredup.com/product/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "enableClosetListings": {
+            "title": "Seller Shop Listings",
+            "type": "boolean",
+            "description": "Collect a marketplace seller shop's full active inventory to track competitor stock. ThredUp is shop-based rather than closet-based.",
+            "sectionCaption": "🏬 Seller Shop Listings",
+            "sectionDescription": "Live inventory depth for any ThredUp seller shop.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerIds": {
+            "title": "Seller shop IDs",
+            "type": "array",
+            "description": "ThredUp seller shop IDs. Shared by Seller Shop Listings, Seller Profile, and Sold Comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "sellerMaxListings": {
+            "title": "Max listings per shop",
+            "type": "integer",
+            "description": "How many live listings to collect from each seller shop.",
+            "editor": "number",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 200
+        },
+
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Shop-level profile: shop type, live inventory depth, and published completed-listing depth.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Vet a shop before you buy or partner. Uses the seller shop IDs above.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableSoldHistory": {
+            "title": "Sold Comps",
+            "type": "boolean",
+            "description": "Collect completed listings for comps and sell-through. ThredUp publishes no site-wide sold feed, so comps come from seller shop archives where the marketplace keeps them.",
+            "sectionCaption": "🧾 Sold Comps",
+            "sectionDescription": "Completed listings for the seller shops you list above — real margins, not guesses.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldMaxItems": {
+            "title": "Max completed listings per shop",
+            "type": "integer",
+            "description": "How many completed listings to collect from each seller shop.",
+            "editor": "number",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 200
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any ThredUp URL — search results, department or brand page, seller shop, or a single listing. The page type is detected automatically.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Direct URL processing with automatic page-type detection.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "ThredUp URLs",
+            "type": "array",
+            "description": "Any ThredUp search, department, brand, shop, or listing URL. URLs from other sites are rejected.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "maxItems": {
+            "title": "Run limit (total rows)",
+            "type": "integer",
+            "description": "Maximum rows to export for the whole run, across every enabled feature. 0 = no run limit (collect everything the enabled features match). Use it to bound cost on large bulk runs, e.g. 1000 for a price-research sweep.",
+            "sectionCaption": "⚙️ Run limits & delivery",
+            "sectionDescription": "Bound the run and push each record out as it lands.",
+            "editor": "number",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "maximum": 1000000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "JSON sends the full record. Slack sends a ready-to-read message.",
+            "default": "json",
+            "prefill": "json",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON", "Slack"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match the region to the Region setting above.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential proxies deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

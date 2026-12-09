@@ -1,0 +1,168 @@
+{
+    "title": "OpenTable Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Restaurant Discovery",
+            "type": "boolean",
+            "description": "Discover restaurants by keyword and market. Enabled by default.",
+            "sectionCaption": "🍽️ Restaurant Discovery",
+            "sectionDescription": "Add one row per keyword + market (e.g. \"sushi\" in \"New York, NY\"). Run as many markets as you like in a single run — every restaurant streams to your dataset as it is collected, with ratings, price bands, cuisines and location details.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "One row per keyword + market. Location accepts a city or area name (e.g. \"New York, NY\", \"London\", \"Toronto\").",
+            "editor": "schemaBased",
+            "prefill": [
+                { "keyword": "sushi", "location": "New York, NY", "maxItems": 10 },
+                { "keyword": "italian", "location": "Chicago, IL", "maxItems": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "What to search for: a cuisine, dish, restaurant name or dining style (e.g. \"sushi\", \"steakhouse\", \"brunch\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Market",
+                        "type": "string",
+                        "description": "City or area for this keyword (e.g. \"New York, NY\", \"Austin, TX\", \"Paris\").",
+                        "editor": "textfield"
+                    },
+
+                    "maxItems": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum restaurants for this task. Uses the global Max items value if omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    },
+                    "partySize": {
+                        "title": "Party size",
+                        "type": "integer",
+                        "description": "Party size used when checking restaurant availability. Default 2.",
+                        "minimum": 1,
+                        "maximum": 20,
+                        "editor": "number"
+                    },
+                    "dateTime": {
+                        "title": "Date & time",
+                        "type": "string",
+                        "description": "Optional reservation date/time in ISO format (e.g. 2026-10-01T19:00). Defaults to tomorrow evening.",
+                        "editor": "textfield"
+                    },
+                    "priceBands": {
+                        "title": "Price bands",
+                        "type": "array",
+                        "description": "Optional. Keep only restaurants in the selected price bands.",
+                        "editor": "select",
+                        "items": {
+                            "type": "string",
+                            "enum": ["1", "2", "3", "4"],
+                            "enumTitles": ["$ (Inexpensive)", "$$ (Moderate)", "$$$ (Expensive)", "$$$$ (Very expensive)"]
+                        },
+                        "default": []
+                    }
+                },
+                "required": ["keyword", "location"]
+            }
+        },
+        "maxDepthPerTask": {
+            "title": "Max collection depth per market",
+            "type": "integer",
+            "description": "Safety ceiling on how deep each market is collected for very large runs. NOTE: on the Apify free plan this Actor returns only a small free sample (2 results) — upgrade to a paid Apify plan for full, unlimited output.",
+            "editor": "number",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "enableRestaurantDetails": {
+            "title": "Restaurant Details",
+            "type": "boolean",
+            "description": "Extract a complete structured profile for specific OpenTable restaurant URLs or restaurant IDs.",
+            "sectionCaption": "📍 Restaurant Details",
+            "sectionDescription": "Already have a list of OpenTable restaurant listings? Paste the URLs or numeric restaurant IDs to enrich each one with full contact, rating and location data.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "restaurantUrls": {
+            "title": "Restaurant URLs",
+            "type": "array",
+            "description": "OpenTable restaurant URLs (e.g. https://www.opentable.com/r/restaurant-name-city).",
+            "editor": "stringList",
+            "default": []
+        },
+        "restaurantIds": {
+            "title": "Restaurant IDs",
+            "type": "array",
+            "description": "Numeric OpenTable restaurant IDs.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "enrichContacts": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Adds each restaurant's website, contact email(s) and social profiles when available. Every restaurant is always included in the results — fields are simply left empty when a business does not publish them.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Turn on Lead details to enrich every restaurant with contact information for outreach. Results are never filtered out — you always get the full count you asked for, with contact fields filled where available.",
+            "default": false,
+            "editor": "checkbox",
+            "prefill": false
+        },
+
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on dataset rows for this run across all features. Set it high for large runs. NOTE: on the Apify free plan this Actor returns a small free sample (2 results) — upgrade to a paid Apify plan for full, unlimited output.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Global output limits and optional real-time delivery to your own systems.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 1000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets). Full output requires a paid Apify plan.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy is enabled by default for reliable OpenTable collection. No setup needed.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"]
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"]
+            }
+        }
+    }
+}

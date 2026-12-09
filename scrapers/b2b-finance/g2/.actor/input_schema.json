@@ -1,0 +1,206 @@
+{
+    "title": "G2 Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableProductSearch": {
+            "title": "Product Search",
+            "type": "boolean",
+            "description": "Search G2 for SaaS products by keyword. On by default and prefilled so you can click Start and get results in seconds. Every match streams to your dataset with vendor, website, category, rating and review volume.",
+            "sectionCaption": "🔎 Product Search",
+            "sectionDescription": "Run several keyword searches in one run. Each row is one keyword; matches stream to your dataset as they are collected. Turn on Product details below to add the full profile to each row.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "Primary input. Add one row per keyword, e.g. \"crm software\", \"project management\", \"email marketing\".",
+            "editor": "schemaBased",
+            "prefill": [
+                { "query": "crm software", "maxResults": 10 },
+                { "query": "project management", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "Software category, product or vendor to search for (e.g. \"crm software\", \"asana\", \"marketing automation\").",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max products",
+                        "type": "integer",
+                        "description": "Maximum products for this keyword. Uses the global value below when omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+        "searchMaxResults": {
+            "title": "Default max products per keyword",
+            "type": "integer",
+            "description": "Default maximum products per search task. Override per keyword in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full product details",
+            "type": "boolean",
+            "description": "Fill each search row in place with the full product profile — vendor, website, headquarters, pricing, alternatives and the freshest rating. Adds a little extra time per record; rows are never dropped or duplicated.",
+            "sectionCaption": "🧩 Product details",
+            "sectionDescription": "Optional enrichment. Off keeps the demo fast; on gives you the complete profile on the same row (details_fetched=true).",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableCategoryBrowse": {
+            "title": "Category Browse",
+            "type": "boolean",
+            "description": "Collect the products listed on a G2 category page — the fastest way to sweep a whole software niche.",
+            "sectionCaption": "📂 Category Browse",
+            "sectionDescription": "Add one or more category slugs (the part after /categories/ on G2), e.g. \"crm\", \"project-management\", \"email-marketing\".",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "categories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "G2 category slugs or full category URLs, one per line.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["crm"]
+        },
+        "categoryMaxResults": {
+            "title": "Max products per category",
+            "type": "integer",
+            "description": "Maximum products to collect from each category page (1–500).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500
+        },
+
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Collect customer reviews for specific products — rating, title, body, author and date. Separate feature with its own cap, so you always know how many rows you will get.",
+            "sectionCaption": "⭐ Reviews",
+            "sectionDescription": "Add a product slug or full G2 product URL below, then set how many reviews to collect per product.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "reviewProducts": {
+            "title": "Products",
+            "type": "array",
+            "description": "Product slugs or full G2 product URLs, one per line (e.g. \"asana\" or \"https://www.g2.com/products/asana/reviews\").",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["asana"]
+        },
+        "maxReviewsPerProduct": {
+            "title": "Max reviews per product",
+            "type": "integer",
+            "description": "Maximum reviews to collect for each product (1–500).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any G2 URL — product, category, reviews or comparison page. The page type is detected automatically and returned as structured rows.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Collect exactly the pages you care about, using the same output shape as the other features.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "G2 URLs",
+            "type": "array",
+            "description": "Any G2 product, category, review or comparison URL, one per line.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.g2.com/products/asana/reviews"]
+        },
+
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. NOTE: on the Apify free plan this Actor is limited to a 2-result free trial per run; upgrade to a paid Apify plan for full, unlimited output. See the README 'Free plan & paid plans' section.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits across all features. Volume is otherwise set inside each feature section above.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 1000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many detail lookups to run in parallel (1–8).",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 8
+        },
+
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, CRM).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time alerts. Free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (United States) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential is on by default. Change the market here only if you need a different country (UK → GB), or supply custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}
+

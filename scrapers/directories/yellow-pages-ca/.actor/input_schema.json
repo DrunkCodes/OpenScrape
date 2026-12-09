@@ -1,0 +1,218 @@
+{
+    "title": "Yellow Pages Canada Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Business search",
+            "type": "boolean",
+            "description": "Search the Yellow Pages Canada directory by what a business does and where it is. Enabled by default.",
+            "sectionCaption": "🔎 Business search",
+            "sectionDescription": "Run multiple term + location pairs in one run. Every business found is one row with name, address, phone, rating, review count, categories and website when it is published. Turn on Lead details below for emails, socials, hours and coordinates.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Primary input. Add one row per search: pair what the business does (e.g. \"plumber\", \"restaurant\", \"dentist\") with a Canadian location (e.g. \"Toronto, ON\", \"Montreal, QC\", \"Calgary, AB\"). Add as many rows as you have markets — each row is collected in turn.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "what": "plumber", "where": "Toronto, ON", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "what": {
+                        "title": "What / category",
+                        "type": "string",
+                        "description": "The business type to look for (e.g. \"plumber\", \"restaurant\", \"dentist\", \"lawyer\", \"car repair\").",
+                        "editor": "textfield"
+                    },
+                    "where": {
+                        "title": "Where",
+                        "type": "string",
+                        "description": "Canadian city, ideally with the province code for precision (e.g. \"Toronto, ON\", \"Vancouver, BC\", \"Laval, QC\").",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max businesses",
+                        "type": "integer",
+                        "description": "Maximum businesses for this task. Uses the default below when left empty.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["where"]
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max businesses per task",
+            "type": "integer",
+            "description": "Default maximum businesses per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxPagesPerTask": {
+            "title": "Max result pages per task",
+            "type": "integer",
+            "description": "Optional safety cap on result pages per task. Leave empty to keep going until this task's businesses are collected or the directory's last page is reached.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 100
+        },
+        "searchSort": {
+            "title": "Sort results by",
+            "type": "string",
+            "description": "Order the directory returns results in for this run.",
+            "editor": "select",
+            "default": "relevance",
+            "enum": ["relevance", "rating", "reviews", "rating_reviews", "name", "distance"],
+            "enumTitles": [
+                "Relevance (default)",
+                "Highest rating",
+                "Most reviews",
+                "Rating + review volume",
+                "Business name (A–Z)",
+                "Nearest first"
+            ]
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the complete record for specific businesses by link or by numeric business id.",
+            "sectionCaption": "📋 Listing details",
+            "sectionDescription": "Provide numeric business ids (e.g. 101902936) or full listing links. Each row includes phone, website, address, coordinates, opening hours, categories, services, payment methods and languages when published.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs",
+            "type": "array",
+            "description": "Numeric business ids (one per line). The id is the number in any listing link, before \".html\".",
+            "editor": "stringList",
+            "default": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs",
+            "type": "array",
+            "description": "Full yellowpages.ca business links (one per line).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect directly from links you already have instead of searching.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste a search results link (collects every business on that page) or a business link (one complete record).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "yellowpages.ca search or business links (one per line).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableLeadDetails": {
+            "title": "Lead details",
+            "type": "boolean",
+            "description": "Enrich every business with lead details (phone, website, emails, social profiles, opening hours, coordinates, categories, services, payment methods) when publicly available. Every business is still exported even when no details are found — it adds a little extra time per business.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Adds phone, website, email(s), social profiles, opening hours, coordinates, categories and services where publicly available. This ENRICHES rows — it never filters them, so output count stays predictable and pricing stays predictable. Applies to every business in the run.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enableReviews": {
+            "title": "Reviews",
+            "type": "boolean",
+            "description": "Collect public customer reviews — one row per review, linked to its business.",
+            "sectionCaption": "⭐ Reviews",
+            "sectionDescription": "Adds separate review rows (rating, date, author, text) for the businesses collected by Search, Listing Details or Scrape By URL. Review rows are extra rows on top of the business rows.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "maxReviewsPerBusiness": {
+            "title": "Max reviews per business",
+            "type": "integer",
+            "description": "Cap on reviews collected per business (1–50).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+). Note: the run also respects your max total charge for this run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many businesses to enrich in parallel (1–8). Higher is faster; 3 is a good default.",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 8
+        },
+        "delayBetweenRequestsMs": {
+            "title": "Delay between batches (ms)",
+            "type": "integer",
+            "description": "Polite pacing between result pages and detail batches (0–5000 ms). Higher values are slower but gentler.",
+            "editor": "number",
+            "default": 250,
+            "prefill": 250,
+            "minimum": 0,
+            "maximum": 5000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (CA) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential CA proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "CA"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "CA"
+            }
+        }
+    },
+    "required": []
+}

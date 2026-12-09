@@ -1,0 +1,15 @@
+{
+    "country": "US",
+    "enableCategorySearch": true,
+    "searchKeywords": ["payroll software"],
+    "searchMaxResults": 10,
+    "searchFetchFullDetails": false,
+    "enableCategoryDetails": false,
+    "categoryUrls": ["https://www.local.com/payroll-software"],
+    "enableReviews": false,
+    "reviewUrls": ["https://www.local.com/payroll-software/reviews/gusto"],
+    "enableScrapeByUrl": false,
+    "scrapeUrls": ["https://www.local.com/seo-tools"],
+    "webhookUrl": "",
+    "webhookFormat": "json"
+}

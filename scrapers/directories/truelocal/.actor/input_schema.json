@@ -1,0 +1,149 @@
+{
+    "title": "TrueLocal Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Business search",
+            "type": "boolean",
+            "description": "Search the TrueLocal directory by keyword and location. Enabled by default. NOTE: free Apify plans are limited to a small sample of results per run — upgrade to a paid plan for full, unlimited data.",
+            "sectionCaption": "🔎 Searches",
+            "sectionDescription": "Add one row per search you want. Each row returns business name, phone, address, and profile link. Enable profile details below to also fill websites, emails, hours, and ratings.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "One row per search: a keyword (e.g. \"plumbers\", \"cafes\") plus an Australian location. Click \"+ Add\" for every additional search. \"Max results\" governs that one row.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "keyword": "plumbers", "location": "Sydney, NSW", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "What to search for, e.g. \"plumbers\", \"cafes\", \"dentists\", \"electricians\".",
+                        "editor": "textfield",
+                        "prefill": "plumbers"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "Australian location for this search: \"Sydney, NSW\", \"Melbourne, VIC\", \"Brisbane, QLD\", or a suburb like \"Bondi, NSW\".",
+                        "editor": "textfield",
+                        "prefill": "Sydney, NSW"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum rows this one search may return — the only limit you need. Leave empty to collect everything this search offers.",
+                        "minimum": 1,
+                        "prefill": 10,
+                        "editor": "number"
+                    }
+                },
+                "required": ["keyword", "location"]
+            }
+        },
+        "enableScrapeByUrl": {
+            "title": "Business profile URLs",
+            "type": "boolean",
+            "description": "Collect full details for specific TrueLocal business profile URLs instead of (or in addition to) keyword searches.",
+            "sectionCaption": "🔗 Profile URLs",
+            "sectionDescription": "Paste business profile URLs directly — you get the same output rows as a search, ideal for enriching a list you already have.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Profile URLs list",
+            "type": "array",
+            "description": "TrueLocal business profile URLs (https://www.truelocal.com.au/...).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableProfileDetails": {
+            "title": "Enable profile details",
+            "type": "boolean",
+            "description": "Enrich every result with full profile details: business website, contact email, opening hours, categories, map position, and rating. Every result is still exported even when no extra details are found — nothing is filtered out. Adds a little extra time per result.",
+            "sectionCaption": "🎯 Profile details",
+            "sectionDescription": "Fill websites, emails, hours, and ratings on each row for outreach and lead scoring. Results are never filtered — you always get the complete listing.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableReviews": {
+            "title": "Enable reviews",
+            "type": "boolean",
+            "description": "Collect customer reviews shown on each business profile (up to the per-business cap below). Reviews are nested inside the business row. Adds a little extra time per result.",
+            "sectionCaption": "⭐ Reviews",
+            "sectionDescription": "Nested customer reviews per business for reputation research and brand monitoring.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "maxReviewsPerBusiness": {
+            "title": "Max reviews per business",
+            "type": "integer",
+            "description": "How many reviews to keep on each business row when reviews are enabled.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+        "searchMaxPages": {
+            "title": "Max pages per search",
+            "type": "integer",
+            "description": "Search depth per task — how many result pages to read for each keyword/location (safety cap for very large runs). Higher = more results available per search.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "How deep and how fast each search runs. Row counts are controlled per search, above.",
+            "editor": "number",
+            "default": 5,
+            "prefill": 1,
+            "minimum": 1,
+            "maximum": 20
+        },
+        "webhookUrl": {
+            "title": "Webhook URL (optional)",
+            "type": "string",
+            "description": "Every record is always saved to the run's dataset — a webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Webhook delivery",
+            "sectionDescription": "Stream each new row to your own URL the moment it is collected, in addition to the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enumSuggestedValues": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (Australia) is enabled by default for reliable results.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential Australian proxy is on by default. Change this only if you need another country or your own proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "AU"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "AU"
+            }
+        }
+    },
+    "required": []
+}

@@ -1,0 +1,252 @@
+{
+    "title": "Amazon Sellers Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableKeywordSearch": {
+            "title": "Keyword search",
+            "type": "boolean",
+            "description": "Discover sellers from marketplace search results for your keywords.",
+            "sectionCaption": "🔤 Keyword search",
+            "sectionDescription": "Sellers are discovered from search results for each keyword, then enriched into leads. Enabled by default.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "keywords": {
+            "title": "Keywords",
+            "type": "string",
+            "description": "One or more search keywords, comma or newline separated. Example: \"wireless earbuds, yoga mat\".",
+            "editor": "textarea",
+            "default": "",
+            "prefill": "wireless earbuds"
+        },
+        "maxSellersPerKeyword": {
+            "title": "Max sellers (all keywords combined)",
+            "type": "integer",
+            "description": "Maximum number of unique sellers to export from keyword search in this run.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+
+        "enableCategoryRankings": {
+            "title": "Category rankings",
+            "type": "boolean",
+            "description": "Discover sellers from a category's best sellers, new releases, or movers & shakers list.",
+            "sectionCaption": "🏆 Category rankings",
+            "sectionDescription": "Sellers are discovered from the chosen ranking list. Off by default — turn on and fill in the fields below.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "rankListType": {
+            "title": "Ranking list",
+            "type": "string",
+            "description": "Which ranking list to use.",
+            "editor": "select",
+            "default": "bestsellers",
+            "enum": ["bestsellers", "new-releases", "movers-shakers"],
+            "enumTitles": ["Best sellers", "New releases", "Movers & shakers (trending)"]
+        },
+        "category": {
+            "title": "Category",
+            "type": "string",
+            "description": "Category path (e.g. \"fashion\", \"sports-and-outdoors\") or a numeric node id.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "maxSellersPerCategory": {
+            "title": "Max sellers",
+            "type": "integer",
+            "description": "Maximum number of unique sellers to export from this ranking list.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+
+        "enableListingUrls": {
+            "title": "Listing URLs",
+            "type": "boolean",
+            "description": "Collect sellers directly from listing URLs you paste (any ranking or search listing).",
+            "sectionCaption": "🔗 Listing URLs",
+            "sectionDescription": "Paste any listing URL and sellers are discovered from it. Off by default — turn on and fill in the fields below.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "categoryUrls": {
+            "title": "Listing URLs",
+            "type": "array",
+            "description": "Full listing URLs to collect sellers from directly. The first URL is used per run.",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxSellersPerListing": {
+            "title": "Max sellers",
+            "type": "integer",
+            "description": "Maximum number of unique sellers to export from the listing URL.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+
+        "enableSellerList": {
+            "title": "Seller list",
+            "type": "boolean",
+            "description": "Enrich sellers you already know — no discovery, direct enrichment with business details and contacts.",
+            "sectionCaption": "🏪 Seller list",
+            "sectionDescription": "Provide seller profile URLs or seller IDs; each one is enriched directly. Off by default — turn on and fill in the fields below.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "sellerUrls": {
+            "title": "Seller profile URLs",
+            "type": "array",
+            "description": "Seller profile URLs to enrich. Seller IDs from URLs and the ID list below are merged.",
+            "editor": "stringList",
+            "default": []
+        },
+        "sellerIds": {
+            "title": "Seller IDs",
+            "type": "array",
+            "description": "Seller IDs to enrich directly.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "enableProductLinks": {
+            "title": "Product links",
+            "type": "boolean",
+            "description": "Find every seller offering specific products — ideal for brand protection and competitor monitoring.",
+            "sectionCaption": "📦 Product links",
+            "sectionDescription": "Paste product page URLs or ASINs; all sellers offering them are collected. Off by default — turn on and fill in the fields below.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "productUrls": {
+            "title": "Product URLs / ASINs",
+            "type": "array",
+            "description": "Product page URLs or ASINs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxOffersPerProduct": {
+            "title": "Max sellers per product",
+            "type": "integer",
+            "description": "Maximum sellers collected per product.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 50
+        },
+
+        "country": {
+            "title": "Marketplace",
+            "type": "string",
+            "description": "Amazon marketplace country code (US, GB, DE, FR, IT, ES, CA, AU, IN, JP, MX, ...).",
+            "sectionCaption": "⚙️ Collection & limits",
+            "sectionDescription": "Shared settings. Each enabled source above has its own max-sellers cap; lead details are configured in their own section below.",
+            "editor": "select",
+            "default": "US",
+            "prefill": "US",
+            "enum": ["US", "GB", "DE", "FR", "IT", "ES", "CA", "AU", "IN", "JP", "MX", "AE", "NL", "SE", "PL", "BE", "SG", "BR", "TR", "SA", "EG", "ZA", "IE", "CN"],
+            "enumTitles": ["United States", "United Kingdom", "Germany", "France", "Italy", "Spain", "Canada", "Australia", "India", "Japan", "Mexico", "UAE", "Netherlands", "Sweden", "Poland", "Belgium", "Singapore", "Brazil", "Turkey", "Saudi Arabia", "Egypt", "South Africa", "Ireland", "China"]
+        },
+        "maxDepth": {
+            "title": "Max depth per keyword/category",
+            "type": "integer",
+            "description": "How deep to go into each keyword or category listing (safety cap for very large runs).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "concurrency": {
+            "title": "Parallel tasks",
+            "type": "integer",
+            "description": "How many sellers/products are processed in parallel. Higher is faster; 8 is a good default.",
+            "editor": "number",
+            "default": 8,
+            "prefill": 8,
+            "minimum": 1,
+            "maximum": 16
+        },
+        "retries": {
+            "title": "Retries",
+            "type": "integer",
+            "description": "How often each step is retried when the marketplace refuses or times out.",
+            "editor": "number",
+            "default": 4,
+            "prefill": 4,
+            "minimum": 1,
+            "maximum": 10
+        },
+
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Adds business name, address, phone, emails, feedback stats, and catalog size on every seller row. Every seller is exported even when no lead details are found — runtime stays predictable. Adds a little extra time per seller.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Lead enrichment on every exported seller. Nothing is filtered out — you always get the full seller list.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "includeEmailsFromWebsites": {
+            "title": "Find emails on seller websites",
+            "type": "boolean",
+            "description": "When the seller profile has no email, check the seller's own website for contact emails. Adds a little extra time per seller. Only used when Enable lead details is on.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every seller is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new seller is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "🔔 Webhook",
+            "sectionDescription": "Push each seller to your own URL the moment it is collected.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full seller object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

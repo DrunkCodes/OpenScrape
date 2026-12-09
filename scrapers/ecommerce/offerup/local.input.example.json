@@ -1,0 +1,10 @@
+{
+    "enableListingSearch": true,
+    "searchKeywords": ["carhartt detroit jacket", "vintage 90s levis 501"],
+    "searchLocation": "10001",
+    "searchMaxResults": 10,
+    "searchSort": "relevance",
+    "searchRadius": "50",
+    "webhookUrl": "",
+    "webhookFormat": "json"
+}

@@ -1,0 +1,253 @@
+{
+    "title": "Vinted Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Market region",
+            "type": "string",
+            "description": "Vinted market for this run. Affects currency and the recommended proxy country.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the Vinted market for this run.",
+            "editor": "select",
+            "default": "US",
+            "prefill": "US",
+            "enum": ["US", "UK", "IE", "FR", "DE", "ES", "IT", "NL", "BE", "AT", "PT", "PL", "LT", "SE", "CZ", "HU", "SK", "RO", "DK", "FI", "GR"],
+            "enumTitles": ["United States (USD)", "United Kingdom (GBP)", "Ireland (EUR)", "France (EUR)", "Germany (EUR)", "Spain (EUR)", "Italy (EUR)", "Netherlands (EUR)", "Belgium (EUR)", "Austria (EUR)", "Portugal (EUR)", "Poland (PLN)", "Lithuania (EUR)", "Sweden (SEK)", "Czechia (CZK)", "Hungary (HUF)", "Slovakia (EUR)", "Romania (RON)", "Denmark (DKK)", "Finland (EUR)", "Greece (EUR)"]
+        },
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search across Vinted — thrift brands, streetwear, and vintage finds. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live listings by keyword, brand, condition, and price. Great for sourcing vintage tees, designer denim, gorpcore, Y2K, and single-stitch finds.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms, e.g. \"carhartt detroit jacket\", \"vintage 90s levis 501\", \"patagonia fleece\", \"single stitch band tee\". Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"],
+            "prefill": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results. \"Just listed\" is ideal for deal alerts on fresh inventory.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "newest", "price_low_to_high", "price_high_to_low"],
+            "enumTitles": ["Relevance", "Just listed (newest first)", "Price: Low to High", "Price: High to Low"]
+        },
+        "searchBrand": {
+            "title": "Brand filter (optional)",
+            "type": "string",
+            "description": "Limit results to a brand, e.g. Carhartt, Levi's, Patagonia, The North Face, Stüssy, Ralph Lauren.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchCondition": {
+            "title": "Condition filter",
+            "type": "string",
+            "description": "Filter by item condition.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "new_with_tags", "new_without_tags", "very_good", "good", "satisfactory"],
+            "enumTitles": ["Any", "New with tags", "New without tags", "Very good", "Good", "Satisfactory"]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum listing price in the selected market currency.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum listing price — pair with \"Just listed\" sort to catch underpriced steals fast.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType listing_search, detailsFetched=true) but is enriched with description, fabric/material, colour, full image gallery, and seller context. Adds a little extra time per listing. When off, you get fast search cards with price, title, brand, size, favourites, and condition. Every discovered item is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific Vinted listings by URL or listing ID.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, fabric/material, colour, image gallery, condition, and seller context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs (optional)",
+            "type": "array",
+            "description": "Vinted listing IDs, e.g. 10114456571.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs (optional)",
+            "type": "array",
+            "description": "Full Vinted listing URLs (https://www.vinted.com/items/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableClosetListings": {
+            "title": "Wardrobe Listings",
+            "type": "boolean",
+            "description": "Collect the full active inventory of any reseller or thrift wardrobe — track competitor stock and repricing moves.",
+            "sectionCaption": "👚 Wardrobe Listings",
+            "sectionDescription": "Full active wardrobe inventory for the sellers listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerUsernames": {
+            "title": "Seller member IDs / URLs",
+            "type": "array",
+            "description": "Vinted member URLs (https://www.vinted.com/member/12345-username) or numeric member IDs. Shared by Wardrobe Listings, Seller Profile, and Sold Comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.vinted.com/member/3186166439-abbier399"]
+        },
+        "sellerMaxListings": {
+            "title": "Max wardrobe listings per seller",
+            "type": "integer",
+            "description": "Maximum active listings to collect per wardrobe (1–1000).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract reseller stats: followers, rating and reviews, wardrobe size, verification signals, and location.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same seller list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldHistory": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Completed-listing comps for pricing decisions. Vinted hides sold items from public wardrobes, so this works from sold listing URLs or IDs you provide and reports final status and last price.",
+            "sectionCaption": "🧾 Sold Item Comps / History",
+            "sectionDescription": "Comp checks for the sold listings you list below — the data behind pricing decisions.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldItemUrls": {
+            "title": "Sold listing URLs (optional)",
+            "type": "array",
+            "description": "Sold or completed Vinted listing URLs to check for comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "soldItemIds": {
+            "title": "Sold listing IDs (optional)",
+            "type": "array",
+            "description": "Sold or completed Vinted listing IDs to check for comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "soldMaxItems": {
+            "title": "Max sold comps",
+            "type": "integer",
+            "description": "Maximum sold listings to check per run (1–1000).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 1000,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Vinted URL — search results, member wardrobe, category page, brand feed, or single listing.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured catalog intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Vinted URLs",
+            "type": "array",
+            "description": "Any Vinted search, member, category, brand, or listing URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.vinted.com/catalog?search_text=vintage%20carhartt"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time deal alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match the country to the Market region above (US by default).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

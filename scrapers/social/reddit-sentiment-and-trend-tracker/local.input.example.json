@@ -1,0 +1,24 @@
+{
+    "termGroups": [
+        "Nvidia: NVDA, $NVDA",
+        "Bitcoin: BTC, $BTC",
+        "Tesla: TSLA, $TSLA"
+    ],
+    "mode": "both",
+    "subreddits": ["stocks", "wallstreetbets"],
+    "stream": "both",
+    "interval": "day",
+    "lexiconPreset": "finance",
+    "searchSort": "relevance",
+    "searchTime": "week",
+    "resultsPerTerm": 50,
+    "lookback": 500,
+    "minScore": 0,
+    "includeNsfw": false,
+    "topN": 5,
+    "emitMentions": true,
+    "emitAggregates": true,
+    "maxItems": 100,
+    "useProxy": false,
+    "outputFile": "output/local_results.json"
+}

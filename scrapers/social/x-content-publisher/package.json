@@ -1,0 +1,28 @@
+{
+  "name": "x-content-publisher",
+  "version": "1.0.0",
+  "description": "Apify Actor for publishing and managing content on X (Twitter): posts, replies, quotes, engagement, profile, lists, and communities.",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "npm run start:dev",
+    "start:dev": "node ./node_modules/tsx/dist/cli.mjs src/main.ts",
+    "start:local": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts",
+    "start:prod": "node dist/main.js",
+    "build": "node ./node_modules/typescript/lib/tsc.js",
+    "test:stub": "node ./node_modules/tsx/dist/cli.mjs src/stubSmoke.ts"
+  },
+  "dependencies": {
+    "apify": "^3.3.2",
+    "axios": "^1.8.4"
+  },
+  "devDependencies": {
+    "@apify/tsconfig": "^0.1.1",
+    "@types/node": "^22.13.4",
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "author": "",
+  "license": "MIT"
+}

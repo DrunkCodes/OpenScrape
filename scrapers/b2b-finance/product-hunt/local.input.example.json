@@ -1,0 +1,19 @@
+{
+    "enableTopLaunches": true,
+    "topLaunchesMaxResults": 3,
+    "enableSearch": false,
+    "searchKeywords": [],
+    "searchMaxResults": 10,
+    "enableCategoryBrowse": false,
+    "categories": [],
+    "categoryMaxResults": 10,
+    "enableProductUrls": false,
+    "productUrls": [],
+    "enableProductDetails": true,
+    "enableLeadDetails": true,
+    "webhookUrl": "",
+    "webhookFormat": "json",
+
+    "useProxy": true,
+    "outputFile": "output/local_results.json"
+}

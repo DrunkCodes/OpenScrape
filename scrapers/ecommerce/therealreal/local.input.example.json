@@ -1,0 +1,8 @@
+{
+    "enableListingSearch": true,
+    "searchKeywords": ["gucci marmont"],
+    "searchMaxResults": 10,
+    "searchFetchFullDetails": false,
+    "searchSort": "relevance",
+    "webhookFormat": "json"
+}

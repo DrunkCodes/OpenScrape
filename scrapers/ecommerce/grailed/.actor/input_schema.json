@@ -1,0 +1,278 @@
+{
+    "title": "Grailed Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search for thrift brands, streetwear, and vintage finds (e.g. carhartt detroit jacket, vintage 90s levis 501, patagonia fleece). On by default — prefilled so you can click Start immediately.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Keyword search with brand, size, condition, and price filters.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms (e.g. carhartt detroit jacket, vintage 90s levis 501, patagonia fleece). Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"],
+            "prefill": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200). Default 10 for fast instant demo runs — raise it once you've confirmed the output shape.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchDepartment": {
+            "title": "Department (optional)",
+            "type": "string",
+            "description": "Limit results to a department.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "menswear", "womenswear"],
+            "enumTitles": ["Any", "Menswear", "Womenswear"]
+        },
+        "searchDesigner": {
+            "title": "Brand filter (optional)",
+            "type": "string",
+            "description": "Limit results to a designer/brand name (e.g. Carhartt, Levi's, Patagonia, The North Face, Stussy).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchSize": {
+            "title": "Size filter (optional)",
+            "type": "string",
+            "description": "e.g. M, L, XL, 32, 34.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchCondition": {
+            "title": "Condition filter",
+            "type": "string",
+            "description": "Filter by item condition.",
+            "default": "",
+            "editor": "select",
+            "enum": ["", "new_with_tags", "new_without_tags", "gently_used", "well_worn"],
+            "enumTitles": ["Any", "New with Tags", "New without Tags", "Gently Used", "Well Worn"]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum price in USD.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum price in USD — great for deal alerts (e.g. 60).",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchStrata": {
+            "title": "Market tier (optional)",
+            "type": "string",
+            "description": "Grailed splits its marketplace into tiers — grails (high-end), hype (streetwear), sartorial, basic.",
+            "default": "",
+            "editor": "select",
+            "enum": ["", "grails", "hype", "sartorial", "basic"],
+            "enumTitles": ["Any", "Grails (high-end)", "Hype (streetwear)", "Sartorial", "Basic"]
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "newest", "price-low", "price-high", "heat"],
+            "enumTitles": ["Relevance", "Newest first", "Price: Low to High", "Price: High to Low", "Heat (popularity)"]
+        },
+        "searchSoldOnly": {
+            "title": "Sold listings only",
+            "type": "boolean",
+            "description": "Search completed/sold items instead of live inventory — the core of price-comp research.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result is the SAME row enriched with description, fabric/material tags, style tags, full image gallery, and seller shipping discounts. Still featureType listing_search with detailsFetched=true — never a second row. Adds a little extra time per listing to enrich full product details.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch full product records for specific listing IDs or Grailed listing URLs.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, gallery, measurements, condition, and seller context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingUrls": {
+            "title": "Listing URLs / IDs",
+            "type": "array",
+            "description": "Grailed listing URLs (https://www.grailed.com/listings/…) or bare numeric listing IDs.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableClosetListings": {
+            "title": "Closet Listings",
+            "type": "boolean",
+            "description": "Collect the full active inventory of any reseller/thrift closet to track competitor stock.",
+            "sectionCaption": "👚 Closet Listings",
+            "sectionDescription": "Paginated active listings from seller closets.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerUsernames": {
+            "title": "Seller usernames",
+            "type": "array",
+            "description": "Grailed usernames without @. Shared by Closet Listings, Seller Profile, and Sold Comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["grailed"]
+        },
+        "sellerMaxListings": {
+            "title": "Max listings per closet",
+            "type": "integer",
+            "description": "Maximum active listings to collect per closet (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract reseller stats: love notes, items sold, closet size, verification, bio details, ratings, and activity.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same sellerUsernames list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldComps": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Collect completed and sold listings to calculate real market comps, resale margins, and sell-through rates.",
+            "sectionCaption": "🧾 Sold Item Comps",
+            "sectionDescription": "Sold listings for sellers or keywords — your resale pricing engine.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldMaxItems": {
+            "title": "Max sold items per seller",
+            "type": "integer",
+            "description": "Maximum sold listings to collect per seller (1–200).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "soldKeywords": {
+            "title": "Sold comp keywords (optional)",
+            "type": "array",
+            "description": "Search the sold market directly by keyword (e.g. carhartt j97, stussy 8 ball, stone island sweatshirt) instead of per-seller.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Process any Grailed URL — listing pages, search URLs, closet/seller pages, category pages, or brand feeds.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured data.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Grailed URLs",
+            "type": "array",
+            "description": "Any Grailed listing, search, seller/closet, category, or brand feed URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.grailed.com/listings/1"]
+        },
+        "scrapeMaxPages": {
+            "title": "Max pages per URL",
+            "type": "integer",
+            "description": "How deep to collect for search/closet/brand feed URLs (1–20).",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "includeRaw": {
+            "title": "Include extended data block",
+            "type": "boolean",
+            "description": "Attach an extended structured data block on each record. Larger output — for advanced pipelines only.",
+            "sectionCaption": "⚙️ Options & delivery",
+            "sectionDescription": "Control run size and optional real-time alerts.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match country to the Region above (US / CA / GB / DE / AU).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential proxies deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

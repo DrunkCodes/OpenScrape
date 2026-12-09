@@ -1,0 +1,141 @@
+{
+    "title": "LinkedIn People Search Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "searchMode": {
+            "title": "Search mode",
+            "type": "string",
+            "description": "How to find people: search by keywords and filters, or collect specific profile URLs.",
+            "sectionCaption": "👤 People Search",
+            "sectionDescription": "Find people by keyword with LinkedIn-style filters, or collect profiles from URLs you already have. Up to 1,000 profiles per keyword.",
+            "editor": "select",
+            "enum": ["url", "keyword"],
+            "enumTitles": ["By URL or handle", "By keyword"],
+            "default": "keyword",
+            "prefill": "keyword"
+        },
+        "profileUrls": {
+            "title": "Profile URLs or handles",
+            "type": "array",
+            "description": "LinkedIn profile URLs or handles (e.g. janedoe). Use when search mode is By URL or handle.",
+            "editor": "stringList",
+            "default": ["williamhgates", "https://www.linkedin.com/in/satyanadella"],
+            "prefill": ["williamhgates", "https://www.linkedin.com/in/satyanadella"]
+        },
+        "keywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Who to find — job titles, roles, or skills (e.g. \"software engineer\", \"VP sales\"). One search per keyword.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer"]
+        },
+        "location": {
+            "title": "Location",
+            "type": "string",
+            "description": "Where they are based (e.g. \"San Francisco\", \"London\", \"United States\"). Strongly recommended for keyword search.",
+            "editor": "textfield",
+            "default": "San Francisco Bay Area",
+            "prefill": "San Francisco Bay Area"
+        },
+        "title": {
+            "title": "Title / role",
+            "type": "string",
+            "description": "Narrow results to a specific job title (e.g. \"Software Engineer\", \"Product Manager\").",
+            "editor": "textfield",
+            "default": "Software Engineer",
+            "prefill": "Software Engineer"
+        },
+        "currentCompany": {
+            "title": "Current company",
+            "type": "string",
+            "description": "Find people who currently work at a company (e.g. \"Google\", \"Stripe\").",
+            "editor": "textfield",
+            "default": "Google",
+            "prefill": "Google"
+        },
+        "pastCompany": {
+            "title": "Past company",
+            "type": "string",
+            "description": "Find people who previously worked at a company.",
+            "editor": "textfield",
+            "default": "Amazon",
+            "prefill": "Amazon"
+        },
+        "industry": {
+            "title": "Industry",
+            "type": "string",
+            "description": "Industry filter (e.g. \"Financial Services\", \"Software Development\").",
+            "editor": "textfield",
+            "default": "Software Development",
+            "prefill": "Software Development"
+        },
+        "school": {
+            "title": "School",
+            "type": "string",
+            "description": "School or university filter (e.g. \"Stanford University\", \"MIT\").",
+            "editor": "textfield",
+            "default": "Stanford University",
+            "prefill": "Stanford University"
+        },
+        "profilesPerQuery": {
+            "title": "Profiles per keyword",
+            "type": "integer",
+            "description": "How many profiles to collect per keyword (1–1,000).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "findContacts": {
+            "title": "Find contacts",
+            "type": "boolean",
+            "description": "Look up work emails, personal emails, phone numbers, and social profiles for each person. Adds extra time per profile.",
+            "sectionCaption": "✨ Contacts",
+            "sectionDescription": "Optional contact details for outreach and lead generation.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "maxItems": {
+            "title": "Max total profiles",
+            "type": "integer",
+            "description": "Maximum number of profiles to collect in this run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Control how much data you collect and what appears in your dataset.",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 100000
+        },
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Include the full source payload on each row. Produces larger output files.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "proxyConfiguration": {
+            "title": "Connection settings",
+            "type": "object",
+            "description": "Uses Apify residential proxy by default. Required for reliable LinkedIn access — do not switch to datacenter.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential US proxy is enabled by default for LinkedIn, search, and contact lookup.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

@@ -1,0 +1,179 @@
+{
+    "title": "Google Jobs Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobSearch": {
+            "title": "Google Jobs search",
+            "type": "boolean",
+            "description": "Search Google Jobs by keyword, title, company, and location with filters.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Search Google Jobs like you would in the app: keywords, title, company, location, employment type, workplace type, date posted, and radius. One search per keyword. Up to 500 jobs per keyword.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Main job search keywords — same as the Google Jobs search box. One search per keyword.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer"]
+        },
+        "jobTitle": {
+            "title": "Job title",
+            "type": "string",
+            "description": "Title filter (e.g. \"Software Engineer\"). Combined with keywords for more precise results.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobCompany": {
+            "title": "Company",
+            "type": "string",
+            "description": "Company filter — search jobs at a specific company (e.g. \"Google\", \"Amazon\"). Leave empty for any company.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobLocation": {
+            "title": "Job location",
+            "type": "string",
+            "description": "Location to search jobs in (e.g. \"United States\", \"San Francisco, CA\", \"Remote\").",
+            "editor": "textfield",
+            "default": "United States",
+            "prefill": "United States"
+        },
+        "jobTypes": {
+            "title": "Job types",
+            "type": "array",
+            "description": "Filter jobs by employment type.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["full_time", "part_time", "contract", "internship", "temporary"],
+                "enumTitles": ["Full-time", "Part-time", "Contract", "Internship", "Temporary"]
+            },
+            "default": [],
+            "prefill": []
+        },
+        "jobRemote": {
+            "title": "Workplace type",
+            "type": "array",
+            "description": "Filter jobs by on-site, remote, or hybrid.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["onsite", "remote", "hybrid"],
+                "enumTitles": ["On-site", "Remote", "Hybrid"]
+            },
+            "default": ["onsite", "remote", "hybrid"],
+            "prefill": ["onsite", "remote", "hybrid"]
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return jobs posted within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per keyword",
+            "type": "integer",
+            "description": "Maximum jobs to return per keyword (1–500).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 500
+        },
+        "radiusKm": {
+            "title": "Search radius (km)",
+            "type": "integer",
+            "description": "Radius around the location for job search. Set to 0 to search the full location without a radius limit.",
+            "editor": "number",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "maximum": 200
+        },
+        "enableGoogleCareers": {
+            "title": "Google Careers",
+            "type": "boolean",
+            "description": "Also collect open positions from Google Careers using the same keywords and location.",
+            "sectionCaption": "🏢 Google Careers",
+            "sectionDescription": "Gather roles posted on Google Careers in addition to Google Jobs search results.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "includeRaw": {
+            "title": "Include extended data",
+            "type": "boolean",
+            "description": "Attach extended record data under the raw field. Larger output.",
+            "sectionCaption": "⚙️ Output",
+            "sectionDescription": "Results stream to your Apify dataset in real time. Employer apply links are collected automatically. Optional webhook pushes each record to your endpoint as it is collected.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an additional real-time push. When set, each new record is also POSTed to this URL (CRM, Slack, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "country": {
+            "title": "Country",
+            "type": "string",
+            "description": "Target country market (e.g. us, uk, ca, au, de, fr).",
+            "editor": "textfield",
+            "default": "us",
+            "prefill": "us"
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Maximum total job records across all enabled modes.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 1000,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential US proxy recommended for best results and consistent throughput.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy recommended for reliable, high-volume runs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

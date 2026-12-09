@@ -1,0 +1,401 @@
+{
+    "title": "eBay Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Marketplace country",
+            "type": "string",
+            "description": "eBay marketplace to scrape. Drives domain, currency, and language headers.",
+            "sectionCaption": "🌍 Marketplace",
+            "sectionDescription": "Select the eBay store for all enabled features.",
+            "editor": "select",
+            "default": "US",
+            "enum": ["US", "UK", "DE", "FR", "IT", "ES", "AU", "CA", "AT", "CH", "IE", "NL", "BE", "PL", "SG", "MY", "PH", "HK", "MX", "BR"],
+            "enumTitles": ["United States", "United Kingdom", "Germany", "France", "Italy", "Spain", "Australia", "Canada", "Austria", "Switzerland", "Ireland", "Netherlands", "Belgium", "Poland", "Singapore", "Malaysia", "Philippines", "Hong Kong", "Mexico", "Brazil"]
+        },
+        "enableProductSearch": {
+            "title": "Product Search",
+            "type": "boolean",
+            "description": "Search eBay by keyword and return matching listings from search results.",
+            "sectionCaption": "🔍 Product Search",
+            "sectionDescription": "Search eBay by keyword. Enabled by default.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more keywords to search (1–20). Required when Product Search is enabled.",
+            "editor": "stringList",
+            "default": ["wireless mouse"],
+            "prefill": ["wireless mouse"]
+        },
+        "searchMaxResultsPerKeyword": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return per keyword (1–100).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "searchPage": {
+            "title": "Start page",
+            "type": "integer",
+            "description": "First search results page to scrape (1-based).",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "searchMaxPages": {
+            "title": "Max pages per keyword",
+            "type": "integer",
+            "description": "Number of search result pages to crawl per keyword.",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 10,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to sort search results on eBay.",
+            "default": "best-match",
+            "editor": "select",
+            "enum": ["best-match", "price-asc", "price-desc", "ending-soonest", "newly-listed", "distance"],
+            "enumTitles": ["Best Match", "Price + Shipping: Lowest First", "Price + Shipping: Highest First", "Ending Soonest", "Newly Listed", "Distance: Nearest First"]
+        },
+        "searchCategoryId": {
+            "title": "Category ID (optional)",
+            "type": "string",
+            "description": "Restrict search to an eBay category using its numeric category ID.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchCondition": {
+            "title": "Item condition",
+            "type": "string",
+            "description": "Filter search results by item condition.",
+            "default": "all",
+            "editor": "select",
+            "enum": ["all", "new", "used", "not-specified", "for-parts"],
+            "enumTitles": ["All conditions", "New", "Used", "Not specified", "For parts or not working"]
+        },
+        "searchBuyingFormat": {
+            "title": "Buying format",
+            "type": "string",
+            "description": "Filter by listing format.",
+            "default": "all",
+            "editor": "select",
+            "enum": ["all", "auction", "buy-it-now", "best-offer", "classified"],
+            "enumTitles": ["All formats", "Auction", "Buy It Now", "Accepts Best Offer", "Classified ads"]
+        },
+        "searchShowOnly": {
+            "title": "Show only",
+            "type": "array",
+            "description": "Additional eBay search filters. Allowed values per entry: free-shipping, returns-accepted, authorized-seller, deals, completed, sold.",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableProductDetails": {
+            "title": "Product Details",
+            "type": "boolean",
+            "description": "Fetch full listing page data for specific item IDs or URLs.",
+            "sectionCaption": "📦 Product Details",
+            "sectionDescription": "Scrape detailed listing information from item detail pages.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "itemIds": {
+            "title": "Item IDs",
+            "type": "array",
+            "description": "Numeric eBay item IDs to scrape (e.g. 123456789012).",
+            "editor": "stringList",
+            "default": []
+        },
+        "productUrls": {
+            "title": "Listing URLs",
+            "type": "array",
+            "description": "Alternative to item IDs — paste full eBay listing URLs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeDescription": {
+            "title": "Include description",
+            "type": "boolean",
+            "description": "Include listing description text in output.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includeImages": {
+            "title": "Include images",
+            "type": "boolean",
+            "description": "Include listing image URLs in output.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "enableSellerFeedback": {
+            "title": "Seller Feedback",
+            "type": "boolean",
+            "description": "Scrape seller feedback ratings and recent comments for given usernames.",
+            "sectionCaption": "⭐ Seller Feedback",
+            "sectionDescription": "Collect seller reputation data and feedback comments.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "sellerUsernames": {
+            "title": "Seller usernames",
+            "type": "array",
+            "description": "eBay seller usernames for Seller Feedback and/or Seller Profile features.",
+            "editor": "stringList",
+            "default": []
+        },
+        "feedbackMaxPerSeller": {
+            "title": "Max feedback entries per seller",
+            "type": "integer",
+            "description": "Maximum feedback comments to collect per seller (1–100).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "feedbackPeriod": {
+            "title": "Feedback period",
+            "type": "string",
+            "description": "Time window for feedback entries.",
+            "default": "all",
+            "editor": "select",
+            "enum": ["all", "1-month", "6-months", "12-months"],
+            "enumTitles": ["All time", "Past month", "Past 6 months", "Past 12 months"]
+        },
+        "feedbackPage": {
+            "title": "Feedback start page",
+            "type": "integer",
+            "description": "First feedback page to scrape (1-based).",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "feedbackMaxPages": {
+            "title": "Max feedback pages per seller",
+            "type": "integer",
+            "description": "Number of feedback pages to crawl per seller.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "feedbackProductId": {
+            "title": "Filter by item ID (optional)",
+            "type": "string",
+            "description": "Only collect feedback related to this eBay item ID.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "feedbackFilterRating": {
+            "title": "Feedback rating filter",
+            "type": "string",
+            "description": "Filter feedback by rating type.",
+            "default": "all",
+            "editor": "select",
+            "enum": ["all", "positive", "neutral", "negative"],
+            "enumTitles": ["All ratings", "Positive", "Neutral", "Negative"]
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Scrape seller store pages: feedback score, member since, location, store info, and optional active listings.",
+            "sectionCaption": "🏪 Seller Profile",
+            "sectionDescription": "Seller store profile and optional product grid from the seller's shop.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "includeSellerProducts": {
+            "title": "Include seller products",
+            "type": "boolean",
+            "description": "When Seller Profile is enabled, also scrape the seller's active listings as seller_products rows.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "sellerProductsMaxResults": {
+            "title": "Max seller products",
+            "type": "integer",
+            "description": "Maximum active listing rows to return per seller when includeSellerProducts is true (1–100).",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "enableCatalogProduct": {
+            "title": "Catalog Product Details",
+            "type": "boolean",
+            "description": "Scrape eBay catalog/ePID product pages: specs, aggregate ratings, price range, and listing count.",
+            "sectionCaption": "📊 Catalog Product",
+            "sectionDescription": "eBay product catalog pages (/p/{epid}) with ratings and specifications.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "catalogEpids": {
+            "title": "Catalog ePIDs",
+            "type": "array",
+            "description": "Numeric eBay product catalog IDs (ePID) to scrape, e.g. 123456789.",
+            "editor": "stringList",
+            "default": []
+        },
+        "catalogUrls": {
+            "title": "Catalog URLs",
+            "type": "array",
+            "description": "Full eBay catalog page URLs (alternative to catalogEpids).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Scrape arbitrary eBay URLs with auto page-type detection.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Pass any eBay URL and auto-detect what to extract.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "eBay URLs",
+            "type": "array",
+            "description": "eBay URLs to scrape.",
+            "editor": "stringList",
+            "default": []
+        },
+        "scrapeExtractType": {
+            "title": "Extract type",
+            "type": "string",
+            "description": "Force a page type instead of auto-detection.",
+            "default": "auto",
+            "editor": "select",
+            "enum": ["auto", "listing", "search", "deals", "category", "seller", "feedback"],
+            "enumTitles": ["Auto-detect", "Listing", "Search", "Deals", "Category", "Seller page", "Seller feedback"]
+        },
+        "scrapeMaxPages": {
+            "title": "Max pages per URL",
+            "type": "integer",
+            "description": "Pages to crawl for paginated list/feedback URLs.",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 10,
+            "editor": "number"
+        },
+        "enableCategoryBrowse": {
+            "title": "Category Browse",
+            "type": "boolean",
+            "description": "Browse eBay category pages and collect listings.",
+            "sectionCaption": "📂 Category Browse",
+            "sectionDescription": "Scrape listings from eBay category browse pages.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "categoryIds": {
+            "title": "Category IDs",
+            "type": "array",
+            "description": "Numeric eBay category IDs to browse.",
+            "editor": "stringList",
+            "default": []
+        },
+        "categoryUrls": {
+            "title": "Category URLs",
+            "type": "array",
+            "description": "Full eBay category page URLs (alternative to category IDs).",
+            "editor": "stringList",
+            "default": []
+        },
+        "categoryMaxProducts": {
+            "title": "Max products per category",
+            "type": "integer",
+            "description": "Maximum listings to return per category (1–100).",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "categoryQuery": {
+            "title": "Category search query (optional)",
+            "type": "string",
+            "description": "Optional keyword to narrow listings within the category.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "categoryPage": {
+            "title": "Category start page",
+            "type": "integer",
+            "description": "First category results page (1-based).",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "categoryMaxPages": {
+            "title": "Max pages per category",
+            "type": "integer",
+            "description": "Number of result pages to crawl per category.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 10,
+            "editor": "number"
+        },
+        "enableDeals": {
+            "title": "Deals",
+            "type": "boolean",
+            "description": "Scrape eBay Deals hub pages.",
+            "sectionCaption": "🏷️ Deals",
+            "sectionDescription": "Collect current deals and discounts.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "dealsMaxProducts": {
+            "title": "Max deals",
+            "type": "integer",
+            "description": "Maximum number of deals to return (1–100).",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "dealsCategoryId": {
+            "title": "Deals category ID (optional)",
+            "type": "string",
+            "description": "Filter deals by eBay category ID.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "dealsMinDiscountPercent": {
+            "title": "Minimum discount (%)",
+            "type": "number",
+            "description": "Only include deals with at least this discount percentage.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "dealsOffset": {
+            "title": "Deals offset",
+            "type": "integer",
+            "description": "Starting offset for paginated deals pages.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Use Apify Proxy with US Residential for best results on eBay. Leave the default unless you know you need something else.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy helps avoid Akamai blocks on eBay.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

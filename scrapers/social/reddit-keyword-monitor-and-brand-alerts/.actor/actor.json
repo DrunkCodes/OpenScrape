@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "reddit-keyword-monitor",
+    "title": "Reddit Keyword Monitor & Brand Alerts",
+    "description": "Schedule-friendly Reddit keyword and brand monitoring. Streams only new post and comment matches with incremental dedupe, webhook/Slack alerts, and rich structured output.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 900
+    }
+}

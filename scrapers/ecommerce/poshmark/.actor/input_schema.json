@@ -1,0 +1,252 @@
+{
+    "title": "Poshmark Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Market region",
+            "type": "string",
+            "description": "Poshmark marketplace region. Affects currency and the recommended proxy country.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the Poshmark market for this run.",
+            "editor": "select",
+            "default": "US",
+            "prefill": "US",
+            "enum": ["US", "CA", "UK", "AU"],
+            "enumTitles": ["United States (USD)", "Canada (CAD)", "United Kingdom (GBP)", "Australia (AUD)"]
+        },
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search across Poshmark — thrift brands, streetwear, and vintage finds. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live listings by keyword, brand, size, condition, and price. Great for sourcing vintage tees, designer denim, gorpcore, and Y2K.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms, e.g. \"carhartt detroit jacket\", \"vintage 90s levis 501\", \"patagonia fleece\", \"single stitch band tee\". Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"],
+            "prefill": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200). Default 10 — perfect for instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results. \"Just listed\" is ideal for deal alerts on fresh inventory.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "newest", "price_low_to_high", "price_high_to_low"],
+            "enumTitles": ["Relevance", "Just listed (newest first)", "Price: Low to High", "Price: High to Low"]
+        },
+        "searchBrand": {
+            "title": "Brand filter (optional)",
+            "type": "string",
+            "description": "Limit results to a brand, e.g. Carhartt, Levi's, Patagonia, The North Face, Lululemon.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchSize": {
+            "title": "Size filter (optional)",
+            "type": "string",
+            "description": "e.g. M, L, XL, 32x32, 9.5.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchCondition": {
+            "title": "Condition filter",
+            "type": "string",
+            "description": "Filter by item condition.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "nwt", "nwot", "g", "e", "p"],
+            "enumTitles": ["Any", "New With Tags", "New Without Tags", "Good", "Excellent", "Poor"]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum listing price in the selected region currency.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum listing price — pair with \"Just listed\" sort to catch underpriced steals fast.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchOnSale": {
+            "title": "Discounted / on-sale only",
+            "type": "boolean",
+            "description": "Prefer listings that show a markdown vs. the original retail price when available.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType listing_search, detailsFetched=true) but is enriched with description, fabric/material, style tags, full image gallery, and seller shipping discounts. Adds a little extra time per listing. When off, you get fast search cards with price, title, brand, size, likes, and condition. Every discovered item is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific Poshmark listings by URL or listing ID.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, fabric/material tags, style tags, image gallery, shipping, condition, likes, and seller context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs (optional)",
+            "type": "array",
+            "description": "Poshmark listing IDs, e.g. 660e1a1b2c3d4e5f6a7b8c9d.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs (optional)",
+            "type": "array",
+            "description": "Full Poshmark listing URLs (https://poshmark.com/listing/...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableClosetListings": {
+            "title": "Closet Listings",
+            "type": "boolean",
+            "description": "Collect the full active inventory of any reseller or thrift closet — track competitor stock and repricing moves.",
+            "sectionCaption": "👚 Closet Listings",
+            "sectionDescription": "Paginated closet inventory for the sellers listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerUsernames": {
+            "title": "Seller usernames",
+            "type": "array",
+            "description": "Poshmark closet usernames (without @). Shared by Closet Listings, Seller Profile, and Sold Comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["poshmark"]
+        },
+        "sellerMaxListings": {
+            "title": "Max closet listings per seller",
+            "type": "integer",
+            "description": "Maximum active listings to collect per closet (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract reseller stats: love notes, items sold, closet size, follower count, verification, bio details, and location.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same sellerUsernames list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldHistory": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Collect completed and sold listings for real market comps, resale margins, and sell-through analysis.",
+            "sectionCaption": "🧾 Sold Item Comps / History",
+            "sectionDescription": "Historical sold items for the sellers listed above — the data behind pricing decisions.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldMaxItems": {
+            "title": "Max sold items per seller",
+            "type": "integer",
+            "description": "Maximum sold listings to collect per seller (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Poshmark URL — search results, closet, category page, brand feed, or single listing.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured catalog intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Poshmark URLs",
+            "type": "array",
+            "description": "Any Poshmark search, closet, category, brand, or listing URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://poshmark.com/search?query=vintage%20carhartt&type=listings"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time deal alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match the country to the Market region above (US by default).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

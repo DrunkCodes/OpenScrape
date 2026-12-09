@@ -1,0 +1,169 @@
+{
+    "title": "Zillow Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Search",
+            "type": "boolean",
+            "description": "Find properties across one or more locations (city, state, or ZIP). Enabled by default.",
+            "sectionCaption": "🔎 Search locations & criteria",
+            "sectionDescription": "Add one or more locations and optional criteria. Each location returns up to the per-location max below. Rows stream into the dataset as they are collected.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchLocations": {
+            "title": "Locations",
+            "type": "array",
+            "description": "Locations to collect properties from, e.g. \"Austin, TX\", \"Beverly Hills, CA\", \"90210\". One row per location.",
+            "editor": "stringList",
+            "prefill": ["Austin, TX"],
+            "default": []
+        },
+        "searchStatus": {
+            "title": "Listing status",
+            "type": "string",
+            "description": "Which listings to collect for each location.",
+            "editor": "select",
+            "default": "for_sale",
+            "prefill": "for_sale",
+            "enum": ["for_sale", "for_rent", "sold", "pending", "all"],
+            "enumTitles": ["For sale", "For rent", "Sold", "Pending", "All"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per location",
+            "type": "integer",
+            "description": "How many properties to collect for each location. Potential total = this value × number of locations, bounded by Max total items below.",
+            "editor": "number",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 500
+        },
+        "searchMinPrice": {
+            "title": "Minimum price",
+            "type": "integer",
+            "description": "Only keep properties priced at or above this value. Leave empty for no minimum.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "searchMaxPrice": {
+            "title": "Maximum price",
+            "type": "integer",
+            "description": "Only keep properties priced at or below this value. Leave empty for no maximum.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "searchMinBeds": {
+            "title": "Minimum bedrooms",
+            "type": "integer",
+            "description": "Only keep properties with at least this many bedrooms. Leave empty for no minimum.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "searchMaxBeds": {
+            "title": "Maximum bedrooms",
+            "type": "integer",
+            "description": "Only keep properties with at most this many bedrooms. Leave empty for no maximum.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "searchMinBaths": {
+            "title": "Minimum bathrooms",
+            "type": "integer",
+            "description": "Only keep properties with at least this many bathrooms. Leave empty for no minimum.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "enablePropertyDetails": {
+            "title": "Full property details",
+            "type": "boolean",
+            "description": "Enrich every property with full details: description, taxes, HOA, schools, days on market, features, history, and listing agent. Adds a little extra time per business. On by default.",
+            "sectionCaption": "🏠 Property details & lead details",
+            "sectionDescription": "Control how much detail each property row carries. Lead details are ADDED when available — every property is exported either way, so timing and pricing stay predictable.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Add lead contact details to each property — agent name, phone, email, website, and social profiles when available. Every property is still exported even when no lead details are found (nothing is dropped). Adds a little extra time per business. On by default.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "propertyUrls": {
+            "title": "Property URLs (optional)",
+            "type": "array",
+            "description": "Collect full details for specific property listing URLs. Can be combined with a location search, used on its own, or left empty.",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableAgentDetails": {
+            "title": "Agent profiles",
+            "type": "boolean",
+            "description": "Collect full agent/realtor profiles from the profile URLs below: contact info, brokerage, license, service areas, social profiles, and recent activity.",
+            "sectionCaption": "🕵️ Agent profiles",
+            "sectionDescription": "Paste agent profile URLs to collect complete agent records as separate rows — useful for building real-estate contact lists.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "agentUrls": {
+            "title": "Agent profile URLs",
+            "type": "array",
+            "description": "Agent/realtor profile URLs to collect (only used when Agent profiles is enabled).",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total rows exported in this run, across all features. NOTE: On the Apify free plan this is capped to a small sample (2 results) per run — upgrade to a paid Apify plan to get full, unlimited data. See the README for current free-tier limits.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Global limits and real-time delivery. Results are saved to the dataset as they arrive, and optionally delivered to your webhook at the same time.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1,
+            "maximum": 50000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also delivered to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection. Change here only if you need a different country or custom proxy URLs.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

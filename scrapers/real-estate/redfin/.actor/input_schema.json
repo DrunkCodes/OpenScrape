@@ -1,0 +1,145 @@
+{
+    "title": "Redfin Real-Time Data Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "searchLocations": {
+            "title": "Metros to collect",
+            "type": "array",
+            "description": "One row per US metro. Supported metros: Austin TX, Albuquerque NM, Atlanta GA, Baltimore MD, Boise ID, Boston MA, Buffalo NY, Charleston SC, Charlotte NC, Chicago IL, Cincinnati OH, Cleveland OH, Colorado Springs CO, Columbus OH, Dallas TX, Denver CO, Des Moines IA, Detroit MI, Fresno CA, Fort Worth TX, Greenville SC, Hartford CT, Honolulu HI, Houston TX, Indianapolis IN, Jacksonville FL, Kansas City MO, Las Vegas NV, Louisville KY, Los Angeles CA, Memphis TN, Miami FL, Milwaukee WI, Minneapolis MN, Nashville TN, New Orleans LA, New York NY, Oklahoma City OK, Omaha NE, Orlando FL, Philadelphia PA, Phoenix AZ, Pittsburgh PA, Portland OR, Providence RI, Raleigh NC, Richmond VA, Riverside CA, Sacramento CA, Salt Lake City UT, San Antonio TX, San Diego CA, San Francisco CA, San Jose CA, Seattle WA, St. Louis MO, Tampa FL, Tucson AZ, Virginia Beach VA, Washington DC. Write them as \"City, ST\" (e.g. \"Miami, FL\"). Every listing found is exported to your dataset as it is collected.",
+            "editor": "stringList",
+            "prefill": ["Austin, TX"],
+            "default": ["Austin, TX"]
+        },
+        "maxResultsPerSearch": {
+            "title": "Max results per metro",
+            "type": "integer",
+            "description": "How many listings to collect for each metro in the list above. The Actor keeps collecting for a metro until it reaches this number or runs out of matches — whichever comes first. NOTE: on the Apify free plan each metro is capped to a small free sample; paid plans get the full value. See the README for current free-tier limits.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500
+        },
+        "statusFilter": {
+            "title": "Listing status",
+            "type": "array",
+            "description": "Keep only listings with these statuses. Leave empty (default) to keep every status. Values: active, coming_soon, pending.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["active", "coming_soon", "pending"],
+                "enumTitles": ["Active", "Coming soon", "Pending"]
+            },
+            "default": []
+        },
+        "propertyTypes": {
+            "title": "Property types",
+            "type": "array",
+            "description": "Keep only these property types. Leave empty (default) to keep every residential and land type.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["house", "condo", "townhouse", "multi_family", "land", "other"],
+                "enumTitles": ["House", "Condo", "Townhouse", "Multi-family", "Land", "Other"]
+            },
+            "default": []
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Attach the listing agent's contact details to every listing: agent name, direct phone, office phone, email address, agent profile link, agency/brokerage name, website, and social profiles. Every listing is exported whether or not lead details are found — results are never filtered by lead completeness, so your cost per result and runtime stay predictable. Adds a little extra time per property.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "minPrice": {
+            "title": "Minimum price (USD)",
+            "type": "integer",
+            "description": "Leave empty for no lower bound. Listings without a published price are dropped when this is set.",
+            "sectionCaption": "🎯 Refine your search",
+            "sectionDescription": "Optional filters applied while collecting. Leave a field empty to ignore it. Filters only remove listings that clearly fail the condition.",
+            "editor": "number",
+            "minimum": 0
+        },
+
+        "maxPrice": {
+            "title": "Maximum price (USD)",
+            "type": "integer",
+            "description": "Leave empty for no upper bound. Listings without a published price are dropped when this is set.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "minBeds": {
+            "title": "Minimum bedrooms",
+            "type": "integer",
+            "description": "Only keep listings with at least this many bedrooms.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "maxBeds": {
+            "title": "Maximum bedrooms",
+            "type": "integer",
+            "description": "Only keep listings with at most this many bedrooms.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "minBaths": {
+            "title": "Minimum bathrooms",
+            "type": "number",
+            "description": "Only keep listings with at least this many bathrooms (decimals allowed, e.g. 2.5).",
+            "editor": "number",
+            "minimum": 0
+        },
+        "minSqft": {
+            "title": "Minimum living area (sq ft)",
+            "type": "integer",
+            "description": "Only keep listings at or above this living area.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "maxSqft": {
+            "title": "Maximum living area (sq ft)",
+            "type": "integer",
+            "description": "Only keep listings at or below this living area.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "maxDaysOnMarket": {
+            "title": "Maximum days on market",
+            "type": "integer",
+            "description": "Only keep listings that have been on the market for at most this many days. Great for spotting fresh inventory.",
+            "editor": "number",
+            "minimum": 0
+        },
+        "maxItems": {
+            "title": "Max total results",
+            "type": "integer",
+            "description": "Hard ceiling on the total number of rows exported in this run, across every metro. This is the main cost lever and also the main runtime lever. NOTE: on the Apify free plan the global total is capped to a small free sample; paid plans get the full value you set here. See the README for current free-tier limits.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and delivery options for the run.",
+            "editor": "number",
+            "default": 100,
+            "prefill": 100,
+            "minimum": 1,
+            "maximum": 100000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every row is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new row is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = the full row object; slack = a Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full row)", "Slack message"]
+        }
+    },
+    "required": []
+}

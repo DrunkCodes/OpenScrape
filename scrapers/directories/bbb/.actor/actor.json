@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "bbb-real-time-data",
+    "title": "BBB Real Time Data",
+    "description": "Live BBB (Better Business Bureau) trust-directory intelligence: business search by keyword and location, full profiles, accreditation status, complaint counts, ratings, websites, emails, and contact details. Checkbox features — enable only what you need. Structured JSON streamed to your dataset in real time.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 1024,
+        "timeoutSecs": 10000
+    }
+}

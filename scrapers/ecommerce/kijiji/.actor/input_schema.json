@@ -1,0 +1,297 @@
+{
+    "title": "Kijiji Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Live keyword search across Kijiji — thrift brands, streetwear, and vintage finds. On by default and prefilled so you can click Start and get results in seconds.",
+            "sectionCaption": "🔍 Search terms & locations",
+            "sectionDescription": "Run multiple keyword + location pairs in one run — add one row per search. Each row can pair a keyword with a city/region/province and an optional category scope. Great for sourcing vintage tees, designer denim, gorpcore, and Y2K in specific places.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Add one row per search. Pair a keyword with an optional city/region/province and category — like searching Kijiji with a location picked on a map.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "keyword": "carhartt detroit jacket", "location": "Toronto (GTA)" },
+                { "keyword": "vintage 90s levis 501", "location": "Vancouver" },
+                { "keyword": "nike jordan", "category": "men's shoes" }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "Search term (e.g. \"carhartt detroit jacket\", \"vintage 90s levis 501\", \"patagonia fleece\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "Optional city, region, or province for this search (e.g. \"City of Toronto\", \"Toronto (GTA)\", \"Ontario\", \"Vancouver\"). Leave empty for all of Canada.",
+                        "editor": "textfield"
+                    },
+                    "category": {
+                        "title": "Category",
+                        "type": "string",
+                        "description": "Optional catalog category for this search (e.g. \"Clothing\", \"men's shoes\", \"Jewellery & Watches\", or a category id like 274). Leave empty for all categories.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max results",
+                        "type": "integer",
+                        "description": "Maximum listings for this task (1–200). Uses the default below if omitted.",
+                        "minimum": 1,
+                        "maximum": 200,
+                        "editor": "number"
+                    }
+                },
+                "required": ["keyword"]
+            }
+        },
+        "searchMaxResults": {
+            "title": "Default max results per task",
+            "type": "integer",
+            "description": "Default maximum listings per search task (1–200); override per task in the list. Default 10 — perfect for instant demo runs. This — not filtering — is what sets your run volume.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchCategories": {
+            "title": "Category scope for all tasks (optional)",
+            "type": "array",
+            "description": "Advanced: scope every keyword to catalog categories, with multiple selections searched one after another (any-of). Use plain names (\"Clothing\", \"Men's Shoes\") or numeric ids (e.g. 274). Prefer the per-task Category column above — this applies to every task.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "searchLocations": {
+            "title": "Location for all tasks (optional)",
+            "type": "array",
+            "description": "Advanced: search these places for every keyword — city/region/province names or numeric location ids (e.g. \"City of Toronto\", \"Ontario\"). Multiple locations are searched one after another. Prefer the per-task Location column above — this applies to every task.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results. \"Just listed\" is ideal for deal alerts on fresh inventory.",
+            "default": "relevance",
+            "prefill": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "newest", "price_low_to_high", "price_high_to_low"],
+            "enumTitles": ["Relevance", "Just listed (newest first)", "Price: Low to High", "Price: High to Low"]
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum listing price in CAD.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum listing price — pair with \"Just listed\" sort to catch underpriced steals fast.",
+            "minimum": 0,
+            "maximum": 100000,
+            "editor": "number"
+        },
+        "searchPriceType": {
+            "title": "Price type",
+            "type": "string",
+            "description": "Filter by how the item is priced.",
+            "default": "",
+            "prefill": "",
+            "editor": "select",
+            "enum": ["", "fixed", "contact", "give_away", "swap_trade"],
+            "enumTitles": ["Any", "Fixed price", "Contact seller", "Give away / free", "Swap / trade"]
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result stays ONE row (featureType listing_search, detailsFetched=true) but is enriched with the full description, attribute specifics, full image gallery, and view counts. Adds a little extra time per listing. When off, you get fast search cards with price, title, image, location, and seller. Every discovered item is always saved — never filtered out.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "newlyListedOnly": {
+            "title": "Alert mode (newest first)",
+            "type": "boolean",
+            "description": "Deal-bot mode: results are sorted newest-first and every listing is saved with freshness tags — nothing is filtered out, so run volume stays exactly what you set. Each row carries is_newly_listed (posted within the freshness window) and posted_age_days, so you can filter for fresh inventory downstream. Combine with a webhook URL for real-time deal alerts.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "searchMaxAgeDays": {
+            "title": "Freshness window (days)",
+            "type": "integer",
+            "description": "Listings posted within this many days (1–30) are flagged is_newly_listed on every row. Nothing is removed — it is a tag, not a filter. Default 7.",
+            "default": 7,
+            "prefill": 7,
+            "minimum": 1,
+            "maximum": 30,
+            "editor": "number"
+        },
+        "searchKeywords": {
+            "title": "Search keywords (alternative)",
+            "type": "array",
+            "description": "Simple alternative to the task list above: plain keywords searched everywhere with no per-task location/category. Only used when the Search tasks list is empty.",
+            "sectionCaption": "🔍 Search keywords (alternative)",
+            "sectionDescription": "Simple mode — one keyword list, no location/category columns. Prefer the Search tasks section for keyword + place pairing; this list is ignored whenever that list has entries.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch the full record for specific Kijiji listings by URL or listing ID.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, attribute specifics, image gallery, pricing, status, views, and seller context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "listingIds": {
+            "title": "Listing IDs (optional)",
+            "type": "array",
+            "description": "Kijiji listing IDs — the long number at the end of a listing URL, e.g. 1737865031.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "listingUrls": {
+            "title": "Listing URLs (optional)",
+            "type": "array",
+            "description": "Full Kijiji listing URLs (https://www.kijiji.ca/v-...).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableClosetListings": {
+            "title": "Seller Inventory",
+            "type": "boolean",
+            "description": "Collect the full active inventory of any seller — track competitor stock and repricing moves.",
+            "sectionCaption": "👚 Seller Inventory",
+            "sectionDescription": "Paginated inventory for the sellers listed below.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerUsernames": {
+            "title": "Seller IDs",
+            "type": "array",
+            "description": "Kijiji seller (poster) IDs — the long number in a seller profile URL (kijiji.ca/o-profile/1015260943/... → 1015260943). Shared by Seller Inventory, Seller Profile, and Sold Comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["1015260943"]
+        },
+        "sellerMaxListings": {
+            "title": "Max listings per seller",
+            "type": "integer",
+            "description": "Maximum active listings to collect per seller (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract reseller stats: display name, seller type, active inventory size, verification, responsiveness, member since, and review summary.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same Seller IDs list.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldHistory": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Collect the seller's ended and removed listings alongside active ones — the closest available sold-comp signal for pricing and sell-through analysis.",
+            "sectionCaption": "🧾 Sold Item Comps / History",
+            "sectionDescription": "Ended/removed listings per seller — the data behind pricing decisions.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "soldMaxItems": {
+            "title": "Max items per seller",
+            "type": "integer",
+            "description": "Maximum listings to collect per seller for comps (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Kijiji URL — search results, category page, seller profile, or single listing.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured catalog intelligence.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Kijiji URLs",
+            "type": "array",
+            "description": "Any Kijiji search, category, seller, or listing URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.kijiji.ca/b-buy-sell/canada/vintage+carhartt/k0c10l0"]
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "sectionCaption": "🔔 Delivery",
+            "sectionDescription": "Real-time deal alerts. Run volume is set inside each feature section above; free Apify plans are capped at 2 results per run — see the README.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Canadian residential exit addresses deliver the most reliable results at scale.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential connections deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "CA"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "CA"
+            }
+        }
+    }
+}

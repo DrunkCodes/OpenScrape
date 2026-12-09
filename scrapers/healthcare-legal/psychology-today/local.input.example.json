@@ -1,0 +1,9 @@
+{
+    "enableSearch": true,
+    "category": "therapists",
+    "specialty": "",
+    "location": "New York, NY",
+    "enableLeadDetails": true,
+    "maxItems": 5,
+    "searchMaxPages": 1
+}

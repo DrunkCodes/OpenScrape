@@ -1,0 +1,26 @@
+{
+    "useProxy": true,
+    "outputFile": "output/local_results.json",
+    "proxyCountry": "us",
+
+    "enableSearch": true,
+    "searchTasks": [
+        { "keyword": "sushi", "location": "New York, NY", "maxItems": 10 },
+        { "keyword": "italian", "location": "Chicago, IL", "maxItems": 10 }
+    ],
+    "maxPagesPerTask": 30,
+
+    "enableCatalogScan": false,
+    "catalogCountries": [],
+    "catalogRegions": [],
+    "catalogCities": [],
+    "catalogKeyword": "",
+
+    "enableVenueDetails": false,
+    "venueUrls": [],
+    "venueIds": [],
+
+    "maxItems": 100,
+    "webhookUrl": "",
+    "webhookFormat": "json"
+}

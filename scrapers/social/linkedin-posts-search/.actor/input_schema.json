@@ -1,0 +1,161 @@
+{
+    "title": "LinkedIn Posts Search Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "postSearchMode": {
+            "title": "Search mode",
+            "type": "string",
+            "description": "How you want to find posts: search by keyword, paste post links, or load from profile pages.",
+            "sectionCaption": "📝 Posts search",
+            "sectionDescription": "Collect LinkedIn posts as clean JSON. Search by keyword with filters, paste post URLs, or load recent posts from profiles. Includes text, author, engagement, and top comments.",
+            "editor": "select",
+            "enum": ["url", "profile", "keyword"],
+            "enumTitles": ["By post URL", "By profile URL", "By keyword"],
+            "default": "keyword",
+            "prefill": "keyword"
+        },
+        "postKeywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Topics to search for — one run per keyword (e.g. \"AI regulation\", \"product launch\", \"Series B funding\").",
+            "editor": "stringList",
+            "default": ["AI regulation"],
+            "prefill": ["AI regulation"]
+        },
+        "postLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "Geographic filter to focus results on a region or city.",
+            "editor": "textfield",
+            "default": "United States",
+            "prefill": "United States"
+        },
+        "postAuthor": {
+            "title": "Post author",
+            "type": "string",
+            "description": "Filter by author name to find posts from a specific person.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "postCompany": {
+            "title": "Post company",
+            "type": "string",
+            "description": "Filter by company — finds posts published by or about that company.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "postTopic": {
+            "title": "Topic",
+            "type": "string",
+            "description": "Additional topic or theme to combine with your keywords for sharper results.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "postDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return posts published within this time window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "postSort": {
+            "title": "Sort posts by",
+            "type": "string",
+            "description": "Order results by relevance or most recent first.",
+            "editor": "select",
+            "enum": ["relevance", "date"],
+            "enumTitles": ["Relevance", "Most recent"],
+            "default": "relevance",
+            "prefill": "relevance"
+        },
+        "postsPerQuery": {
+            "title": "Posts per keyword",
+            "type": "integer",
+            "description": "Maximum posts to collect per keyword (1–1000).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "postUrls": {
+            "title": "Post URLs",
+            "type": "array",
+            "description": "LinkedIn post or activity links to collect directly.",
+            "editor": "stringList",
+            "default": ["https://www.linkedin.com/feed/update/urn:li:activity:7152578889167302656/"],
+            "prefill": ["https://www.linkedin.com/feed/update/urn:li:activity:7152578889167302656/"]
+        },
+        "activityProfiles": {
+            "title": "Profile URLs",
+            "type": "array",
+            "description": "LinkedIn profile URLs or handles — collects recent posts from each profile.",
+            "editor": "stringList",
+            "default": ["https://www.linkedin.com/in/oliver-patel"],
+            "prefill": ["https://www.linkedin.com/in/oliver-patel"]
+        },
+        "postsPerProfile": {
+            "title": "Posts per profile",
+            "type": "integer",
+            "description": "Maximum posts to collect per profile (1–500).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 500
+        },
+        "includeComments": {
+            "title": "Include top comments",
+            "type": "boolean",
+            "description": "Add top comments to each post — author name, comment text, and like count.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "maxItems": {
+            "title": "Max total posts",
+            "type": "integer",
+            "description": "Global limit on how many posts to return across the entire run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Control output size and optional extended data.",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 100000
+        },
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Attach extended source data to each record. Larger output — useful for custom processing.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential US proxy recommended for best speed and consistent results on LinkedIn.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy recommended for reliable, fast collection on LinkedIn.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

@@ -1,0 +1,197 @@
+{
+    "title": "Crunchbase Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableRecentlyFunded": {
+            "title": "Recently funded",
+            "type": "boolean",
+            "description": "Collect companies from the latest funding announcements — with amount, stage, and investors. Enabled by default.",
+            "sectionCaption": "🔎 Recently funded",
+            "sectionDescription": "Every collected company is saved to the dataset as it is found — nothing is filtered out. Set how many companies you want with the control below; each mode's budget adds up to your run's total.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "maxRecentlyFunded": {
+            "title": "Max companies from latest funding news",
+            "type": "integer",
+            "description": "How many companies to collect from the latest funding announcements before moving on.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 10000
+        },
+
+        "enableSearch": {
+            "title": "Keyword search",
+            "type": "boolean",
+            "description": "Search funding coverage for your keywords.",
+            "sectionCaption": "🔑 Keyword search",
+            "sectionDescription": "Add one keyword per row — a market, technology, or niche. Up to 8 keywords are used per run; each has its own max.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "keywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "One keyword per row (e.g. \"ai infrastructure\", \"fintech brazil\").",
+            "editor": "stringList",
+            "prefill": ["ai infrastructure", "fintech"]
+        },
+        "maxPerKeyword": {
+            "title": "Max companies per keyword",
+            "type": "integer",
+            "description": "How many companies to collect for each keyword before moving to the next one.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 10000
+        },
+
+        "enableBackedBy": {
+            "title": "Backed by investor",
+            "type": "boolean",
+            "description": "Find companies backed by the investors you list (portfolio discovery).",
+            "sectionCaption": "🏛️ Backed by investor",
+            "sectionDescription": "Add one investor name per row. Up to 8 investors are used per run; each has its own max — results include every company whose announcement names them.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "investors": {
+            "title": "Investors",
+            "type": "array",
+            "description": "One investor per row (e.g. \"a16z\", \"Sequoia\", \"Y Combinator\").",
+            "editor": "stringList",
+            "prefill": ["a16z", "Y Combinator"]
+        },
+        "maxPerInvestor": {
+            "title": "Max companies per investor",
+            "type": "integer",
+            "description": "How many companies to collect for each investor before moving to the next one.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 10000
+        },
+
+        "enableCompanyResearch": {
+            "title": "Company research",
+            "type": "boolean",
+            "description": "Track specific companies in the news — great for monitoring competitors or prospects.",
+            "sectionCaption": "🏢 Company research",
+            "sectionDescription": "Add one company name per row. Every news mention of each company becomes a row in the dataset.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "companies": {
+            "title": "Companies",
+            "type": "array",
+            "description": "One company name per row (e.g. \"Stripe\", \"Ramp\").",
+            "editor": "stringList",
+            "prefill": ["Stripe", "Ramp"]
+        },
+        "maxPerCompany": {
+            "title": "Max mentions per company",
+            "type": "integer",
+            "description": "How many news mentions to collect for each company before moving to the next one.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 10000
+        },
+
+        "enableStartupNews": {
+            "title": "Startup news",
+            "type": "boolean",
+            "description": "Also collect companies named in general startup-news coverage, even without a funding round.",
+            "sectionCaption": "📰 Startup news",
+            "sectionDescription": "Broadens collection beyond funding announcements — great for market mapping and competitor watchlists. Companies found here count toward the recently-funded budget.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Adds each company's public website, email, phone, and social profiles where available. Adds a little extra time per company.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Every company is saved even when no details are found — nothing is filtered out, so runtime per 1,000 companies stays predictable. Companies with findable details get them filled in.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+
+        "maxArticles": {
+            "title": "Max stories to read",
+            "type": "integer",
+            "description": "Maximum number of news stories to read (each story may yield several companies).",
+            "sectionCaption": "⚙️ Scope & limits",
+            "sectionDescription": "Shared scope and output options across all modes. Your run's total is the sum of the budgets you set in each source section above.",
+            "editor": "number",
+            "default": 100,
+            "prefill": 100,
+            "minimum": 1,
+            "maximum": 500
+        },
+        "maxAgeDays": {
+            "title": "Only stories from the last N days",
+            "type": "integer",
+            "description": "Only collect companies from stories published within the last N days. Leave 0 for no age limit.",
+            "editor": "number",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0
+        },
+        "region": {
+            "title": "Region tag",
+            "type": "string",
+            "description": "Free-text region label saved on every row (e.g. \"US\", \"EU\", \"LATAM\") so you can split datasets later.",
+            "editor": "textfield",
+            "default": "US",
+            "prefill": "US"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection. Free accounts are limited to a small sample — upgrade to a paid Apify plan for full, unlimited data.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

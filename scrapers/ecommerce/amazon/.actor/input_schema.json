@@ -1,0 +1,292 @@
+{
+    "title": "Amazon Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Marketplace country",
+            "type": "string",
+            "description": "Amazon marketplace to scrape. Drives domain, currency, and language headers.",
+            "sectionCaption": "🌍 Marketplace",
+            "sectionDescription": "Select the Amazon store for all enabled features.",
+            "editor": "select",
+            "default": "US",
+            "enum": ["US", "CA", "MX", "BR", "UK", "DE", "FR", "IT", "ES", "NL", "BE", "SE", "PL", "TR", "IE", "AE", "SA", "EG", "IN", "SG", "AU", "JP", "AT", "CH", "LU"],
+            "enumTitles": ["United States", "Canada", "Mexico", "Brazil", "United Kingdom", "Germany", "France", "Italy", "Spain", "Netherlands", "Belgium", "Sweden", "Poland", "Turkey", "Ireland", "UAE", "Saudi Arabia", "Egypt", "India", "Singapore", "Australia", "Japan", "Austria", "Switzerland", "Luxembourg"]
+        },
+        "enableProductSearch": {
+            "title": "Product Search",
+            "type": "boolean",
+            "description": "Search Amazon by keyword and return matching products from search results.",
+            "sectionCaption": "🔍 Product Search",
+            "sectionDescription": "Search Amazon by keyword. Enabled by default.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more keywords to search (1–20). Required when Product Search is enabled.",
+            "editor": "stringList",
+            "default": ["wireless mouse"],
+            "prefill": ["wireless mouse"]
+        },
+        "searchMaxResultsPerKeyword": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum products to return per keyword (1–100).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "searchPage": {
+            "title": "Start page",
+            "type": "integer",
+            "description": "First search results page to scrape (1-based).",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "searchMaxPages": {
+            "title": "Max pages per keyword",
+            "type": "integer",
+            "description": "Number of search result pages to crawl per keyword.",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 10,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to sort search results on Amazon.",
+            "default": "relevance",
+            "editor": "select",
+            "enum": ["relevance", "price-asc", "price-desc", "review-rank", "date-desc"],
+            "enumTitles": ["Relevance", "Price: Low to High", "Price: High to Low", "Avg. Customer Review", "Newest Arrivals"]
+        },
+        "searchCategory": {
+            "title": "Category browse node ID (optional)",
+            "type": "string",
+            "description": "Restrict search to an Amazon category using its browse node ID.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "enableProductDetails": {
+            "title": "Product Details",
+            "type": "boolean",
+            "description": "Fetch full product page data for specific ASINs or URLs.",
+            "sectionCaption": "📦 Product Details",
+            "sectionDescription": "Scrape detailed product information from product detail pages.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "productAsins": {
+            "title": "Product ASINs",
+            "type": "array",
+            "description": "10-character Amazon ASINs to scrape.",
+            "editor": "stringList",
+            "default": []
+        },
+        "productUrls": {
+            "title": "Product URLs",
+            "type": "array",
+            "description": "Alternative to ASINs — paste full Amazon product page URLs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeVariants": {
+            "title": "Include variants",
+            "type": "boolean",
+            "description": "Parse product variation swatches when available.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "includeDescription": {
+            "title": "Include description",
+            "type": "boolean",
+            "description": "Include product description text in output.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includeImages": {
+            "title": "Include images",
+            "type": "boolean",
+            "description": "Include product image URLs in output.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "enableProductOffers": {
+            "title": "Product Offers",
+            "type": "boolean",
+            "description": "Fetch all seller offers for given ASINs (Phase 3).",
+            "sectionCaption": "💰 Product Offers",
+            "sectionDescription": "Scrape offer listings and buy box data.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "offersAsins": {
+            "title": "Offer ASINs",
+            "type": "array",
+            "description": "ASINs to fetch offers for.",
+            "editor": "stringList",
+            "default": []
+        },
+        "offersCondition": {
+            "title": "Offer condition filter",
+            "type": "string",
+            "description": "Filter offers by item condition. Use All to return every available offer.",
+            "default": "all",
+            "editor": "select",
+            "enum": ["all", "new", "used", "refurbished"],
+            "enumTitles": ["All conditions", "New", "Used", "Refurbished"]
+        },
+        "enableProductReviews": {
+            "title": "Product Reviews",
+            "type": "boolean",
+            "description": "Scrape customer reviews for given ASINs (Phase 3).",
+            "sectionCaption": "⭐ Product Reviews",
+            "sectionDescription": "Collect review text, ratings, and metadata.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "reviewsAsins": {
+            "title": "Review ASINs",
+            "type": "array",
+            "description": "ASINs to fetch reviews for.",
+            "editor": "stringList",
+            "default": []
+        },
+        "reviewsMaxPerProduct": {
+            "title": "Max reviews per product",
+            "type": "integer",
+            "description": "Maximum number of reviews to collect per ASIN (1–100).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "reviewsSortBy": {
+            "title": "Review sort",
+            "type": "string",
+            "description": "How to sort reviews on the product page.",
+            "default": "recent",
+            "editor": "select",
+            "enum": ["recent", "helpful"],
+            "enumTitles": ["Most recent", "Most helpful"]
+        },
+        "reviewsFilterByStar": {
+            "title": "Star rating filter",
+            "type": "integer",
+            "description": "Filter reviews by star rating. 0 = all ratings, 1–5 = specific star count.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 5,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Scrape arbitrary Amazon URLs with auto page-type detection (Phase 4).",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Pass any Amazon URL and auto-detect what to extract.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Amazon URLs",
+            "type": "array",
+            "description": "Amazon URLs to scrape.",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableBestSellers": {
+            "title": "Best Sellers",
+            "type": "boolean",
+            "description": "Scrape Amazon best seller category pages (Phase 4).",
+            "sectionCaption": "🏆 Best Sellers",
+            "sectionDescription": "Get ranked best-selling products by category.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "bestSellerCategoryUrls": {
+            "title": "Best seller category URLs",
+            "type": "array",
+            "description": "URLs of Amazon best seller category pages.",
+            "editor": "stringList",
+            "default": []
+        },
+        "bestSellersCategory": {
+            "title": "Best seller category slug",
+            "type": "string",
+            "description": "Category path slug (e.g. software, electronics, books). Used when category URLs are empty.",
+            "default": "software",
+            "editor": "textfield"
+        },
+        "bestSellerCategoryIds": {
+            "title": "Best seller browse node IDs",
+            "type": "array",
+            "description": "Amazon browse node IDs for best seller categories.",
+            "editor": "stringList",
+            "default": []
+        },
+        "bestSellerMaxProducts": {
+            "title": "Max best seller products",
+            "type": "integer",
+            "description": "Maximum number of best seller products to return per category (1–100).",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "enableDeals": {
+            "title": "Deals",
+            "type": "boolean",
+            "description": "Scrape Amazon deals / Gold Box pages (Phase 4).",
+            "sectionCaption": "🏷️ Deals",
+            "sectionDescription": "Collect current deals and discounts.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "dealsMaxProducts": {
+            "title": "Max deals",
+            "type": "integer",
+            "description": "Maximum number of deals to return from Amazon Gold Box (1–100).",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "dealsOffset": {
+            "title": "Deals page offset",
+            "type": "integer",
+            "description": "Pagination offset for Today's Deals (multiples of 30). 0 = first page.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "dealsMinDiscountPercent": {
+            "title": "Minimum discount (%)",
+            "type": "number",
+            "description": "Only include deals with at least this discount percentage.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Use Apify Proxy with US Residential for best results on Amazon. Leave the default unless you know you need something else.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy helps avoid blocks on Amazon.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

@@ -1,0 +1,310 @@
+{
+    "title": "Mercari Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "country": {
+            "title": "Region",
+            "type": "string",
+            "description": "Marketplace region. Affects currency, catalog language, and the recommended connection region.",
+            "sectionCaption": "🌍 Region",
+            "sectionDescription": "Choose the Mercari market for this run.",
+            "editor": "select",
+            "default": "US",
+            "prefill": "US",
+            "enum": ["US", "JP"],
+            "enumTitles": ["United States (USD)", "Japan (JPY)"]
+        },
+        "enableListingSearch": {
+            "title": "Listing Search",
+            "type": "boolean",
+            "description": "Search Mercari by keyword and optional filters. On by default — prefilled so you can click Start immediately.",
+            "sectionCaption": "🔍 Listing Search",
+            "sectionDescription": "Find live thrift, vintage, and streetwear listings by keyword, brand, size, condition, and price.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchKeywords": {
+            "title": "Search keywords",
+            "type": "array",
+            "description": "One or more search terms (e.g. carhartt detroit jacket, vintage 90s levis 501, patagonia fleece). Required when Listing Search is on.",
+            "editor": "stringList",
+            "default": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"],
+            "prefill": ["carhartt detroit jacket", "vintage 90s levis 501", "patagonia fleece"]
+        },
+        "searchMaxResults": {
+            "title": "Max results per keyword",
+            "type": "integer",
+            "description": "Maximum listings to return for each keyword (1–200). Defaults to 10 for fast instant demo runs.",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How to order search results.",
+            "default": "created_time",
+            "prefill": "created_time",
+            "editor": "select",
+            "enum": ["relevance", "created_time", "price_asc", "price_desc", "likes_desc"],
+            "enumTitles": ["Relevance", "Newest first", "Price: Low to High", "Price: High to Low", "Most liked"]
+        },
+        "searchBrand": {
+            "title": "Brand filter (optional)",
+            "type": "string",
+            "description": "Limit results to a brand name (e.g. Carhartt, Levi's, Patagonia, The North Face).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchSize": {
+            "title": "Size filter (optional)",
+            "type": "string",
+            "description": "e.g. M, L, XL, 32, 34.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchItemCondition": {
+            "title": "Condition filter (optional)",
+            "type": "array",
+            "description": "Filter by item condition IDs (1 = New, 2 = Like new, 3 = Hardly used, 4 = Lightly used, 5 = Used, 6 = Damaged). Leave empty for any.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "searchMinPrice": {
+            "title": "Min price (optional)",
+            "type": "integer",
+            "description": "Minimum price in the selected region currency.",
+            "minimum": 0,
+            "maximum": 1000000,
+            "editor": "number"
+        },
+        "searchMaxPrice": {
+            "title": "Max price (optional)",
+            "type": "integer",
+            "description": "Maximum price in the selected region currency — great for under-retail hunts.",
+            "minimum": 0,
+            "maximum": 1000000,
+            "editor": "number"
+        },
+        "searchStatus": {
+            "title": "Listing status filter (optional)",
+            "type": "array",
+            "description": "STATUS_ON_SALE for live listings, STATUS_SOLD_OUT for sold ones. Defaults to on-sale listings.",
+            "editor": "stringList",
+            "default": ["STATUS_ON_SALE"],
+            "prefill": ["STATUS_ON_SALE"]
+        },
+        "searchCategoryId": {
+            "title": "Category ID (optional)",
+            "type": "string",
+            "description": "Optional numeric Mercari category ID to narrow the search.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full listing details",
+            "type": "boolean",
+            "description": "When on, each search result is the SAME row enriched with full product fields (description, fabric/material tags, style tags, full image gallery, seller shipping discounts). Still featureType listing_search with detailsFetched=true — never a second row, and nothing is filtered out. Adds a little extra time per listing to enrich full product details.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableListingDetails": {
+            "title": "Listing Details",
+            "type": "boolean",
+            "description": "Fetch full product data for specific listing IDs or URLs.",
+            "sectionCaption": "📦 Listing Details",
+            "sectionDescription": "Full description, gallery, shipping, condition, likes, and seller context.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "itemIds": {
+            "title": "Listing IDs",
+            "type": "array",
+            "description": "Mercari listing IDs (24-character codes).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "itemUrls": {
+            "title": "Listing URLs",
+            "type": "array",
+            "description": "Full Mercari product URLs (https://www.mercari.com/us/item/…).",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "enableClosetListings": {
+            "title": "Closet Listings",
+            "type": "boolean",
+            "description": "Collect a reseller's or thrift closet's full active inventory to track competitor stock.",
+            "sectionCaption": "🏬 Closet Listings",
+            "sectionDescription": "Paginated active listings from any closet.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSellerProfile": {
+            "title": "Seller Profile",
+            "type": "boolean",
+            "description": "Extract reseller stats: love notes (ratings), items sold, closet size, verification, bio details.",
+            "sectionCaption": "👤 Seller Profile",
+            "sectionDescription": "Uses the same sellerIds list as Closet Listings and Sold Comps.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "enableSoldHistory": {
+            "title": "Sold Item Comps / History",
+            "type": "boolean",
+            "description": "Collect completed and sold listings to calculate real market comps, resale margins, and sell-through rates.",
+            "sectionCaption": "🧾 Sold Item Comps",
+            "sectionDescription": "Historical sold items for the sellers you list above.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "sellerIds": {
+            "title": "Seller IDs",
+            "type": "array",
+            "description": "Mercari seller (user) IDs. Shared by Closet Listings, Seller Profile, and Sold Item Comps.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "sellerUsernames": {
+            "title": "Seller usernames (optional)",
+            "type": "array",
+            "description": "Alternative to seller IDs — merged automatically when IDs are empty.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "sellerMaxListings": {
+            "title": "Max listings per closet",
+            "type": "integer",
+            "description": "Maximum active listings to collect per closet (1–500).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "soldMaxItems": {
+            "title": "Max sold items per seller",
+            "type": "integer",
+            "description": "Maximum sold listings to collect per seller (1–200).",
+            "default": 30,
+            "prefill": 30,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Mercari URL — search, closet, item, category, or brand feed.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Auto-detects the page type and returns structured data.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Mercari URLs",
+            "type": "array",
+            "description": "Any Mercari search, closet, item, category, or brand URL.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["https://www.mercari.com/search/?keyword=vintage%20levis"]
+        },
+        "scrapeMaxPages": {
+            "title": "Max pages per URL",
+            "type": "integer",
+            "description": "How many result pages to browse per URL (1–20).",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "includeDescription": {
+            "title": "Include description",
+            "type": "boolean",
+            "description": "Include the seller-written listing description when available in fast search cards.",
+            "sectionCaption": "✨ Output options",
+            "sectionDescription": "Choose which fields to keep in the output.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "includeShippingDetails": {
+            "title": "Include shipping details",
+            "type": "boolean",
+            "description": "Include shipping cost, method, and origin when present.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "includeSellerDetails": {
+            "title": "Include seller details",
+            "type": "boolean",
+            "description": "Include seller rating, counts, and location fields on item rows.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "maxItems": {
+            "title": "Global max items (optional)",
+            "type": "integer",
+            "description": "Hard cap across all features for this run. Leave empty for no global cap.",
+            "sectionCaption": "⚙️ Run limits & delivery",
+            "sectionDescription": "Control run size and optional real-time webhooks.",
+            "minimum": 1,
+            "maximum": 10000,
+            "editor": "number"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run dataset — this webhook is an ADDITIONAL real-time push. Each new row is also POSTed to this URL (Slack, Discord, Zapier, Make, n8n, custom pricing bot).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential proxy recommended. Match country to the Region above (US / JP).",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential proxies deliver the most reliable results at scale.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

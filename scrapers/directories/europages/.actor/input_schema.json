@@ -1,0 +1,196 @@
+{
+    "title": "Europages Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Supplier search",
+            "type": "boolean",
+            "description": "Search Europe's largest B2B supplier directory by product or service, optionally narrowed to one European market. Enabled by default.",
+            "sectionCaption": "🔎 Supplier search",
+            "sectionDescription": "Run multiple product/service + market pairs in one run. Every supplier found is one row with company name, country, city, supplier type, delivery area, founding year, employee range and published products. Turn on Lead details below for website, phone, address, coordinates and product categories.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Supplier searches",
+            "type": "array",
+            "description": "Primary input. Add one row per search: what suppliers make or do (e.g. \"adhesive tape\", \"cnc machining\", \"industrial packaging\") and, optionally, the European market to search in.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "what": "industrial packaging", "country": "Germany", "maxResults": 10 },
+                { "what": "adhesive tape", "maxResults": 10 }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "what": {
+                        "title": "Product or service",
+                        "type": "string",
+                        "description": "What the supplier makes or does (e.g. \"hydraulic pumps\", \"stainless steel fasteners\", \"laboratory equipment\").",
+                        "editor": "textfield"
+                    },
+                    "country": {
+                        "title": "Market (optional)",
+                        "type": "string",
+                        "description": "Optional European market to narrow the search, as a name or a two-letter code (e.g. \"Germany\", \"DE\", \"France\", \"Italy\", \"Spain\", \"Netherlands\", \"Poland\", \"Portugal\", \"united kingdom\"). Leave empty to search all of Europe.",
+                        "editor": "textfield"
+                    },
+                    "maxResults": {
+                        "title": "Max suppliers",
+                        "type": "integer",
+                        "description": "Maximum suppliers for this search. Uses the default below when left empty.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["what"]
+            }
+        },
+        "maxResultsPerTask": {
+            "title": "Default max suppliers per search",
+            "type": "integer",
+            "description": "Default maximum suppliers per search. Override per row in the list above.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxPagesPerTask": {
+            "title": "Max supplier pages per search",
+            "type": "integer",
+            "description": "Optional safety cap on supplier pages per search. Leave empty to keep going until this search's suppliers are collected or the last page is reached.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 100
+        },
+        "enableLeadDetails": {
+            "title": "Lead details",
+            "type": "boolean",
+            "description": "Enrich every company with full lead details (website, phone, full address, coordinates, product categories, published products, description) and publicly published emails and social profiles from the company's own website. Every company is still exported even when no details are found — it adds a little extra time per company.",
+            "sectionCaption": "🎯 Lead details",
+            "sectionDescription": "Adds website, phone, full address, coordinates, product categories, published products, description and — where publicly published — emails and social profiles. This ENRICHES rows: it never filters them, so output count stays predictable and pricing stays predictable. Applies to every company in the run.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "maxProductsPerCompany": {
+            "title": "Max products per company",
+            "type": "integer",
+            "description": "Cap on the number of published product names carried on each company row (1–100).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "enableCompanyDetails": {
+            "title": "Company Profiles",
+            "type": "boolean",
+            "description": "Fetch the complete record for specific companies you already have, by link or by company id.",
+            "sectionCaption": "📋 Company profiles",
+            "sectionDescription": "Provide company ids (the number at the end of a company link, e.g. 20121348) or full company links. Each row includes the market, full address, coordinates, website, phone, supplier type, delivery area, founding year, employee range, product categories and published products.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "companyIds": {
+            "title": "Company IDs",
+            "type": "array",
+            "description": "Numeric company ids (one per line). The id is the number at the end of a Europages company link.",
+            "editor": "stringList",
+            "default": []
+        },
+        "companyUrls": {
+            "title": "Company links",
+            "type": "array",
+            "description": "Full Europages company links (one per line).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Collect directly from links you already have instead of searching.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste a supplier results link (collects every company on that page) or a company link (one complete record).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "Europages supplier results or company links (one per line).",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+). Note: the run also respects your max total charge for this run.",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "concurrency": {
+            "title": "Parallel detail lookups",
+            "type": "integer",
+            "description": "How many companies to enrich in parallel (1–8). Higher is faster; 5 is a good default.",
+            "editor": "number",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 1,
+            "maximum": 8
+        },
+        "delayBetweenRequestsMs": {
+            "title": "Delay between batches (ms)",
+            "type": "integer",
+            "description": "Polite pacing between supplier pages and detail batches (0–5000 ms). Higher values are slower but gentler.",
+            "editor": "number",
+            "default": 250,
+            "prefill": 250,
+            "minimum": 0,
+            "maximum": 5000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "sectionCaption": "📡 Delivery",
+            "sectionDescription": "Records stream to the dataset as they are collected. Add a webhook to push each new record to your own systems in real time. Free Apify plans can export a 2-result sample per run; paid plans are unlimited.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US exit) is enabled by default for reliable collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country exit or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

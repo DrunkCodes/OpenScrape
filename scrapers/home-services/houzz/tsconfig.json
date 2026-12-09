@@ -1,0 +1,15 @@
+{
+    "extends": "@apify/tsconfig",
+    "compilerOptions": {
+        "module": "ES2022",
+        "target": "ES2022",
+        "outDir": "dist",
+        "rootDir": "src",
+        "strict": true,
+        "skipLibCheck": true,
+        // Always emit. Packaging must never inherit a stale cache and ship an
+        // empty dist after a clean.
+        "incremental": false
+    },
+    "include": ["./src/**/*"]
+}

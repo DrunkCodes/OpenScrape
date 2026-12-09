@@ -1,0 +1,404 @@
+{
+    "title": "X Real-Time Lead & Intent Finder",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "topicKeywords": {
+            "title": "Topic keywords (what you sell)",
+            "type": "array",
+            "description": "Your product category, competitor names, or topics a lead must mention (e.g. \"CRM\", \"hubspot\", \"project management\"). By default a lead must match a topic keyword AND an intent phrase. Highly recommended for signal.",
+            "editor": "stringList",
+            "prefill": ["CRM", "hubspot"],
+            "sectionCaption": "1. What you sell",
+            "sectionDescription": "The product, category, or competitors your ideal prospects talk about. Paid only: free-plan accounts are blocked — upgrade to a paid Apify plan to access the data."
+        },
+        "sourceSearch": {
+            "title": "Source: keyword search",
+            "type": "boolean",
+            "description": "Scan tweets returned by X keyword/phrase search using your Search queries below. The best all-round source.",
+            "editor": "checkbox",
+            "default": true,
+            "sectionCaption": "2. Where to look",
+            "sectionDescription": "Turn on any combination of sources. Every source feeds the same intent → topic → score pipeline."
+        },
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "Keyword/phrase queries to run through X search (used when Source: keyword search is on). Example: \"best CRM for startups\", \"hubspot alternative\".",
+            "editor": "stringList",
+            "prefill": ["best CRM for startups", "hubspot alternative"]
+        },
+        "sourceHashtags": {
+            "title": "Source: hashtags",
+            "type": "boolean",
+            "description": "Scan tweets containing the hashtags you list below.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "hashtags": {
+            "title": "Hashtags",
+            "type": "array",
+            "description": "One or more hashtags to scan (with or without the leading #). Example: SaaS, startups.",
+            "editor": "stringList",
+            "prefill": ["SaaS"]
+        },
+        "sourceMentions": {
+            "title": "Source: mentions",
+            "type": "boolean",
+            "description": "Scan tweets that mention specific @handles — e.g. your brand or a competitor. Great for conquesting.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "mentionHandles": {
+            "title": "Mention handles",
+            "type": "array",
+            "description": "Handles to find mentions of (with or without @). Example: hubspot, salesforce.",
+            "editor": "stringList",
+            "prefill": ["hubspot"]
+        },
+        "sourceReplies": {
+            "title": "Source: replies",
+            "type": "boolean",
+            "description": "Scan replies to the target tweets or accounts below. Ideal for catching people responding to a competitor.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "sourceQuotes": {
+            "title": "Source: quote tweets",
+            "type": "boolean",
+            "description": "Scan quote-tweets of the target tweets or accounts below.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "targetTweetsOrAccounts": {
+            "title": "Target tweets or accounts (for replies / quotes)",
+            "type": "array",
+            "description": "Tweet IDs, tweet URLs, or @handles. For a handle, the actor pulls the account's recent tweets and scans their replies/quotes (competitor conquesting).",
+            "editor": "stringList",
+            "prefill": ["hubspot"]
+        },
+        "sourceList": {
+            "title": "Source: list timelines",
+            "type": "boolean",
+            "description": "Scan tweets from one or more X List timelines listed below.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "listIds": {
+            "title": "List IDs",
+            "type": "array",
+            "description": "Numeric X List IDs to scan (e.g. 1234567890123456789). Find the ID in a list URL: x.com/i/lists/<ID>.",
+            "editor": "stringList",
+            "prefill": []
+        },
+        "sourceCommunity": {
+            "title": "Source: communities",
+            "type": "boolean",
+            "description": "Scan tweets from one or more X Communities listed below.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "communityIds": {
+            "title": "Community IDs",
+            "type": "array",
+            "description": "Numeric X Community IDs to scan. Find the ID in a community URL: x.com/i/communities/<ID>.",
+            "editor": "stringList",
+            "prefill": []
+        },
+        "sourceTimeline": {
+            "title": "Source: account timelines",
+            "type": "boolean",
+            "description": "Scan recent tweets from specific accounts listed below.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "timelineHandles": {
+            "title": "Timeline handles",
+            "type": "array",
+            "description": "Accounts whose recent tweets you want to scan (with or without @). Example: paulg, levelsio.",
+            "editor": "stringList",
+            "prefill": []
+        },
+        "searchType": {
+            "title": "Search result type",
+            "type": "string",
+            "description": "How search / hashtag / mention results are ordered. Latest = most recent (best for fresh leads); Top = most engaged.",
+            "editor": "select",
+            "default": "Latest",
+            "enum": ["Latest", "Top"],
+            "enumTitles": ["Latest (recent)", "Top (most engaged)"]
+        },
+        "searchStartDate": {
+            "title": "From date (optional)",
+            "type": "string",
+            "description": "Only keep tweets created on or after this date/time (ISO 8601, e.g. 2026-06-01). Leave blank for no lower bound.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "searchEndDate": {
+            "title": "To date (optional)",
+            "type": "string",
+            "description": "Only keep tweets created on or before this date/time (ISO 8601). Leave blank for no upper bound.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "targetAccountTweetLimit": {
+            "title": "Recent tweets per target account",
+            "type": "integer",
+            "description": "When a replies/quotes target is an @account, how many of its recent tweets to pull and scan replies/quotes for (1–100).",
+            "editor": "number",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "intentPresets": {
+            "title": "Intent categories",
+            "type": "array",
+            "description": "Built-in intent categories to detect. Leave empty to use all of them. buying_intent is the strongest signal; problem_help the softest.",
+            "editor": "select",
+            "default": ["buying_intent", "alternative_seeking", "pain_point", "seeking_recommendation", "problem_help"],
+            "prefill": ["buying_intent", "alternative_seeking", "pain_point", "seeking_recommendation", "problem_help"],
+            "items": {
+                "type": "string",
+                "enum": ["buying_intent", "alternative_seeking", "pain_point", "seeking_recommendation", "problem_help"],
+                "enumTitles": ["Buying intent", "Alternative seeking", "Pain point", "Seeking recommendation", "Problem / help"]
+            },
+            "sectionCaption": "3. Intent",
+            "sectionDescription": "How buying / help intent is detected in tweet text and bios."
+        },
+        "customIntentPhrases": {
+            "title": "Custom intent phrases",
+            "type": "array",
+            "description": "Extra phrases (or regex when Match mode is regex) that signal intent, added on top of the selected presets.",
+            "editor": "stringList",
+            "default": []
+        },
+        "matchMode": {
+            "title": "Match mode",
+            "type": "string",
+            "description": "substring = phrase appears anywhere; word = whole-word match; regex = treat every phrase as a regular expression.",
+            "editor": "select",
+            "default": "substring",
+            "enum": ["substring", "word", "regex"],
+            "enumTitles": ["Substring", "Whole word", "Regex"]
+        },
+        "caseSensitive": {
+            "title": "Case-sensitive matching",
+            "type": "boolean",
+            "description": "Match intent phrases and custom patterns case-sensitively. Off by default.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "requireTopicMatch": {
+            "title": "Require a topic keyword match",
+            "type": "boolean",
+            "description": "When on, a lead must match at least one topic keyword AND an intent phrase. Turn off to return any intent match (much noisier).",
+            "editor": "checkbox",
+            "default": true
+        },
+        "ignoreKeywords": {
+            "title": "Ignore keywords",
+            "type": "array",
+            "description": "Skip any tweet that contains one of these words (e.g. giveaway, hiring, airdrop, promo).",
+            "editor": "stringList",
+            "default": []
+        },
+        "matchInBio": {
+            "title": "Also match the author's bio",
+            "type": "boolean",
+            "description": "Run intent and topic detection over the author's profile bio as well as the tweet. Each lead records whether it matched in the tweet, the bio, or both.",
+            "editor": "checkbox",
+            "default": true
+        },
+        "minRelevance": {
+            "title": "Minimum relevance score",
+            "type": "integer",
+            "description": "Only return leads scoring at or above this value (0–100). Every lead's score blends four signals: intent strength, topic-keyword matches, recency, and engagement — see scoreBreakdown on each row. Guide: 0 = keep all matches (most volume); 40–55 = balanced quality (good default); 60–75 = only strong, on-topic, high-intent leads; 80+ = very strict, fewer but hottest leads.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 100,
+            "sectionCaption": "4. Quality & filters",
+            "sectionDescription": "Quality gates and author filters applied to every candidate lead."
+        },
+        "enrichAuthor": {
+            "title": "Enrich author profile",
+            "type": "boolean",
+            "description": "Fetch each lead author's followers, following, verified/blue status, account age, tweet count, bio, and location, and attach it as authorProfile. Auto-enabled when any author gate below is set.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "minFollowers": {
+            "title": "Minimum followers",
+            "type": "integer",
+            "description": "Drop leads whose author has fewer than this many followers. 0 = no minimum. Enables author enrichment automatically.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "minAccountAgeDays": {
+            "title": "Minimum account age (days)",
+            "type": "integer",
+            "description": "Drop leads whose author account is younger than this many days (filters throwaways). 0 = no minimum. Enables author enrichment automatically.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "mustBeVerified": {
+            "title": "Only verified / Blue accounts",
+            "type": "boolean",
+            "description": "Only return leads from verified or X Premium (Blue) accounts. Enables author enrichment automatically.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "maxFollowingRatio": {
+            "title": "Max following-to-followers ratio (bot heuristic)",
+            "type": "integer",
+            "description": "Drop accounts whose following/followers ratio exceeds this value (accounts that follow far more than follow back are often bots/spam). 0 = disabled. Enables author enrichment automatically.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "useAuthorInfluence": {
+            "title": "Add author-influence bonus",
+            "type": "boolean",
+            "description": "Give higher-follower prospects a small ranking boost so influential leads rise to the top. Kept out of the core 0–100 score unless enabled; recorded as scoreBreakdown.authorInfluence.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "language": {
+            "title": "Language filter",
+            "type": "string",
+            "description": "Only keep tweets in this language (ISO code, e.g. en, es, de). Leave blank for any language.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "excludeRetweets": {
+            "title": "Exclude retweets",
+            "type": "boolean",
+            "description": "Skip pure retweets — they rarely represent the retweeter's own intent.",
+            "editor": "checkbox",
+            "default": true
+        },
+        "excludeReplies": {
+            "title": "Exclude replies",
+            "type": "boolean",
+            "description": "Skip tweets that are replies (does not affect the dedicated replies source).",
+            "editor": "checkbox",
+            "default": false
+        },
+        "includeSensitive": {
+            "title": "Include sensitive tweets",
+            "type": "boolean",
+            "description": "Include tweets flagged as possibly sensitive. Off by default.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "minLikes": {
+            "title": "Minimum likes",
+            "type": "integer",
+            "description": "Only keep tweets with at least this many likes. 0 = keep everything (recommended for fresh leads, which usually have few likes).",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "minEngagement": {
+            "title": "Minimum total engagement",
+            "type": "integer",
+            "description": "Only keep tweets whose combined likes + retweets + replies + quotes + views is at least this value. 0 = keep everything.",
+            "editor": "number",
+            "default": 0,
+            "minimum": 0
+        },
+        "authorAllowlist": {
+            "title": "Author allowlist",
+            "type": "array",
+            "description": "If set, only return leads from these @handles.",
+            "editor": "stringList",
+            "default": []
+        },
+        "authorDenylist": {
+            "title": "Author denylist",
+            "type": "array",
+            "description": "Never return leads from these @handles (e.g. your own accounts, known spammers).",
+            "editor": "stringList",
+            "default": []
+        },
+        "maxLeads": {
+            "title": "Max leads",
+            "type": "integer",
+            "description": "Stop after emitting this many leads. 0 = unlimited (bounded by the per-source scan cap). Paid only: free-plan accounts are blocked entirely and must upgrade to a paid Apify plan to access the data.",
+            "editor": "number",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "sectionCaption": "5. Delivery & limits",
+            "sectionDescription": "Incremental cursors, real-time delivery, and output size."
+        },
+        "sinceId": {
+            "title": "Since tweet ID (incremental floor)",
+            "type": "string",
+            "description": "Optional tweet ID (snowflake). Only return tweets newer than this ID. Scheduled runs also persist a per-source cursor automatically, so each run only emits new leads.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "perSourceScanCap": {
+            "title": "Per-source scan cap",
+            "type": "integer",
+            "description": "Maximum tweets to examine per source entry (per query, hashtag, handle, list, community, or target). Keeps runs memory-light and predictable.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 500,
+            "minimum": 1,
+            "maximum": 100000
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every lead is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new lead is also POSTed here (CRM, Slack incoming webhook, Zapier, Make, Google Sheets). Delivery failures are ignored so the run keeps producing dataset output.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full lead object; slack = Slack-friendly message with headline, score, intent, author, topics, and tweet link.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full lead)", "Slack message"]
+        },
+        "includeRaw": {
+            "title": "Include raw tweet JSON",
+            "type": "boolean",
+            "description": "Attach the full raw tweet object under the raw field (larger output).",
+            "editor": "checkbox",
+            "default": false
+        },
+        "maxRetries": {
+            "title": "Max retries (advanced)",
+            "type": "integer",
+            "description": "How many times to retry a transient upstream error (rate limit / 5xx) before giving up.",
+            "editor": "number",
+            "default": 5,
+            "minimum": 0,
+            "maximum": 20
+        },
+        "retryBaseDelayMs": {
+            "title": "Retry base delay ms (advanced)",
+            "type": "integer",
+            "description": "Base backoff delay in milliseconds; grows exponentially with each retry.",
+            "editor": "number",
+            "default": 2000,
+            "minimum": 0
+        },
+        "retryMaxDelayMs": {
+            "title": "Retry max delay ms (advanced)",
+            "type": "integer",
+            "description": "Maximum backoff delay in milliseconds between retries.",
+            "editor": "number",
+            "default": 30000,
+            "minimum": 0
+        }
+    }
+}

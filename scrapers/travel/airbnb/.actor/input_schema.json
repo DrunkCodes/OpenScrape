@@ -1,0 +1,211 @@
+{
+    "title": "Airbnb Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "collectListings": {
+            "title": "Collect listings for markets",
+            "type": "boolean",
+            "description": "Discover Airbnb listings for one or more markets. Switch this off if you only want host portfolios or to enrich links you already have.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true,
+            "sectionCaption": "🏠 Listings for markets",
+            "sectionDescription": "Discover stays in one or more markets. Each market returns its own set of listings, and every listing row is streamed straight to your dataset."
+        },
+        "locations": {
+            "title": "Markets",
+            "type": "array",
+            "description": "One market per row, e.g. \"Austin, TX\", \"Lisbon, Portugal\", \"Bali, Indonesia\". Add several to cover multiple markets in one run. Prices and availability are shown for the stay window below.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["Austin, TX"]
+        },
+        "maxListingsPerMarket": {
+            "title": "Max listings per market",
+            "type": "integer",
+            "description": "How many listings to take from each market. The starting value is just an example — raise it for deep coverage of a single market. NOTE: on the Apify free plan the sample is capped to a small number of results per run; paid plans get the full value you set here.",
+            "editor": "number",
+            "default": 100,
+            "prefill": 10,
+            "minimum": 1
+        },
+        "maxListings": {
+            "title": "Max listings in total",
+            "type": "integer",
+            "description": "Total listing rows to keep across all markets in this section. The highest-rated, most-reviewed stays are kept first. The starting value is just an example — raise it as high as you need. NOTE: the Apify free plan caps this to a small sample; upgrade to a paid plan for the full value you set here.",
+            "editor": "number",
+            "default": 500,
+            "prefill": 15,
+            "minimum": 1
+        },
+        "includeHostDetails": {
+            "title": "Include host details on listing rows",
+            "type": "boolean",
+            "description": "Attach the owner's name, profile link, and superhost status to each listing row. Adds a little extra time per listing. Always on for the Host & portfolio view.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+
+        "collectHosts": {
+            "title": "Build host & portfolio view",
+            "type": "boolean",
+            "description": "Group the collected listings by owner to find professional operators and multi-property managers. Switch this on to also export one row per host.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false,
+            "sectionCaption": "🧑‍💼 Host & portfolio view",
+            "sectionDescription": "Turn the same market coverage into one row per host: how many listings they run, their price band, average rating, and a sample stay. Great for lead lists and outreach."
+        },
+        "hostLocations": {
+            "title": "Markets to build portfolios from",
+            "type": "array",
+            "description": "One market per row, e.g. \"Austin, TX\". Leave empty to reuse the markets from the Listings section. Markets shared with the Listings section are only collected once.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["Austin, TX"]
+        },
+        "maxHosts": {
+            "title": "Max hosts",
+            "type": "integer",
+            "description": "How many host rows to keep. Hosts with the most listings are kept first. The starting value is just an example — raise it as high as you need. NOTE: the Apify free plan caps this to a small sample; upgrade to a paid plan for the full value you set here.",
+            "editor": "number",
+            "default": 100,
+            "prefill": 10,
+            "minimum": 1
+        },
+
+        "enrichListings": {
+            "title": "Enrich listing URLs",
+            "type": "boolean",
+            "description": "Have a list of Airbnb listing links already? Switch this on to turn each link into a full, clean row with pricing, capacity, ratings, and owner attribution.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false,
+            "sectionCaption": "🔗 Enrich listing URLs",
+            "sectionDescription": "Paste listing links you already have and get a full row back for each one — perfect for backfilling a CRM or spreadsheet."
+        },
+        "listingUrls": {
+            "title": "Listing URLs",
+            "type": "array",
+            "description": "One listing link per row, for example https://www.airbnb.com/rooms/12345678. Each link returns one listing row with owner attribution and extra details.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "maxListingsFromUrls": {
+            "title": "Max listings from URLs",
+            "type": "integer",
+            "description": "How many of the supplied links to process in this run. The starting value is just an example — raise it as high as you need. NOTE: the Apify free plan caps this to a small sample; upgrade to a paid plan for the full value you set here.",
+            "editor": "number",
+            "default": 200,
+            "prefill": 10,
+            "minimum": 1
+        },
+
+        "checkIn": {
+            "title": "Check-in date",
+            "type": "string",
+            "description": "Optional. YYYY-MM-DD. Leave empty to use a sensible upcoming stay window automatically. Prices reflect the selected stay window.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": "",
+            "sectionCaption": "📅 Stay window & guests",
+            "sectionDescription": "The stay window and guest count that prices and availability are shown for. Applies to every market in the Listings and Host sections."
+        },
+        "checkOut": {
+            "title": "Check-out date",
+            "type": "string",
+            "description": "Optional. YYYY-MM-DD. Must be after the check-in date.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "adults": {
+            "title": "Guests (adults)",
+            "type": "integer",
+            "description": "Number of adult guests for the stay window. Affects which stays qualify and the displayed price.",
+            "editor": "number",
+            "default": 2,
+            "prefill": 2,
+            "minimum": 1,
+            "maximum": 16
+        },
+        "roomTypes": {
+            "title": "Room types",
+            "type": "array",
+            "description": "Optional. Restrict the market search to specific room types. Leave empty for all types.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["entire_home", "private_room", "shared_room"],
+                "enumTitles": ["Entire home / apt", "Private room", "Shared room"]
+            },
+            "default": []
+        },
+
+        "maxItems": {
+            "title": "Max rows (all sections)",
+            "type": "integer",
+            "description": "Overall ceiling on the number of rows saved in this run, across listings, hosts, and enriched links. The starting value is just an example — raise it as high as you need. NOTE: on the Apify free plan the run is capped to a small sample; paid plans get the full value you set here.",
+            "editor": "number",
+            "default": 1000,
+            "prefill": 100,
+            "minimum": 1,
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Global limits and reliability. Results are always saved to the dataset as they are collected, so memory stays light on long runs."
+        },
+        "maxRetries": {
+            "title": "Max retries",
+            "type": "integer",
+            "description": "How many times to retry an item when the market is temporarily busy or rate limited.",
+            "editor": "number",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 10
+        },
+
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every row is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new row is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets, n8n).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": "",
+            "sectionCaption": "🔔 Webhook",
+            "sectionDescription": "Push every finished row to your own URL the moment it is collected. Failures never stop the run."
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = the full row object. slack = a Slack-friendly message payload.",
+            "editor": "select",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full row)", "Slack message"],
+            "default": "json",
+            "prefill": "json"
+        },
+
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable market data at scale. Change this only if you need a different country or your own connection.",
+            "editor": "proxy",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential US proxy is on by default. A residential connection is recommended for reliable results.",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

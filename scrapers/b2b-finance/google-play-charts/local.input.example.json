@@ -1,0 +1,11 @@
+{
+    "enableAppSearch": true,
+    "searchQueries": ["spotify", "minecraft"],
+    "searchMaxResults": 5,
+    "enableTopCharts": true,
+    "chartCollections": ["top_free", "top_grossing"],
+    "chartCategory": "GAME",
+    "chartsMaxResults": 10,
+    "country": "US",
+    "language": "en"
+}

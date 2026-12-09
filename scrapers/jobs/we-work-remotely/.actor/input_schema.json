@@ -1,0 +1,133 @@
+{
+    "title": "We Work Remotely Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobSearch": {
+            "title": "Job search",
+            "type": "boolean",
+            "description": "Search live We Work Remotely jobs by keyword and category. Enabled by default.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Run keyword searches across remote job categories. Each run streams title, company, location, category, posting date, and description to your dataset in real time.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Search terms matched against job title, company, and description (e.g. python, react, customer support). Empty = all jobs in the selected categories.",
+            "editor": "stringList",
+            "default": ["python"],
+            "prefill": ["python"]
+        },
+        "jobCategories": {
+            "title": "Job categories",
+            "type": "array",
+            "description": "Limit search to these We Work Remotely categories. Empty = all categories.",
+            "editor": "stringList",
+            "default": ["remote-programming-jobs"],
+            "prefill": ["remote-programming-jobs"]
+        },
+        "jobLocation": {
+            "title": "Location filter",
+            "type": "string",
+            "description": "Optional filter on the job region (e.g. Worldwide, Americas, Europe, USA Only). Partial match.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobCompany": {
+            "title": "Company filter",
+            "type": "string",
+            "description": "Optional filter on company name. Partial match.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return jobs posted within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per search",
+            "type": "integer",
+            "description": "Maximum jobs to return per keyword/category combination (1-200). Default 10 for fast demo runs.",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "searchFetchFullDetails": {
+            "title": "Enrich with full details",
+            "type": "boolean",
+            "description": "Adds full job description, apply link, company profile, and headquarters to each row. Adds a little extra time per record. Off = fast cards from the listing feed.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "enableScrapeByUrl": {
+            "title": "Job links",
+            "type": "boolean",
+            "description": "Collect structured data from individual We Work Remotely job page URLs.",
+            "sectionCaption": "🔗 Job links",
+            "sectionDescription": "Paste We Work Remotely job URLs to collect title, company, location, category, posting date, and full description on every row.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "jobUrls": {
+            "title": "Job URLs",
+            "type": "array",
+            "description": "We Work Remotely job page URLs (https://weworkremotely.com/remote-jobs/...) to collect.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional HTTPS endpoint. Each record is always saved to the dataset — the webhook sends an additional real-time POST per job (CRM, Slack, Zapier, Make, custom pipelines).",
+            "sectionCaption": "⚙️ Output & delivery",
+            "sectionDescription": "Streaming and webhooks. Every record is always written to your Apify dataset in real time. Free trial: 2 results per run on the free plan.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full job record. slack = compact Slack incoming-webhook message.",
+            "editor": "select",
+            "default": "json",
+            "prefill": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify proxy configuration. Residential US proxy is recommended for consistent results on large runs.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Residential US proxy recommended for reliable, high-volume runs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

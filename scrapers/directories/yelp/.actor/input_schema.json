@@ -1,0 +1,1076 @@
+{
+    "title": "Yelp Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "maxItems": {
+            "title": "Default max items per feature",
+            "type": "integer",
+            "description": "Fallback cap per feature when a feature-specific limit is not set.",
+            "sectionCaption": "⚙️ General",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "enableBusinessSearch": {
+            "title": "Business Search",
+            "type": "boolean",
+            "description": "Search Yelp by keyword and location.",
+            "sectionCaption": "🔍 Business Search",
+            "sectionDescription": "Search by keyword and location. Enabled by default.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "searchQueries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "Queries in \"keyword :: location\" format, e.g. \"dentists :: Miami, FL\".",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "dentists :: Miami, FL"
+            ]
+        },
+        "searchKeywords": {
+            "title": "Search keywords (cross-product)",
+            "type": "array",
+            "description": "Alternative to searchQueries — combined with searchLocations.",
+            "editor": "stringList",
+            "default": []
+        },
+        "searchLocations": {
+            "title": "Search locations (cross-product)",
+            "type": "array",
+            "description": "Locations paired with searchKeywords (every keyword × every location).",
+            "editor": "stringList",
+            "default": []
+        },
+        "searchUrls": {
+            "title": "Direct search URLs",
+            "type": "array",
+            "description": "Full Yelp search result URLs to scrape directly.",
+            "editor": "stringList",
+            "default": []
+        },
+        "searchMaxResultsPerQuery": {
+            "title": "Max results per query",
+            "type": "integer",
+            "description": "Maximum businesses to return per query or URL (1–240).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 240,
+            "editor": "number"
+        },
+        "searchPage": {
+            "title": "Start page",
+            "type": "integer",
+            "description": "First search results page to scrape (1-based).",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "searchMaxPages": {
+            "title": "Max pages per query",
+            "type": "integer",
+            "description": "Number of search result pages to crawl per query.",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "searchSort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How Yelp sorts search results.",
+            "default": "recommended",
+            "editor": "select",
+            "enum": [
+                "recommended",
+                "rating",
+                "review_count",
+                "distance"
+            ],
+            "enumTitles": [
+                "Recommended",
+                "Highest rated",
+                "Most reviewed",
+                "Distance"
+            ]
+        },
+        "searchCategory": {
+            "title": "Category filter",
+            "type": "string",
+            "description": "Yelp category slug or cflt code to restrict search results.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchPrice": {
+            "title": "Price range",
+            "type": "string",
+            "description": "Filter by price tier.",
+            "default": "",
+            "editor": "select",
+            "enum": [
+                "",
+                "$",
+                "$$",
+                "$$$",
+                "$$$$"
+            ],
+            "enumTitles": [
+                "Any",
+                "$",
+                "$$",
+                "$$$",
+                "$$$$"
+            ]
+        },
+        "searchOpenNow": {
+            "title": "Open now",
+            "type": "boolean",
+            "description": "Only show businesses open right now.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "searchOpenAt": {
+            "title": "Open at time",
+            "type": "string",
+            "description": "Filter businesses open at a specific time (HH:mm, 24-hour).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchOpenOn": {
+            "title": "Open on day",
+            "type": "string",
+            "description": "Filter businesses open on a specific day, e.g. Monday.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "searchAttributes": {
+            "title": "Business attributes",
+            "type": "array",
+            "description": "Yelp attribute filters, e.g. hot_and_new, offers_delivery, wheelchair_accessible.",
+            "editor": "stringList",
+            "default": []
+        },
+        "searchDistance": {
+            "title": "Distance radius (miles)",
+            "type": "number",
+            "description": "Search radius in miles. 0 = Yelp default.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "searchRating": {
+            "title": "Minimum Yelp rating filter",
+            "type": "number",
+            "description": "Yelp-native minimum rating filter (e.g. 4, 4.5). 0 = off.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 5,
+            "editor": "number"
+        },
+        "searchEnrichContacts": {
+            "title": "Enrich contacts from detail pages",
+            "type": "boolean",
+            "description": "Fetch full phone, website, and optional email for each search result. Richer data, slightly slower.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "searchIncludeSponsored": {
+            "title": "Include sponsored results",
+            "type": "boolean",
+            "description": "Include ad/sponsored rows in search output. Use Result filters → Exclude sponsored to drop them.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "enableBusinessDetails": {
+            "title": "Business Details",
+            "type": "boolean",
+            "description": "Scrape full contact profiles for specific business URLs.",
+            "sectionCaption": "📋 Business Details",
+            "sectionDescription": "Full contact profile, hours, amenities, and operational data.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "businessUrls": {
+            "title": "Business URLs",
+            "type": "array",
+            "description": "Full Yelp /biz/... URLs to scrape.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "https://www.yelp.com/biz/franklin-barbecue-austin"
+            ]
+        },
+        "businessAliases": {
+            "title": "Business aliases (slugs)",
+            "type": "array",
+            "description": "Yelp business slug only, e.g. joes-pizza-brooklyn.",
+            "editor": "stringList",
+            "default": []
+        },
+        "encBizIds": {
+            "title": "Encoded business IDs",
+            "type": "array",
+            "description": "Yelp encoded business IDs (encBizId) for the fastest, most reliable lookups.",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeHours": {
+            "title": "Include hours",
+            "type": "boolean",
+            "description": "Include full weekly operating hours.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includeAmenities": {
+            "title": "Include amenities",
+            "type": "boolean",
+            "description": "Include amenities and highlights.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includePhotos": {
+            "title": "Include inline photos",
+            "type": "boolean",
+            "description": "Include photo URLs on the details row (or use Business Photos feature).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "includeMenu": {
+            "title": "Include menu",
+            "type": "boolean",
+            "description": "Include menu URL and parseable menu items when available.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "includeRatingDistribution": {
+            "title": "Include rating distribution",
+            "type": "boolean",
+            "description": "Include star rating histogram (1–5 stars).",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includeSocialLinks": {
+            "title": "Include social links",
+            "type": "boolean",
+            "description": "Include Facebook, Instagram, and other social links when listed.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includeServiceArea": {
+            "title": "Include service area",
+            "type": "boolean",
+            "description": "Include service area for contractors and mobile businesses.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "includePaymentMethods": {
+            "title": "Include payment methods",
+            "type": "boolean",
+            "description": "Include accepted payment types when listed.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "detailsIncludeEmailFromWebsite": {
+            "title": "Enrich email (Details only override)",
+            "type": "boolean",
+            "description": "Override global email enrichment setting for Business Details only.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "enableBusinessReviews": {
+            "title": "Business Reviews",
+            "type": "boolean",
+            "description": "Scrape paginated customer reviews for specific businesses.",
+            "sectionCaption": "⭐ Business Reviews",
+            "sectionDescription": "Collect review text, ratings, and metadata with Yelp-native and post-scrape filters.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "reviewsEncBizIds": {
+            "title": "Review business IDs (encBizId)",
+            "type": "array",
+            "description": "Encoded business IDs to fetch reviews for.",
+            "editor": "stringList",
+            "default": []
+        },
+        "reviewsBusinessUrls": {
+            "title": "Review business URLs",
+            "type": "array",
+            "description": "Yelp /biz/... URLs to fetch reviews for.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "https://www.yelp.com/biz/franklin-barbecue-austin"
+            ]
+        },
+        "reviewsMaxPerBusiness": {
+            "title": "Max reviews per business",
+            "type": "integer",
+            "description": "Maximum reviews to collect per business (1–500).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 500,
+            "editor": "number"
+        },
+        "reviewsSortBy": {
+            "title": "Review sort",
+            "type": "string",
+            "description": "How Yelp sorts reviews.",
+            "default": "DATE_DESC",
+            "editor": "select",
+            "enum": [
+                "DATE_DESC",
+                "DATE_ASC",
+                "RATING_DESC",
+                "RATING_ASC",
+                "ELITE",
+                "LOWEST_RATED"
+            ],
+            "enumTitles": [
+                "Newest first",
+                "Oldest first",
+                "Highest rated",
+                "Lowest rated",
+                "Elite reviewers",
+                "Lowest rated (Yelp)"
+            ]
+        },
+        "reviewsFilterByRating": {
+            "title": "Star ratings to include",
+            "type": "array",
+            "description": "Subset of star ratings to fetch (1–5). Default: all stars.",
+            "editor": "json",
+            "default": [
+                5,
+                4,
+                3,
+                2,
+                1
+            ]
+        },
+        "reviewsLanguage": {
+            "title": "Review language",
+            "type": "string",
+            "description": "Language code for reviews.",
+            "default": "en",
+            "editor": "textfield"
+        },
+        "reviewsMinConfidence": {
+            "title": "Minimum confidence",
+            "type": "string",
+            "description": "Yelp review confidence level filter.",
+            "default": "HIGH_CONFIDENCE",
+            "editor": "select",
+            "enum": [
+                "HIGH_CONFIDENCE",
+                "LOW_CONFIDENCE"
+            ],
+            "enumTitles": [
+                "High confidence",
+                "Low confidence"
+            ]
+        },
+        "reviewsDateFrom": {
+            "title": "Reviews from date",
+            "type": "string",
+            "description": "ISO date — skip reviews older than this (post-scrape filter).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "reviewsDateTo": {
+            "title": "Reviews to date",
+            "type": "string",
+            "description": "ISO date — skip reviews newer than this (post-scrape filter).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "reviewsMinWordCount": {
+            "title": "Minimum word count",
+            "type": "integer",
+            "description": "Skip reviews shorter than this many words.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "reviewsKeywordsInclude": {
+            "title": "Keywords to include",
+            "type": "array",
+            "description": "Keep reviews whose body contains any of these keywords.",
+            "editor": "stringList",
+            "default": []
+        },
+        "reviewsKeywordsExclude": {
+            "title": "Keywords to exclude",
+            "type": "array",
+            "description": "Drop reviews whose body contains any of these keywords.",
+            "editor": "stringList",
+            "default": []
+        },
+        "reviewsEliteOnly": {
+            "title": "Elite reviewers only",
+            "type": "boolean",
+            "description": "Only keep reviews from Yelp Elite reviewers.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "reviewsWithPhotosOnly": {
+            "title": "Reviews with photos only",
+            "type": "boolean",
+            "description": "Only keep reviews that include photos.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "reviewsWithTextOnly": {
+            "title": "Reviews with text only",
+            "type": "boolean",
+            "description": "Drop rating-only reviews with no text body.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "reviewsMinRating": {
+            "title": "Per-review minimum stars",
+            "type": "integer",
+            "description": "Post-scrape filter: minimum star rating per review. 0 = off.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 5,
+            "editor": "number"
+        },
+        "reviewsMaxRating": {
+            "title": "Per-review maximum stars",
+            "type": "integer",
+            "description": "Post-scrape filter: maximum star rating per review. 5 = off.",
+            "default": 5,
+            "minimum": 0,
+            "maximum": 5,
+            "editor": "number"
+        },
+        "reviewsIncludeBusinessContact": {
+            "title": "Attach business contact to each review",
+            "type": "boolean",
+            "description": "Include business name, phone, website, and rating on each review row.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "enableBusinessPhotos": {
+            "title": "Business Photos",
+            "type": "boolean",
+            "description": "Scrape photo URLs and captions for specific businesses.",
+            "sectionCaption": "📷 Business Photos",
+            "sectionDescription": "Collect photo URLs, captions, and metadata.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "photosEncBizIds": {
+            "title": "Photo business IDs (encBizId)",
+            "type": "array",
+            "description": "Encoded business IDs to fetch photos for.",
+            "editor": "stringList",
+            "default": []
+        },
+        "photosBusinessUrls": {
+            "title": "Photo business URLs",
+            "type": "array",
+            "description": "Yelp /biz/... URLs to fetch photos for.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "https://www.yelp.com/biz/franklin-barbecue-austin"
+            ]
+        },
+        "photosMaxPerBusiness": {
+            "title": "Max photos per business",
+            "type": "integer",
+            "description": "Maximum photos to collect per business (1–100).",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "photosSortBy": {
+            "title": "Photo sort",
+            "type": "string",
+            "description": "How to sort photos.",
+            "default": "newest",
+            "editor": "select",
+            "enum": [
+                "newest",
+                "oldest",
+                "highest_rated"
+            ],
+            "enumTitles": [
+                "Newest",
+                "Oldest",
+                "Highest rated"
+            ]
+        },
+        "photosDateFrom": {
+            "title": "Photos from date",
+            "type": "string",
+            "description": "Upload date lower bound (ISO date).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "photosDateTo": {
+            "title": "Photos to date",
+            "type": "string",
+            "description": "Upload date upper bound (ISO date).",
+            "default": "",
+            "editor": "textfield"
+        },
+        "photosCategory": {
+            "title": "Photo category",
+            "type": "string",
+            "description": "Filter photos by category.",
+            "default": "",
+            "editor": "select",
+            "enum": [
+                "",
+                "food",
+                "menu",
+                "inside",
+                "outside",
+                "all"
+            ],
+            "enumTitles": [
+                "Any",
+                "Food",
+                "Menu",
+                "Inside",
+                "Outside",
+                "All"
+            ]
+        },
+        "photosWithCaptionOnly": {
+            "title": "Photos with caption only",
+            "type": "boolean",
+            "description": "Only keep photos that have a caption.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "photosIncludeUserInfo": {
+            "title": "Include photographer info",
+            "type": "boolean",
+            "description": "Include photographer name and profile URL when available.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "photosIncludeBusinessContact": {
+            "title": "Attach business contact to each photo",
+            "type": "boolean",
+            "description": "Include business name and phone on each photo row.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Paste any Yelp URL — search, business, reviews, photos, category, or events.",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Pass any Yelp URL and auto-detect what to extract.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "Yelp URLs",
+            "type": "array",
+            "description": "Yelp URLs to scrape when Scrape By URL is enabled.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "https://www.yelp.com/biz/tartine-bakery-san-francisco"
+            ]
+        },
+        "scrapeExtractType": {
+            "title": "Extract type",
+            "type": "string",
+            "description": "Force extraction type or use auto-detection.",
+            "default": "auto",
+            "editor": "select",
+            "enum": [
+                "auto",
+                "search",
+                "business",
+                "reviews",
+                "photos",
+                "category",
+                "events"
+            ],
+            "enumTitles": [
+                "Auto-detect",
+                "Search",
+                "Business",
+                "Reviews",
+                "Photos",
+                "Category",
+                "Events"
+            ]
+        },
+        "scrapeMaxPages": {
+            "title": "Max pages",
+            "type": "integer",
+            "description": "Maximum pages to crawl for paginated list URLs.",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 20,
+            "editor": "number"
+        },
+        "scrapeInheritFeatureFilters": {
+            "title": "Inherit feature filters",
+            "type": "boolean",
+            "description": "Apply relevant filters from other sections based on detected page type.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "enableCategoryBrowse": {
+            "title": "Category Browse",
+            "type": "boolean",
+            "description": "List businesses in a Yelp category for a location.",
+            "sectionCaption": "📂 Category Browse",
+            "sectionDescription": "List businesses in a category with Yelp-native and post-scrape filters.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "categoryUrls": {
+            "title": "Category URLs",
+            "type": "array",
+            "description": "Full Yelp category page URLs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "categoryNames": {
+            "title": "Category names",
+            "type": "array",
+            "description": "Category names, e.g. Plumbers, Coffee & Tea. Requires categoryLocation.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "Plumbers"
+            ]
+        },
+        "categoryLocation": {
+            "title": "Category location",
+            "type": "string",
+            "description": "Location for categoryNames searches, e.g. Denver, CO.",
+            "default": "",
+            "editor": "textfield",
+            "prefill": "Denver, CO"
+        },
+        "categoryMaxBusinesses": {
+            "title": "Max businesses",
+            "type": "integer",
+            "description": "Maximum businesses to return per category (1–240).",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 240,
+            "editor": "number"
+        },
+        "categorySort": {
+            "title": "Sort order",
+            "type": "string",
+            "description": "How Yelp sorts category results.",
+            "default": "recommended",
+            "editor": "select",
+            "enum": [
+                "recommended",
+                "rating",
+                "review_count",
+                "distance"
+            ],
+            "enumTitles": [
+                "Recommended",
+                "Highest rated",
+                "Most reviewed",
+                "Distance"
+            ]
+        },
+        "categoryPrice": {
+            "title": "Price range",
+            "type": "string",
+            "description": "Filter by price tier.",
+            "default": "",
+            "editor": "select",
+            "enum": [
+                "",
+                "$",
+                "$$",
+                "$$$",
+                "$$$$"
+            ],
+            "enumTitles": [
+                "Any",
+                "$",
+                "$$",
+                "$$$",
+                "$$$$"
+            ]
+        },
+        "categoryOpenNow": {
+            "title": "Open now",
+            "type": "boolean",
+            "description": "Only show businesses open right now.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "categoryAttributes": {
+            "title": "Business attributes",
+            "type": "array",
+            "description": "Yelp attribute filters for category browse.",
+            "editor": "stringList",
+            "default": []
+        },
+        "categoryDistance": {
+            "title": "Distance radius (miles)",
+            "type": "number",
+            "description": "Search radius in miles. 0 = Yelp default.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "categoryRating": {
+            "title": "Minimum Yelp rating filter",
+            "type": "number",
+            "description": "Yelp-native minimum rating filter. 0 = off.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 5,
+            "editor": "number"
+        },
+        "categoryEnrichContacts": {
+            "title": "Enrich contacts from detail pages",
+            "type": "boolean",
+            "description": "Fetch full phone, website, and optional email for each category result.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "categoryIncludeSubcategories": {
+            "title": "Include subcategories",
+            "type": "boolean",
+            "description": "Drill into subcategories when the category URL supports it.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "enableEvents": {
+            "title": "Events",
+            "type": "boolean",
+            "description": "Scrape Yelp event listings by location or URL.",
+            "sectionCaption": "🎟️ Events",
+            "sectionDescription": "Collect event listings with date, venue, and pricing filters.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "eventsLocation": {
+            "title": "Events location",
+            "type": "string",
+            "description": "City or region to search for events.",
+            "default": "",
+            "editor": "textfield",
+            "prefill": "Paris"
+        },
+        "eventsUrls": {
+            "title": "Event URLs",
+            "type": "array",
+            "description": "Direct Yelp event page URLs.",
+            "editor": "stringList",
+            "default": []
+        },
+        "eventsMaxItems": {
+            "title": "Max events",
+            "type": "integer",
+            "description": "Maximum events to collect.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200,
+            "editor": "number"
+        },
+        "eventsDateFrom": {
+            "title": "Events from date",
+            "type": "string",
+            "description": "ISO date — skip events before this date.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "eventsDateTo": {
+            "title": "Events to date",
+            "type": "string",
+            "description": "ISO date — skip events after this date.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "eventsFreeOnly": {
+            "title": "Free events only",
+            "type": "boolean",
+            "description": "Only keep free events.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "eventsCategory": {
+            "title": "Event category",
+            "type": "string",
+            "description": "Filter by event category, e.g. Music, Food.",
+            "default": "",
+            "editor": "textfield"
+        },
+        "eventsSortBy": {
+            "title": "Event sort",
+            "type": "string",
+            "description": "How to sort events.",
+            "default": "date",
+            "editor": "select",
+            "enum": [
+                "date",
+                "popular",
+                "distance"
+            ],
+            "enumTitles": [
+                "Date",
+                "Popular",
+                "Distance"
+            ]
+        },
+        "eventsKeywordsInclude": {
+            "title": "Keywords to include",
+            "type": "array",
+            "description": "Keep events whose title or description contains any keyword.",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableFullPipeline": {
+            "title": "Full Pipeline (Search → Enrich → Reviews)",
+            "type": "boolean",
+            "description": "One-shot lead gen: search, enrich contacts, optionally fetch reviews.",
+            "sectionCaption": "🚀 Full Pipeline",
+            "sectionDescription": "Search → full contact profile (+ optional email/reviews) in one run.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "pipelineQueries": {
+            "title": "Pipeline queries",
+            "type": "array",
+            "description": "Queries in \"keyword :: location\" format for the pipeline.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": [
+                "dentists :: Phoenix, AZ"
+            ]
+        },
+        "pipelineMaxBusinesses": {
+            "title": "Max businesses",
+            "type": "integer",
+            "description": "Maximum total businesses in the pipeline run.",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 240,
+            "editor": "number"
+        },
+        "pipelineFetchReviews": {
+            "title": "Also fetch reviews",
+            "type": "boolean",
+            "description": "Scrape reviews for each business after enrichment.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "pipelineReviewsMax": {
+            "title": "Reviews per business",
+            "type": "integer",
+            "description": "Maximum reviews per business when pipeline reviews are enabled.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "pipelineIncludeEmail": {
+            "title": "Include email enrichment",
+            "type": "boolean",
+            "description": "Enable website email enrichment during the pipeline.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "includeEmailFromWebsite": {
+            "title": "Enrich email from business website",
+            "type": "boolean",
+            "description": "When enabled, visit the business website (contact/about pages) to find an email address. Email is not listed on Yelp profiles.",
+            "sectionCaption": "📇 Contact enrichment",
+            "sectionDescription": "Optional website crawl for email addresses. Bounded to a few pages per business.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "emailMaxContactPages": {
+            "title": "Max website pages to scan",
+            "type": "integer",
+            "description": "Maximum pages to fetch per business website when email enrichment is enabled (1–10).",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 10,
+            "editor": "number"
+        },
+        "emailTimeoutSeconds": {
+            "title": "Website timeout (seconds)",
+            "type": "integer",
+            "description": "Per-website timeout for email enrichment requests.",
+            "default": 15,
+            "minimum": 5,
+            "maximum": 60,
+            "editor": "number"
+        },
+        "filterPreset": {
+            "title": "Filter preset",
+            "type": "string",
+            "description": "Apply a named filter preset. Explicit fields below override preset values when set.",
+            "sectionCaption": "🔎 Result filters",
+            "sectionDescription": "Post-scrape filters applied to business rows from Search, Details, Category Browse, and URL scraper.",
+            "editor": "select",
+            "default": "none",
+            "enum": [
+                "none",
+                "lead_gen",
+                "seo_audit",
+                "high_rating",
+                "custom"
+            ],
+            "enumTitles": [
+                "None",
+                "Lead generation",
+                "SEO audit",
+                "High rating only",
+                "Custom (use fields below)"
+            ]
+        },
+        "filterMinRating": {
+            "title": "Minimum rating",
+            "type": "number",
+            "description": "Skip businesses below this star rating. 0 = off.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 5,
+            "editor": "number"
+        },
+        "filterMaxRating": {
+            "title": "Maximum rating",
+            "type": "number",
+            "description": "Skip businesses above this star rating. 5 = off.",
+            "default": 5,
+            "minimum": 0,
+            "maximum": 5,
+            "editor": "number"
+        },
+        "filterMinReviewCount": {
+            "title": "Minimum review count",
+            "type": "integer",
+            "description": "Skip businesses with fewer reviews than this. 0 = off.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "filterMaxReviewCount": {
+            "title": "Maximum review count",
+            "type": "integer",
+            "description": "Skip businesses with more reviews than this. 0 = no maximum.",
+            "default": 0,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "filterRequirePhone": {
+            "title": "Require phone number",
+            "type": "boolean",
+            "description": "Only keep businesses that have a phone number.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "filterRequireWebsite": {
+            "title": "Require website",
+            "type": "boolean",
+            "description": "Only keep businesses that have a website URL.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "filterRequireEmail": {
+            "title": "Require email",
+            "type": "boolean",
+            "description": "Only keep businesses with an email (after website enrichment if enabled).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "filterExcludeClosed": {
+            "title": "Exclude permanently closed",
+            "type": "boolean",
+            "description": "Drop businesses marked as permanently closed on Yelp.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "filterExcludeAds": {
+            "title": "Exclude sponsored results",
+            "type": "boolean",
+            "description": "Drop sponsored/ad rows from search and category browse results.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "filterCategoriesInclude": {
+            "title": "Categories to include",
+            "type": "array",
+            "description": "Keep only businesses matching any of these categories (case-insensitive). Empty = all.",
+            "editor": "stringList",
+            "default": []
+        },
+        "filterCategoriesExclude": {
+            "title": "Categories to exclude",
+            "type": "array",
+            "description": "Drop businesses matching any of these categories (case-insensitive).",
+            "editor": "stringList",
+            "default": []
+        },
+        "filterMinCompletenessScore": {
+            "title": "Minimum data completeness score",
+            "type": "integer",
+            "description": "Minimum dataCompletenessScore (0–100) required to keep a business row. 0 = off.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 100,
+            "editor": "number"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset. When set, each new record is also sent (HTTP POST) to this URL in real time — perfect for CRMs, Slack, Zapier, Make, or Google Sheets.",
+            "sectionCaption": "📤 Real-time delivery (optional)",
+            "sectionDescription": "Stream results to your own endpoint as they are produced, in addition to the dataset.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook payload format",
+            "type": "string",
+            "description": "json = the full record object. slack = a ready-to-post Slack message.",
+            "editor": "select",
+            "default": "json",
+            "enum": [
+                "json",
+                "slack"
+            ],
+            "enumTitles": [
+                "JSON (full record)",
+                "Slack message"
+            ]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Connection is handled automatically for reliable results. Leave the default unless you have a specific requirement.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Managed automatically — no configuration needed for most runs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": [
+                    "RESIDENTIAL"
+                ],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "enableJobSearch": true,
+    "jobKeywords": ["software engineer"],
+    "jobLocation": "London",
+    "jobsPerQuery": 10,
+    "fetchFullDetails": false,
+    "enableCompanyJobs": false,
+    "companyNames": [],
+    "jobsPerCompany": 10,
+    "enableScrapeByUrl": false,
+    "jobUrls": [],
+    "webhookUrl": "",
+    "webhookFormat": "json",
+    "useProxy": true,
+    "outputFile": "output/local_results.json"
+}

@@ -1,0 +1,130 @@
+{
+    "title": "Wellfound Real-Time Data Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableCompanies": {
+            "title": "Companies",
+            "type": "boolean",
+            "description": "Collect startup company profiles: name, description, markets, size, location, badges, and open-jobs count. Companies come from the paginated startup directory, so volume is not limited to the live feed's pass size. On by default.",
+            "sectionCaption": "🏢 Companies",
+            "sectionDescription": "Collects startup company rows from the paginated startup directory — pages rotate, so runs beyond ~100 companies work fine. Keywords are recorded on each row as context.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "companyKeywords": {
+            "title": "Keywords (recorded as context)",
+            "type": "array",
+            "description": "Optional keywords stored on every company row so you can tag and filter your exports (e.g. \"AI\", \"fintech\"). They label the data; the directory itself covers all startups.",
+            "editor": "stringList",
+            "prefill": [],
+            "default": []
+        },
+        "feedMaxCompanies": {
+            "title": "Max companies this run",
+            "type": "integer",
+            "description": "Cap the number of company rows for this run. This is the main cost lever for companies. 0 = no cap (keep paginating until the directory is exhausted).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 0
+        },
+        "enableJobs": {
+            "title": "Jobs",
+            "type": "boolean",
+            "description": "Collect open job listings joined to their companies: title, salary, workplace type, location, and posting date. Job volume scales with this run's cap — pages of listings across roles and locations are collected until the cap is met. Off by default — turn on to include jobs.",
+            "sectionCaption": "💼 Jobs",
+            "sectionDescription": "Collects job rows joined to their companies. Listings rotate across roles, locations, and pages, so runs are not limited to a fixed pass size — set Max jobs this run to control volume and cost.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "jobKeywords": {
+            "title": "Keywords (recorded as context)",
+            "type": "array",
+            "description": "Optional keywords stored on every job row so you can tag and filter your exports (e.g. \"engineering\", \"sales\"). Keywords that clearly name a job family (engineering, sales, design, data, support…) also steer which role listings are collected first.",
+            "editor": "stringList",
+            "prefill": [],
+            "default": []
+        },
+        "feedMaxJobs": {
+            "title": "Max jobs this run",
+            "type": "integer",
+            "description": "Cap the number of job rows for this run. This is the main cost lever for jobs. 0 = no cap (keep collecting until listings are exhausted).",
+            "editor": "number",
+            "default": 10,
+            "prefill": 10,
+            "minimum": 0
+        },
+        "feedRemoteOnly": {
+            "title": "Remote jobs only",
+            "type": "boolean",
+            "description": "Keep only job rows marked remote.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "enablePeopleProfiles": {
+            "title": "People profiles",
+            "type": "boolean",
+            "description": "Collect public member profiles from the profile URLs below: name, headline, avatar, and public social links when displayed. Off by default — turn on and add profile URLs.",
+            "sectionCaption": "👤 People profiles",
+            "sectionDescription": "Paste public member profile URLs (wellfound.com/u/...) to collect people records as their own rows — useful for founder and recruiting outreach lists.",
+            "default": false,
+            "prefill": false,
+            "editor": "checkbox"
+        },
+        "peopleUrls": {
+            "title": "Profile URLs",
+            "type": "array",
+            "description": "Public member profile URLs to collect (only used when People profiles is enabled).",
+            "editor": "stringList",
+            "default": []
+        },
+        "enableLeadDetails": {
+            "title": "Enable lead details",
+            "type": "boolean",
+            "description": "Add lead contact details to each company row — website, email, phone, social profiles — when available. Every company is still exported even when no lead details are found (nothing is dropped). Adds a little extra time per company. On by default.",
+            "sectionCaption": "🎯 Lead details & output",
+            "sectionDescription": "Lead details are ADDED when available — every row is exported either way, so timing and pricing stay predictable. Run size is controlled by the per-section caps above. NOTE: On the Apify free plan results are capped to a small sample (2 results) per run — upgrade to a paid Apify plan to get full, unlimited data. Results stream to the dataset as they are finalized and can also be delivered to a webhook in real time.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also delivered to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable collection. Change here only if you need a different country or custom proxy URLs.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    },
+    "required": []
+}

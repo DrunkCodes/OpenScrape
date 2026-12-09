@@ -1,0 +1,31 @@
+{
+  "name": "linkedin-real-time-data",
+  "version": "1.0.0",
+  "description": "Apify Actor for fast, lightweight LinkedIn data: jobs, people profiles, companies, posts, and search. No browser.",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "npm run start:dev",
+    "start:dev": "node ./node_modules/tsx/dist/cli.mjs src/main.ts",
+    "start:local": "node ./node_modules/tsx/dist/cli.mjs src/localMain.ts",
+    "start:prod": "node dist/main.js",
+    "build": "node ./node_modules/typescript/lib/tsc.js && node -e \"require('fs').cpSync('src/discovery/scripts','dist/discovery/scripts',{recursive:true})\"",
+    "test:serp": "node ./node_modules/tsx/dist/cli.mjs serp-tests/run.ts all",
+    "test:serp:unit": "node ./node_modules/tsx/dist/cli.mjs serp-tests/run.ts unit",
+    "test:serp:live": "node ./node_modules/tsx/dist/cli.mjs serp-tests/run.ts live",
+    "test:serp:stress": "node ./node_modules/tsx/dist/cli.mjs serp-tests/stress.ts --iterations=15"
+  },
+  "dependencies": {
+    "apify": "^3.3.2",
+    "cheerio": "^1.0.0",
+    "got-scraping": "^4.0.12"
+  },
+  "devDependencies": {
+    "@apify/tsconfig": "^0.1.1",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+    "enableSearch": true,
+    "searchTasks": [
+        { "activity": "plombier", "location": "Paris 75015", "maxResults": 10 },
+        { "activity": "restaurant", "location": "Lyon 69003", "maxResults": 10 }
+    ],
+    "maxResultsPerTask": 10,
+    "enableLeadDetails": true,
+    "maxItems": 20,
+    "useProxy": true
+}

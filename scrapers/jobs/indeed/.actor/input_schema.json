@@ -1,0 +1,240 @@
+{
+    "title": "Indeed Job Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableJobSearch": {
+            "title": "Job search",
+            "type": "boolean",
+            "description": "Search Indeed Jobs by keyword, title, company, and location with filters.",
+            "sectionCaption": "💼 Job search",
+            "sectionDescription": "Search Indeed like you would in the app: keywords, title, company, location, experience level, employment type, workplace type, date posted, and sort order. Up to 1,000 jobs per keyword.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "jobKeywords": {
+            "title": "Job keywords",
+            "type": "array",
+            "description": "Main job search keywords — same as the Indeed Jobs search box. One search per keyword.",
+            "editor": "stringList",
+            "default": ["software engineer"],
+            "prefill": ["software engineer"]
+        },
+        "jobTitle": {
+            "title": "Job title",
+            "type": "string",
+            "description": "Title filter (e.g. \"Software Engineer\"). Combined with keywords for more precise results.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobCompany": {
+            "title": "Company",
+            "type": "string",
+            "description": "Company filter — search jobs at a specific company (e.g. \"Amazon\", \"Walmart\"). Leave empty for any company.",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "jobLocation": {
+            "title": "Job location",
+            "type": "string",
+            "description": "Location to search jobs in (e.g. \"United States\", \"New York, NY\", \"Remote\").",
+            "editor": "textfield",
+            "default": "United States",
+            "prefill": "United States"
+        },
+        "jobExperienceLevels": {
+            "title": "Experience levels",
+            "type": "array",
+            "description": "Filter jobs by experience level.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["entry_level", "mid_level", "senior_level"],
+                "enumTitles": ["Entry level", "Mid level", "Senior level"]
+            },
+            "default": [],
+            "prefill": []
+        },
+        "jobTypes": {
+            "title": "Job types",
+            "type": "array",
+            "description": "Filter jobs by employment type.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["fulltime", "parttime", "contract", "temporary", "internship"],
+                "enumTitles": ["Full-time", "Part-time", "Contract", "Temporary", "Internship"]
+            },
+            "default": [],
+            "prefill": []
+        },
+        "jobRemote": {
+            "title": "Workplace type",
+            "type": "array",
+            "description": "Filter jobs by on-site, remote, or hybrid.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["onsite", "remote", "hybrid"],
+                "enumTitles": ["On-site", "Remote", "Hybrid"]
+            },
+            "default": ["onsite", "remote", "hybrid"],
+            "prefill": ["onsite", "remote", "hybrid"]
+        },
+        "jobDatePosted": {
+            "title": "Date posted",
+            "type": "string",
+            "description": "Only return jobs posted within this window.",
+            "editor": "select",
+            "enum": ["any", "month", "week", "3days", "day"],
+            "enumTitles": ["Any time", "Past month", "Past week", "Past 3 days", "Past 24 hours"],
+            "default": "any",
+            "prefill": "any"
+        },
+        "jobSort": {
+            "title": "Sort jobs by",
+            "type": "string",
+            "description": "Relevance or most recent.",
+            "editor": "select",
+            "enum": ["relevance", "date"],
+            "enumTitles": ["Relevance", "Most recent"],
+            "default": "relevance",
+            "prefill": "relevance"
+        },
+        "jobsPerQuery": {
+            "title": "Jobs per keyword",
+            "type": "integer",
+            "description": "Maximum jobs to return per keyword (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "radiusMiles": {
+            "title": "Search radius (miles)",
+            "type": "integer",
+            "description": "Radius around the location for job search.",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 0,
+            "maximum": 100
+        },
+        "enableCompanyJobs": {
+            "title": "Company jobs",
+            "type": "boolean",
+            "description": "Collect open positions from specific employers on Indeed.",
+            "sectionCaption": "🏢 Company jobs",
+            "sectionDescription": "Gather all open roles from company profiles. Add one company name per row.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "companyNames": {
+            "title": "Company names",
+            "type": "array",
+            "description": "Employer names as listed on Indeed (e.g. \"Amazon\", \"Target\", \"FedEx\").",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "jobsPerCompany": {
+            "title": "Jobs per company",
+            "type": "integer",
+            "description": "Maximum jobs to return per company (1–1000).",
+            "editor": "number",
+            "default": 25,
+            "prefill": 25,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "enableScrapeByUrl": {
+            "title": "Job links",
+            "type": "boolean",
+            "description": "Collect structured data from individual Indeed job page links.",
+            "sectionCaption": "🔗 Job links",
+            "sectionDescription": "Paste one or more Indeed job page URLs to get full structured records with descriptions.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "jobUrls": {
+            "title": "Job URLs",
+            "type": "array",
+            "description": "Indeed job page URLs you want to collect.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "fetchJobDetails": {
+            "title": "Fetch full job details",
+            "type": "boolean",
+            "description": "Include each job's full description, benefits, and applicant count. Slightly slower but much richer.",
+            "sectionCaption": "⚙️ Output",
+            "sectionDescription": "Output options and global limits.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "includeRaw": {
+            "title": "Include extended data",
+            "type": "boolean",
+            "description": "Attach extended record data under the raw field. Larger output.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an additional real-time push. When set, each new record is also sent to this URL (CRM, Slack, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": "",
+            "prefill": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "country": {
+            "title": "Country",
+            "type": "string",
+            "description": "Target country market (e.g. us, uk, ca, au, de, fr).",
+            "editor": "textfield",
+            "default": "us",
+            "prefill": "us"
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Maximum total job records across all enabled modes.",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Residential US proxy recommended for best results and consistent throughput.",
+            "sectionCaption": "🌐 Connection (recommended)",
+            "sectionDescription": "Residential US proxy recommended for reliable, high-volume runs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

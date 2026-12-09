@@ -1,0 +1,12 @@
+{
+  "enableProSearch": true,
+  "searchTasks": [
+    { "category": "roofing", "location": "Austin, TX", "maxResults": 10 }
+  ],
+  "enableProfileDetails": false,
+  "enableReviews": false,
+  "enableLeadDetails": true,
+  "maxItems": 10,
+  "useProxy": true,
+  "outputFile": "output/local_results.json"
+}

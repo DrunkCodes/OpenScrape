@@ -1,0 +1,393 @@
+{
+    "title": "X Lists Manager",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "listTargets": {
+            "title": "List targets (IDs or URLs)",
+            "type": "array",
+            "description": "The lists to read. Paste list IDs and/or full x.com list URLs in the same field — e.g. 1234567890123456789 or https://x.com/i/lists/1234567890123456789. IDs are extracted from URLs automatically. Add as many as you like to batch many lists in one run. Leave empty if you only want to Manage lists (below). The prefilled ID (2043595344156504084) is a public list you can run right away to see the output.",
+            "sectionCaption": "📥 Read lists (public — no login needed)",
+            "sectionDescription": "Reading is public and uses no login. Add one or more lists, pick what to collect, and set per-list caps. Everything is streamed and de-duplicated within a run. Paid only: accounts on the Apify Free plan cannot access the data — upgrade to a paid Apify plan.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["2043595344156504084"]
+        },
+        "listScrapeType": {
+            "title": "What to collect per list",
+            "type": "array",
+            "description": "Pick any combination of parts to collect for each list: details (metadata), tweets (the list timeline), members (users on the list), and followers (users who follow the list). Defaults to the list timeline (tweets).",
+            "editor": "select",
+            "default": ["tweets"],
+            "prefill": ["tweets"],
+            "items": {
+                "type": "string",
+                "enum": ["details", "tweets", "members", "followers"],
+                "enumTitles": ["Details (metadata)", "Tweets (timeline)", "Members", "Followers"]
+            }
+        },
+        "maxItems": {
+            "title": "Max items (global)",
+            "type": "integer",
+            "description": "Hard cap on the total number of read records pushed across all lists and types this run. Protects against runaway large lists. 0 or blank uses the built-in default.",
+            "minimum": 0,
+            "default": 100000,
+            "editor": "number"
+        },
+        "maxUpstreamRequests": {
+            "title": "Max data requests per run (cost cap)",
+            "type": "integer",
+            "description": "Hard ceiling on the total number of upstream data requests this run makes, across every list and operation. Each request returns ~100 tweets/users, so this is the single lever to control subscription cost — e.g. 6 requests ≈ 500 tweets from one list. Once the ceiling is hit the run stops and keeps everything collected so far, and the log/summary note that it stopped early. Leave 0 for no limit (bounded by the per-list caps instead). Most useful when reading many lists at once.",
+            "minimum": 0,
+            "default": 0,
+            "editor": "number"
+        },
+        "maxTweetsPerList": {
+            "title": "Max tweets per list",
+            "type": "integer",
+            "description": "Cap on tweets collected from each list timeline. Defaults to 500 — increase it to any number you want, or set 0 for no per-list cap (bounded only by Max items and Max pages).",
+            "minimum": 0,
+            "default": 500,
+            "prefill": 500,
+            "editor": "number"
+        },
+        "maxMembersPerList": {
+            "title": "Max members per list",
+            "type": "integer",
+            "description": "Cap on members collected from each list. 0 means no per-list cap.",
+            "minimum": 0,
+            "default": 0,
+            "editor": "number"
+        },
+        "maxFollowersPerList": {
+            "title": "Max followers per list",
+            "type": "integer",
+            "description": "Cap on followers collected from each list. 0 means no per-list cap.",
+            "minimum": 0,
+            "default": 0,
+            "editor": "number"
+        },
+        "maxPagesPerList": {
+            "title": "Max pages per list/type",
+            "type": "integer",
+            "description": "Upstream cost control: the maximum number of cursor pages fetched per list and per type. Each page is one upstream request (~100 tweets/users per page), so this directly caps how many requests a run makes. The default of 10 comfortably covers the default 500 tweets per list (~6 pages) while stopping runaway pagination — most useful for members/followers, which have no per-list cap by default. If you raise the per-list limits (e.g. many more tweets) and want the full result, increase this too; the run logs a warning when it stops here with more data available.",
+            "minimum": 1,
+            "default": 10,
+            "editor": "number"
+        },
+
+        "filterLanguage": {
+            "title": "Language",
+            "type": "string",
+            "description": "Optional. Keep only list tweets in this language (ISO code, e.g. en, es, fr). Leave empty to keep all languages. Applied after fetching.",
+            "sectionCaption": "🔎 Tweet filters (applied to list tweets)",
+            "sectionDescription": "Optional client-side filters for the 'tweets' collection type. Every filter is optional; leave blank/off to disable it. Filters do not affect details, members, or followers.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "minLikes": {
+            "title": "Minimum likes",
+            "type": "integer",
+            "description": "Optional. Keep only tweets with at least this many likes. 0 disables this filter.",
+            "minimum": 0,
+            "default": 0,
+            "editor": "number"
+        },
+        "minRetweets": {
+            "title": "Minimum retweets",
+            "type": "integer",
+            "description": "Optional. Keep only tweets with at least this many retweets. 0 disables this filter.",
+            "minimum": 0,
+            "default": 0,
+            "editor": "number"
+        },
+        "minReplies": {
+            "title": "Minimum replies",
+            "type": "integer",
+            "description": "Optional. Keep only tweets with at least this many replies. 0 disables this filter.",
+            "minimum": 0,
+            "default": 0,
+            "editor": "number"
+        },
+        "excludeRetweets": {
+            "title": "Exclude retweets",
+            "type": "boolean",
+            "description": "Optional. Drop retweets from the list timeline results.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "excludeReplies": {
+            "title": "Exclude replies",
+            "type": "boolean",
+            "description": "Optional. Drop replies from the list timeline results.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "onlyVerifiedAuthors": {
+            "title": "Only verified authors",
+            "type": "boolean",
+            "description": "Optional. Keep only tweets whose author is verified (legacy verified or Blue).",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "fromDate": {
+            "title": "From date",
+            "type": "string",
+            "description": "Optional. Keep only tweets created on or after this date/time (ISO 8601, e.g. 2026-01-01 or 2026-01-01T00:00:00Z).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "toDate": {
+            "title": "To date",
+            "type": "string",
+            "description": "Optional. Keep only tweets created on or before this date/time (ISO 8601, e.g. 2026-06-30).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "mustContainText": {
+            "title": "Must contain text",
+            "type": "string",
+            "description": "Optional. Keep only tweets whose text contains this string (case-insensitive).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "mustNotContainText": {
+            "title": "Must NOT contain text",
+            "type": "string",
+            "description": "Optional. Drop tweets whose text contains this string (case-insensitive).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "hasMedia": {
+            "title": "Has media",
+            "type": "boolean",
+            "description": "Optional. Keep only tweets that include at least one image/video/GIF.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "hasLinks": {
+            "title": "Has links",
+            "type": "boolean",
+            "description": "Optional. Keep only tweets that include at least one link.",
+            "default": false,
+            "editor": "checkbox"
+        },
+
+        "enableManage": {
+            "title": "Enable Manage mode",
+            "type": "boolean",
+            "description": "Master switch for all write operations (create list, add/remove members, update, delete). Leave OFF for read-only runs. When ON, you must connect your X account and a sticky proxy in the sections below.",
+            "sectionCaption": "✍️ Manage lists — create a list (requires your account)",
+            "sectionDescription": "Managing lists writes to YOUR X account, so it needs your login token + a sticky proxy (see the account section). HOW TO USE: tick 'Enable Manage mode', then fill ONLY the operations you want — create a list here, add/remove members below, or use the advanced bulk JSON. Empty fields are skipped. Paid only: accounts on the Apify Free plan cannot access this Actor — upgrade to a paid Apify plan.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "createListName": {
+            "title": "New list — name",
+            "type": "string",
+            "description": "Name of a single list to create. Leave empty if you are not creating a list. For creating many at once, use 'Advanced: bulk create lists' below.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "createListDescription": {
+            "title": "New list — description",
+            "type": "string",
+            "description": "Optional description for the new list above.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "createListPrivate": {
+            "title": "New list — private",
+            "type": "boolean",
+            "description": "If ticked, the new list above is private (only you can see it). Untick for a public list.",
+            "default": true,
+            "editor": "checkbox"
+        },
+        "addMembersListId": {
+            "title": "Add members — list ID",
+            "type": "string",
+            "description": "The list ID you want to add members to. Leave empty if you are not adding members.",
+            "sectionCaption": "➕ Add members to a list",
+            "sectionDescription": "Requires 'Enable Manage mode' (above). Fill these to add people to a list; leave blank to skip. Handles are resolved to user IDs automatically.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "addMemberHandles": {
+            "title": "Add members — usernames",
+            "type": "array",
+            "description": "@handles to add to the list above (the leading @ is optional). Resolved to numeric user IDs automatically, in batches.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "removeMembersListId": {
+            "title": "Remove members — list ID",
+            "type": "string",
+            "description": "The list ID you want to remove members from. Leave empty if you are not removing members.",
+            "sectionCaption": "➖ Remove members from a list",
+            "sectionDescription": "Requires 'Enable Manage mode' (above). Fill these to remove people from a list; leave blank to skip.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "removeMemberHandles": {
+            "title": "Remove members — usernames",
+            "type": "array",
+            "description": "@handles to remove from the list above (the leading @ is optional). Resolved to numeric user IDs automatically.",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "createLists": {
+            "title": "Advanced: bulk create lists (JSON)",
+            "type": "array",
+            "description": "Advanced — create many lists at once. Each item: { \"name\": \"...\", \"description\": \"...\", \"isPrivate\": true }. 'name' is required. Added on top of the single 'New list' above.",
+            "sectionCaption": "🧰 Advanced bulk operations (JSON)",
+            "sectionDescription": "Power-user arrays for doing many operations at once. Each item is a small JSON object. These are added on top of the simple fields above.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "addListMembers": {
+            "title": "Advanced: bulk add list members (JSON)",
+            "type": "array",
+            "description": "Advanced — add members to any list(s). Each item: { \"listId\": \"...\", \"username\": \"handle\" } or { \"listId\": \"...\", \"userId\": \"...\" }. Handles are resolved automatically. Added on top of the simple 'Add members' fields.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "removeListMembers": {
+            "title": "Advanced: bulk remove list members (JSON)",
+            "type": "array",
+            "description": "Advanced — remove members from any list(s). Each item: { \"listId\": \"...\", \"username\": \"handle\" } or { \"listId\": \"...\", \"userId\": \"...\" }. Added on top of the simple 'Remove members' fields.",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "updateLists": {
+            "title": "Advanced: update lists (JSON)",
+            "type": "array",
+            "description": "Advanced — rename a list or change its description/privacy. Each item: { \"listId\": \"...\", \"name\": \"...\", \"description\": \"...\", \"isPrivate\": false }. 'listId' plus at least one field to change is required. (Availability depends on the platform.)",
+            "editor": "json",
+            "default": [],
+            "prefill": []
+        },
+        "deleteListIds": {
+            "title": "Advanced: delete list IDs",
+            "type": "array",
+            "description": "Advanced — IDs of your own lists to permanently delete. This is irreversible. (Availability depends on the platform.)",
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+
+        "authToken": {
+            "title": "X auth token",
+            "type": "string",
+            "description": "Your X account login token (the 'auth_token' cookie). Required ONLY for Manage mode. HOW TO GET IT: 1) Log in to x.com in Chrome. 2) Press F12 → open the 'Application' tab → Cookies → https://x.com. 3) Copy the value of the cookie named 'auth_token'. Easier option: install the free 'Cookie-Editor' or 'EditThisCookie' Chrome extension, click it on x.com, and copy the 'auth_token' value. Treated as a secret and never logged.",
+            "sectionCaption": "🔐 Your X account (Manage mode only)",
+            "sectionDescription": "Only needed when 'Enable Manage mode' is ON — reading lists needs none of this. All values are secrets and are never logged. Use a sticky (non-rotating) proxy you control — a stable IP keeps your login safe. Apify's rotating proxy must NOT be used for logged-in actions.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "ct0": {
+            "title": "ct0 (CSRF cookie — optional)",
+            "type": "string",
+            "description": "Optional. Your X 'ct0' CSRF cookie, retrieved the same way as auth_token (F12 → Application → Cookies → https://x.com → copy 'ct0'; or via the Cookie-Editor / EditThisCookie extension). Only needed if a write operation requires the CSRF cookie. Treated as a secret and never logged.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "proxyHost": {
+            "title": "Proxy host",
+            "type": "string",
+            "description": "Your proxy server address, e.g. proxy.example.com or 123.45.67.89. From your proxy provider's dashboard. Required for Manage mode.",
+            "editor": "textfield"
+        },
+        "proxyPort": {
+            "title": "Proxy port",
+            "type": "string",
+            "description": "Your proxy port number, e.g. 8080. From your proxy provider's dashboard. Required for Manage mode.",
+            "editor": "textfield"
+        },
+        "proxyUsername": {
+            "title": "Proxy username",
+            "type": "string",
+            "description": "The username/login for your proxy. From your proxy provider's dashboard. Required for Manage mode.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "proxyPassword": {
+            "title": "Proxy password",
+            "type": "string",
+            "description": "The password for your proxy. From your proxy provider's dashboard. Treated as a secret and never logged. Required for Manage mode.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "userProxy": {
+            "title": "Full proxy string (advanced — optional)",
+            "type": "string",
+            "description": "Advanced: instead of the four fields above, paste a full proxy string in host:port@user:pass format (e.g. proxy.example.com:8080@myuser:mypass). If set, this overrides the separate fields. Must be a sticky, non-rotating residential/ISP proxy.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+
+        "maxActions": {
+            "title": "Max actions per run",
+            "type": "integer",
+            "description": "Hard cap on how many Manage actions this run will attempt. Extra actions beyond the cap are marked 'skipped'. Set 0 for unlimited (discouraged). Protects against accidental bulk writes.",
+            "sectionCaption": "🧪 Write safety (Manage mode only)",
+            "sectionDescription": "Guards that protect your account when writing: cap the number of writes, pace them out, and stop early on a broken session/proxy.",
+            "default": 50,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "delayBetweenActionsMs": {
+            "title": "Delay between actions (ms)",
+            "type": "integer",
+            "description": "Pause added after each Manage action to space out writes for account safety. 0 disables pacing.",
+            "default": 1500,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "stopOnAuthOrProxyError": {
+            "title": "Stop on session/proxy error",
+            "type": "boolean",
+            "description": "If a session (expired token) or proxy error occurs, stop the rest of the Manage run instead of hammering a dead session. Remaining actions are marked 'skipped'.",
+            "default": true,
+            "editor": "checkbox"
+        },
+
+        "includeRaw": {
+            "title": "Include raw response (debugging)",
+            "type": "boolean",
+            "description": "Attach the raw upstream response object to each row. Useful for debugging; increases dataset size.",
+            "sectionCaption": "⚙️ Advanced & limits",
+            "sectionDescription": "Retry/backoff tuning and debugging. The defaults are sensible for most runs.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "maxRetries": {
+            "title": "Max retries",
+            "type": "integer",
+            "description": "Retries for transient failures (rate limits / temporary server errors). Idempotent writes (add/remove member) are retried; list create/delete are never retried after dispatch, to avoid duplicates.",
+            "default": 5,
+            "minimum": 0,
+            "editor": "number"
+        },
+        "retryBaseDelayMs": {
+            "title": "Retry base delay (ms)",
+            "type": "integer",
+            "description": "Base backoff delay for retries. Grows exponentially and honors any Retry-After hint from the server.",
+            "default": 2000,
+            "minimum": 100,
+            "editor": "number"
+        },
+        "retryMaxDelayMs": {
+            "title": "Retry max delay (ms)",
+            "type": "integer",
+            "description": "Maximum backoff delay between retries.",
+            "default": 30000,
+            "minimum": 1000,
+            "editor": "number"
+        }
+    }
+}

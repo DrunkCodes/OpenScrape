@@ -1,0 +1,24 @@
+{
+    "actorSpecification": 1,
+    "name": "x-followers-following-scraper",
+    "title": "X Followers & Following Scraper",
+    "description": "Export the followers and following of any X (Twitter) accounts as clean, flat JSON. Public data, no login required.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 256,
+        "timeoutSecs": 3600
+    }
+}

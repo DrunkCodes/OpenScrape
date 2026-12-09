@@ -1,0 +1,333 @@
+{
+    "title": "Google Maps Real-Time Data",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "enableSearch": {
+            "title": "Search",
+            "type": "boolean",
+            "description": "Search Google Maps by keyword and location. Enabled by default.",
+            "sectionCaption": "🔎 Search terms & locations",
+            "sectionDescription": "Run multiple keyword + location pairs in one run — tasks run in parallel (up to 4 at once). Each row includes rating, address, phone, and website when Google lists them. Enable email discovery below for lead gen.",
+            "default": true,
+            "prefill": true,
+            "editor": "checkbox"
+        },
+        "searchTasks": {
+            "title": "Search tasks",
+            "type": "array",
+            "description": "Add one row per search. Pair a keyword with a city or area.",
+            "editor": "schemaBased",
+            "prefill": [
+                { "query": "restaurants", "location": "Manhattan, NY" },
+                { "query": "dentists", "location": "Brooklyn, NY" }
+            ],
+            "items": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "title": "Keyword",
+                        "type": "string",
+                        "description": "Search keyword (e.g. \"restaurants\", \"plumbers\", \"hotels near airport\").",
+                        "editor": "textfield"
+                    },
+                    "location": {
+                        "title": "Location",
+                        "type": "string",
+                        "description": "City or area for this keyword (e.g. \"New York, NY\", \"Austin, TX\").",
+                        "editor": "textfield"
+                    },
+                    "placesPerQuery": {
+                        "title": "Max places",
+                        "type": "integer",
+                        "description": "Maximum businesses for this task. Uses the global default below if omitted.",
+                        "minimum": 1,
+                        "editor": "number"
+                    }
+                },
+                "required": ["query"]
+            }
+        },
+        "placesPerQuery": {
+            "title": "Default max places per task",
+            "type": "integer",
+            "description": "Default maximum businesses per search task. Override per task in the list above.",
+            "editor": "number",
+            "default": 20,
+            "prefill": 20,
+            "minimum": 1
+        },
+        "maxPagesPerQuery": {
+            "title": "Max pages per query",
+            "type": "integer",
+            "description": "Maximum depth to paginate each search (safety cap for very large runs).",
+            "editor": "number",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "minRating": {
+            "title": "Minimum rating",
+            "type": "number",
+            "description": "Only keep places with at least this star rating (0–5). Leave empty for no filter.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 5
+        },
+        "priceLevels": {
+            "title": "Price levels",
+            "type": "array",
+            "description": "Filter by price level when Google exposes it on the listing.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["free", "inexpensive", "moderate", "expensive", "very_expensive"],
+                "enumTitles": ["Free", "Inexpensive ($)", "Moderate ($$)", "Expensive ($$$)", "Very expensive ($$$$)"]
+            },
+            "default": []
+        },
+        "openNow": {
+            "title": "Open now only",
+            "type": "boolean",
+            "description": "Skip places that appear closed right now.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "excludeClosed": {
+            "title": "Exclude permanently closed",
+            "type": "boolean",
+            "description": "Skip permanently closed businesses.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "requirePhone": {
+            "title": "Require phone number",
+            "type": "boolean",
+            "description": "Only return places that have a phone number.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "requireWebsite": {
+            "title": "Require website",
+            "type": "boolean",
+            "description": "Only return places that have a website URL.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "categoryFilter": {
+            "title": "Category contains",
+            "type": "string",
+            "description": "Keep only places whose category list contains this text (e.g. \"dentist\", \"hotel\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "fetchEmails": {
+            "title": "Find emails",
+            "type": "boolean",
+            "description": "Reliable lead-gen option: scans the business website and Google Maps page for contact emails. Adds emails[] on each place row. Works independently of extended details.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+
+        "enableNearby": {
+            "title": "Nearby Discovery",
+            "type": "boolean",
+            "description": "Discover businesses by category around a city or area (restaurants, hotels, dentists, etc.).",
+            "sectionCaption": "📡 Nearby Discovery",
+            "sectionDescription": "Automatically search multiple business categories near a location. Great for local market mapping and competitor discovery.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "nearbyCategories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "Business categories to discover nearby. All selected by default when Nearby is enabled.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "restaurants", "hotels", "cafes", "bars", "gyms", "dentists", "doctors",
+                    "pharmacies", "gas_stations", "parking", "shopping", "beauty_salons",
+                    "auto_repair", "lawyers", "real_estate", "schools", "banks", "hospitals"
+                ],
+                "enumTitles": [
+                    "Restaurants", "Hotels", "Cafes", "Bars", "Gyms", "Dentists", "Doctors",
+                    "Pharmacies", "Gas stations", "Parking", "Shopping", "Beauty salons",
+                    "Auto repair", "Lawyers", "Real estate", "Schools", "Banks", "Hospitals"
+                ]
+            },
+            "default": ["restaurants", "hotels", "cafes", "dentists", "gyms"]
+        },
+        "nearbyLocation": {
+            "title": "Location",
+            "type": "string",
+            "description": "City or area for nearby discovery (e.g. \"Miami, FL\").",
+            "editor": "textfield",
+            "default": ""
+        },
+        "nearbyRadiusMeters": {
+            "title": "Radius (meters)",
+            "type": "integer",
+            "description": "Search radius around the location. Zoom is auto-calculated from this.",
+            "editor": "number",
+            "default": 5000,
+            "minimum": 100,
+            "maximum": 100000
+        },
+        "placesPerCategory": {
+            "title": "Places per category",
+            "type": "integer",
+            "description": "Maximum places to collect per nearby category.",
+            "editor": "number",
+            "default": 20,
+            "minimum": 1
+        },
+
+        "enablePlaceDetails": {
+            "title": "Place Details",
+            "type": "boolean",
+            "description": "Scrape full structured data for specific Google Maps place URLs.",
+            "sectionCaption": "📍 Place Details",
+            "sectionDescription": "Provide place URLs to extract name, address, phone, website, hours, ratings, images, and reservations.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "placeUrls": {
+            "title": "Place URLs",
+            "type": "array",
+            "description": "Google Maps place URLs or maps.app.goo.gl short links.",
+            "editor": "stringList",
+            "default": []
+        },
+        "includeImages": {
+            "title": "Include place images",
+            "type": "boolean",
+            "description": "Extract photo URLs when available on place detail pages.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+
+        "enableScrapeByUrl": {
+            "title": "Scrape By URL",
+            "type": "boolean",
+            "description": "Scrape any supported Google Maps URL (place links, short links).",
+            "sectionCaption": "🔗 Scrape By URL",
+            "sectionDescription": "Paste Maps URLs directly — same output as Place Details.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "scrapeUrls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "Google Maps URLs to scrape.",
+            "editor": "stringList",
+            "default": []
+        },
+
+        "enableLeadFilters": {
+            "title": "Enable lead filters",
+            "type": "boolean",
+            "description": "Apply extra lead-generation filters on search and nearby results.",
+            "sectionCaption": "🎯 Lead Generation Filters",
+            "sectionDescription": "Narrow search/nearby output to contactable businesses — useful for sales prospecting and local lead gen.",
+            "default": false,
+            "editor": "checkbox"
+        },
+        "leadRequirePhone": {
+            "title": "Leads must have phone",
+            "type": "boolean",
+            "description": "Only keep places with a phone number.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        },
+        "leadRequireWebsite": {
+            "title": "Leads must have website",
+            "type": "boolean",
+            "description": "Only keep places with a website.",
+            "editor": "checkbox",
+            "default": false
+        },
+        "leadMinRating": {
+            "title": "Lead minimum rating",
+            "type": "number",
+            "description": "Only keep places rated at least this high.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 5
+        },
+
+        "language": {
+            "title": "Language",
+            "type": "string",
+            "description": "Language for business names and addresses (e.g. en, es, de).",
+            "sectionCaption": "⚙️ Output & limits",
+            "sectionDescription": "Shared limits and output options across all features.",
+            "editor": "textfield",
+            "default": "en",
+            "prefill": "en"
+        },
+        "country": {
+            "title": "Country",
+            "type": "string",
+            "description": "Country or region for localized results (e.g. us, uk, de).",
+            "editor": "textfield",
+            "default": "us",
+            "prefill": "us"
+        },
+        "maxItems": {
+            "title": "Max total items",
+            "type": "integer",
+            "description": "Global cap on total dataset rows across all features. Set high for large runs (e.g. 10000+).",
+            "editor": "number",
+            "default": 10000,
+            "prefill": 10000,
+            "minimum": 1
+        },
+        "webhookUrl": {
+            "title": "Webhook URL",
+            "type": "string",
+            "description": "Optional. Every record is always saved to the run's dataset — this webhook is an ADDITIONAL real-time push. When set, each new record is also POSTed to this URL (CRM, Slack incoming webhook, Zapier, Make, Google Sheets).",
+            "editor": "textfield",
+            "default": ""
+        },
+        "webhookFormat": {
+            "title": "Webhook format",
+            "type": "string",
+            "description": "json = full record object; slack = Slack-friendly message payload.",
+            "editor": "select",
+            "default": "json",
+            "enum": ["json", "slack"],
+            "enumTitles": ["JSON (full record)", "Slack message"]
+        },
+        "includeRaw": {
+            "title": "Include raw data",
+            "type": "boolean",
+            "description": "Include extra debug data on each record. Larger output — for advanced users only.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "proxyConfiguration": {
+            "title": "Proxy settings",
+            "type": "object",
+            "description": "Apify residential proxy (US) is enabled by default for reliable Google Maps collection.",
+            "sectionCaption": "🌐 Connection",
+            "sectionDescription": "Apify residential US proxy is on by default. Change here only if you need a different country or custom proxy URLs.",
+            "editor": "proxy",
+            "default": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            },
+            "prefill": {
+                "useApifyProxy": true,
+                "apifyProxyGroups": ["RESIDENTIAL"],
+                "apifyProxyCountry": "US"
+            }
+        }
+    }
+}

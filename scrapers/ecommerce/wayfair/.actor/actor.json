@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "wayfair-real-time-data",
+  "title": "Wayfair Real-Time Data",
+  "description": "Real-time Wayfair product search, merged search+details, reviews, deals, and category browse.",
+  "version": "0.2.0",
+  "buildTag": "latest",
+  "environmentVariables": {},
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "defaultMemoryMbytes": 2048,
+  "minMemoryMbytes": 1024,
+  "maxMemoryMbytes": 4096,
+  "defaultRunOptions": {
+    "build": "latest",
+    "memoryMbytes": 2048,
+    "timeoutSecs": 900
+  }
+}

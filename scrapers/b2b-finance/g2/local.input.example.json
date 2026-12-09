@@ -1,0 +1,19 @@
+{
+    "enableProductSearch": true,
+    "searchTasks": [{ "query": "crm software", "maxResults": 10 }],
+    "searchMaxResults": 10,
+    "searchFetchFullDetails": false,
+    "enableCategoryBrowse": false,
+    "categories": [],
+    "categoryMaxResults": 10,
+    "enableReviews": false,
+    "reviewProducts": [],
+    "maxReviewsPerProduct": 10,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": [],
+    "maxItems": 1000,
+    "concurrency": 3,
+    "webhookUrl": "",
+    "webhookFormat": "json",
+    "_note": "Rename to local.input.json. useProxy/outputFile are local-only and never sent to the platform."
+}

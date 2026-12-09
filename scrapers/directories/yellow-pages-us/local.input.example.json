@@ -1,0 +1,19 @@
+{
+    "enableBusinessSearch": true,
+    "searchTerms": ["plumber", "roofing contractor"],
+    "searchLocations": ["New York, NY"],
+    "searchMaxResults": 10,
+    "searchIncludeSponsored": false,
+    "searchFetchFullDetails": false,
+    "enrichLeadDetails": false,
+    "leadDetailsSiteLookups": 3,
+    "enableBusinessDetails": false,
+    "businessUrls": [],
+    "enableReviews": false,
+    "reviewBusinessUrls": [],
+    "maxReviewsPerBusiness": 10,
+    "enableScrapeByUrl": false,
+    "scrapeUrls": [],
+    "webhookUrl": "",
+    "webhookFormat": "json"
+}

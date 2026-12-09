@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "tiktok-creator-search-scraper",
+    "title": "TikTok Creator Search Scraper",
+    "description": "Find TikTok creators by keyword or look up profiles by username/URL. Optional recent videos per creator and full engagement/account enrichment. Results stream to your dataset; optional real-time webhook.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 512,
+    "maxMemoryMbytes": 4096,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 1024,
+        "timeoutSecs": 36000
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "working-nomads-real-time-data",
+    "title": "Working Nomads Real-Time Data",
+    "description": "Collect live remote-job listings from Working Nomads in real time: keyword search, category browse, full job details with apply links, and scrape-by-URL. Structured JSON streamed to your dataset.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "meta": {
+        "templateId": "ts-start"
+    },
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 10000
+    }
+}

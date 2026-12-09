@@ -1,0 +1,16 @@
+{
+    "enableJobSearch": true,
+    "jobKeywords": ["python"],
+    "jobCategories": ["remote-programming-jobs"],
+    "jobLocation": "",
+    "jobCompany": "",
+    "jobDatePosted": "any",
+    "jobsPerQuery": 10,
+    "searchFetchFullDetails": false,
+    "enableScrapeByUrl": false,
+    "jobUrls": [],
+    "webhookUrl": "",
+    "webhookFormat": "json",
+    "useProxy": false,
+    "outputFile": "output/local_results.json"
+}
