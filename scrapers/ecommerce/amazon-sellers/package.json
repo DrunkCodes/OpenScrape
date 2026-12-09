@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "amazon-sellers-real-time-data-scraper",
   "version": "1.0.0",
   "description": "Apify Actor for Amazon marketplace seller data: keyword search, best sellers, new releases, trending discovery, seller profiles, contact details, and lead generation.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

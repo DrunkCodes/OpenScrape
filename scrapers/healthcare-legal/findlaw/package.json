@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "findlaw-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for FindLaw attorney & law-firm directory data: search, profile details, lead enrichment, and lead generation.",
@@ -26,5 +26,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

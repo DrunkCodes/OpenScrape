@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "booking-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for Booking.com property data: multi-destination property discovery, rich market intelligence, filters and real-time dataset/webhook delivery.",
@@ -24,5 +24,5 @@
     "typescript": "^5.7.3"
   },
   "author": "DrunkCodes",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

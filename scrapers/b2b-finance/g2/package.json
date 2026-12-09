@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "g2-real-time-data",
   "version": "1.0.0",
   "description": "Live G2 SaaS review directory intelligence: software search by keyword and category, full product profiles, website and pricing details, customer reviews, and alternatives. Structured JSON streamed to your dataset in real time.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "DrunkCodes",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

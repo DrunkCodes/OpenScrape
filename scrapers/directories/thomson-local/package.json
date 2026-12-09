@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "thomsonlocal-real-time-data",
   "version": "1.0.0",
   "description": "Live Thomson Local UK business directory intelligence: keyword + location search, full business details, lead enrichment with websites and emails. Structured JSON streamed to your dataset in real time.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

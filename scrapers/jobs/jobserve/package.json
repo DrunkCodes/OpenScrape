@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "jobserve-real-time-data",
   "version": "1.0.0",
   "description": "Live JobServe job market intelligence: keyword job search across the UK and US, full job details, company hiring activity, and URL collection. Structured JSON streamed to your dataset in real time.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

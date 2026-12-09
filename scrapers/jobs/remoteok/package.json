@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "remote-ok-job-scraper",
   "version": "1.0.0",
   "description": "Apify Actor for fast Remote OK job listings: keyword search, tags, filters, job links, and real-time dataset streaming.",
@@ -23,5 +23,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

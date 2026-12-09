@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "wayfair-real-time-data",
   "version": "0.1.0",
   "description": "Apify Actor for real-time Wayfair data: rich product search, details (specs, dimensions, variants, verified), reviews, deals, category browse, media. US + other marketplaces.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

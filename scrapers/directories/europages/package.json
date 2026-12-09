@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "europages-real-time-data",
   "version": "1.0.0",
   "description": "Live Europages supplier intelligence: search Europe's B2B marketplace by product or service and market, then enrich every company with its website, phone, address and product categories. Structured JSON streamed to your dataset in real time.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

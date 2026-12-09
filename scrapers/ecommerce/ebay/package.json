@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "ebay-real-time-data",
   "version": "1.1.0",
   "description": "Apify Actor for real-time eBay data via pure HTTP (no browser): product search, details, sellers, deals, and more.",
@@ -24,5 +24,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

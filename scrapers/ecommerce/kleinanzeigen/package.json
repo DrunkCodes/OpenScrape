@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "kleinanzeigen-real-time-data",
   "version": "1.0.0",
   "description": "Live Kleinanzeigen resale market intelligence: thrift & vintage listing search, full product details, seller inventory, seller profiles, sold comps, and URL collection. Structured JSON streamed to your dataset in real time.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

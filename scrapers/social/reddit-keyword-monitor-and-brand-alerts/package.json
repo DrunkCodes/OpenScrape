@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "reddit-keyword-monitor",
   "version": "1.0.0",
   "description": "Apify Actor for scheduled Reddit keyword and brand monitoring with incremental dedupe and webhook alerts.",
@@ -22,5 +22,5 @@
     "typescript": "^5.7.3"
   },
   "author": "DrunkCodes",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

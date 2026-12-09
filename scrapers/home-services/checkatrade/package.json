@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "checkatrade-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for Checkatrade trade data: multi-trade, multi-area search, full profile details, and lead enrichment. Structured JSON streamed to your dataset in real time.",
@@ -27,5 +27,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "zillow-real-time-data-scraper",
   "version": "1.0.0",
   "description": "Apify Actor for Zillow real-time property and lead data: multi-location search, full property details, lead details, agent profiles, and URL collection. Structured JSON streamed to your dataset.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

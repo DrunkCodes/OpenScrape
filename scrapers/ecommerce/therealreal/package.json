@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "therealreal-real-time-data",
   "version": "1.0.0",
   "description": "Live TheRealReal luxury resale market intelligence: authenticated designer listing search, full product details, brand/designer inventory, designer profiles, sold comps, and URL collection. Structured JSON streamed to your dataset in real time.",
@@ -24,5 +24,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

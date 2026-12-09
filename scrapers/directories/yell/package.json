@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "yell-real-time-data",
   "version": "1.0.0",
   "description": "Live Yell business directory intelligence for the UK: keyword + location search, full listing details, ratings and reviews, and lead enrichment (websites, emails, socials). Structured JSON streamed to your dataset in real time.",
@@ -29,5 +29,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

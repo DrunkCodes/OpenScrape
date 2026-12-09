@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "truelocal-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for TrueLocal: Australian business directory data by keyword and location, full profile details, and reviews. Structured JSON streamed to your dataset in real time.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

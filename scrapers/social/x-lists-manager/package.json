@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "x-lists-manager",
   "version": "1.0.0",
   "description": "Apify Actor for reading and managing X (Twitter) Lists: list details, tweets, members, followers, plus create/add/remove members and update/delete.",
@@ -24,5 +24,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

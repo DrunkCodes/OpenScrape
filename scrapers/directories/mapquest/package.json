@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "mapquest-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for MapQuest local business data: multi-city keyword search, nearby discovery, place details, email discovery, and real-time JSON streaming.",
@@ -23,5 +23,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

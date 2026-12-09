@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "working-nomads-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for Working Nomads live remote-job data: keyword search, category browse, job details, and scrape-by-URL. Structured JSON streamed to your dataset.",
@@ -23,5 +23,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

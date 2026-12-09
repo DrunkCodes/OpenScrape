@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "coingecko-real-time-data",
   "version": "1.0.0",
   "description": "Live CoinGecko crypto market intelligence: top coins by market cap, coin search, full coin details, trending coins, and exchange rankings. Structured JSON streamed to your dataset in real time.",
@@ -25,5 +25,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

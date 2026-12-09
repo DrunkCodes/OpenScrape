@@ -1,9 +1,9 @@
-{
+﻿{
   "name": "openscrape",
   "version": "1.0.0",
   "description": "Open-source, agent-ready collection of 110+ real-time web scrapers across business directories, jobs, e-commerce, social media, real estate, travel, and B2B platforms. Plug in your proxy and scrape via CLI or MCP.",
   "type": "module",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/DrunkCodes/OpenScrape.git"

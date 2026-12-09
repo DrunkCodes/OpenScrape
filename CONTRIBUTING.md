@@ -23,7 +23,7 @@ Thank you for helping keep **OpenScrape** up to date! Websites change their HTML
 ## Adding a New Scraper
 
 1. Place it under `scrapers/<category>/<slug>/` with:
-   - `package.json` (`"license": "MIT"`)
+   - `package.json` (`"license": "Apache-2.0"`)
    - `src/localMain.ts` (reads `LOCAL_INPUT` JSON path, uses `PROXY_URL` / `PROXY_HOST` env vars, writes results to `outputFile`)
    - `.actor/input_schema.json` (valid JSON Schema describing all input fields)
    - `README.md`

@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "cwjobs-real-time-data",
   "version": "1.0.0",
   "description": "Collect live CWJobs UK tech job listings in real time: keyword search, company jobs, full job details, and direct URL lookup. Structured JSON streamed to your dataset.",
@@ -23,5 +23,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

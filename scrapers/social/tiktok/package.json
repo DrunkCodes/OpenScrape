@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "tiktok-real-time-data",
   "version": "1.2.0",
   "description": "Collect live TikTok videos, creators, hashtags, sounds, suggestions, and comments as structured JSON. Streamed to dataset with optional webhooks.",
@@ -24,5 +24,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

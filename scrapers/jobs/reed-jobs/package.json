@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "reed-jobs-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for fast, lightweight Reed.co.uk job data: keyword search, filters, company profiles, and URL scraping. No browser.",
@@ -23,5 +23,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

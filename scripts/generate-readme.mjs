@@ -54,7 +54,7 @@ const readme = `# OpenScrape
 >
 > Plug in your proxy, pass your search parameters, and extract structured JSON / JSONL from **Google Maps, LinkedIn, Amazon, Indeed, Zillow, Airbnb, Yelp, TikTok, X (Twitter), Reddit, eBay, Walmart, Shopify, Crunchbase, Glassdoor, G2, Trustpilot**, and **${catalog.totalScrapers - 17}+ more platforms** — via one unified CLI or built-in MCP server.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Scrapers](https://img.shields.io/badge/Scrapers-${catalog.totalScrapers}%2B-blue.svg)](#complete-scraper-directory)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933.svg)](https://nodejs.org/)
 [![MCP Ready](https://img.shields.io/badge/MCP-Ready-purple.svg)](#ai-agent--mcp-server-setup)
@@ -66,7 +66,7 @@ const readme = `# OpenScrape
 
 Most open-source scraper repositories cover **one** website and break when you try to wire them into an AI agent or automated pipeline.
 
-**OpenScrape** is a single, MIT-licensed monorepo giving away **${catalog.totalScrapers} production TypeScript scrapers** across **${catalog.categories.length} major categories** with:
+**OpenScrape** is a single, Apache-2.0-licensed monorepo giving away **${catalog.totalScrapers} production TypeScript scrapers** across **${catalog.categories.length} major categories** with:
 
 - **One Unified CLI** — \`openscrape list\`, \`openscrape search\`, \`openscrape schema <slug>\`, and \`openscrape run <slug>\`
 - **Built-In MCP Server (Zero Dependencies)** — Connect Claude, Cursor, Antigravity, Windsurf, or any MCP client in 10 seconds
@@ -192,7 +192,7 @@ OpenScrape/
 ├── catalog.json             # Machine-readable index of all ${catalog.totalScrapers} scrapers
 ├── AGENTS.md                # Instructions for autonomous coding agents
 ├── SKILL.md                 # Agent Skill definition
-└── LICENSE                  # MIT
+└── LICENSE                  # Apache-2.0
 \`\`\`
 
 ---
@@ -203,7 +203,7 @@ Websites evolve constantly! If a target changes its layout or API, PRs are very 
 
 ## Disclaimer & Responsible Use
 
-OpenScrape is released under the **MIT License** for educational, research, and legitimate data-extraction purposes. Users are solely responsible for complying with applicable laws, data privacy regulations, robots.txt, rate limits, and the Terms of Service of any target website they scrape.
+OpenScrape is released under the **Apache-2.0 License** for educational, research, and legitimate data-extraction purposes. Users are solely responsible for complying with applicable laws, data privacy regulations, robots.txt, rate limits, and the Terms of Service of any target website they scrape.
 
 ---
 

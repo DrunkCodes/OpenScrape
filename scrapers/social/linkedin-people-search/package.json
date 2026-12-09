@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "linkedin-people-search-scraper",
   "version": "1.0.0",
   "description": "Apify Actor for fast, lightweight LinkedIn people search. Structured profiles for recruiting, sales, and AI pipelines.",
@@ -23,5 +23,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

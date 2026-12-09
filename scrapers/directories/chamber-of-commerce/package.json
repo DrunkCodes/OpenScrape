@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "chamberofcommerce-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for Chamber of Commerce directory data: business search by keyword and place, full listing details, and enriched lead contacts (phones, websites, emails). Structured JSON streamed to your dataset in real time.",
@@ -27,5 +27,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

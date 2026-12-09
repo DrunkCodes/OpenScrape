@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "bbb-real-time-data",
   "version": "1.0.0",
   "description": "Live BBB (Better Business Bureau) trust-directory intelligence: business search, full profiles, accreditation status, complaint counts, ratings, and contact details. Structured JSON streamed to your dataset in real time.",
@@ -27,5 +27,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

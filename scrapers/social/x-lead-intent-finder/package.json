@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "x-real-time-lead-and-intent-finder",
   "version": "1.0.0",
   "description": "Apify Actor that turns X (Twitter) into a warm, scored lead pipeline by scanning tweets, replies, and bios for real buying/help intent about a product or category.",
@@ -24,5 +24,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

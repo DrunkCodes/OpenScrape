@@ -1,7 +1,7 @@
-{
+﻿{
   "name": "mercari-real-time-data",
   "version": "1.0.0",
-  "description": "Mercari Real-Time Data — live resale market intelligence for thrift, vintage, and streetwear resellers. Listing search, full details enrichment, closet listings, seller profiles, sold comps, and URL collection. Structured JSON streamed to your dataset.",
+  "description": "Mercari Real-Time Data â€” live resale market intelligence for thrift, vintage, and streetwear resellers. Listing search, full details enrichment, closet listings, seller profiles, sold comps, and URL collection. Structured JSON streamed to your dataset.",
   "type": "module",
   "main": "dist/main.js",
   "scripts": {
@@ -23,5 +23,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "walmart-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for real-time Walmart data: rich product search, ultra-detailed PDP specs, reviews with photos, deals/rollbacks, best sellers, category browse, and URL scraping. Extremely rich data points for pricing, availability, and catalog use cases.",
@@ -28,5 +28,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "brownbook-real-time-data",
   "version": "1.0.0",
   "description": "Apify Actor for Brownbook: worldwide business directory data by keyword and location, full company profiles, reviews, and lead enrichment with emails and social profiles. Structured JSON streamed to your dataset in real time.",
@@ -28,5 +28,5 @@
     "typescript": "^5.7.3"
   },
   "author": "",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }
