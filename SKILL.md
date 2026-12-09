@@ -52,3 +52,10 @@ If the user's client supports MCP, register:
 }
 ```
 Then call `list_scrapers` → `get_scraper_schema` → `run_scraper`.
+
+## Verifying Scraped Emails
+
+To verify emails extracted by OpenScrape (syntax, disposable, MX/SPF/DMARC, live SMTP & catch-all), use **[OpenVerify](https://github.com/DrunkCodes/OpenVerify)**:
+```bash
+openverify bulk results.json --only-deliverable --out verified_results.json
+```

@@ -197,6 +197,25 @@ OpenScrape/
 
 ---
 
+## Verify Scraped Emails with OpenVerify
+
+Scraping leads is only half the workflow — before sending outreach, verify your extracted emails with our open-source Go sibling project **[OpenVerify](https://github.com/DrunkCodes/OpenVerify)** (Apache-2.0, zero external dependencies, live SMTP + catch-all + disposable detection):
+
+\`\`\`bash
+# 1. Scrape leads with OpenScrape
+node packages/cli/bin/openscrape.mjs run google-maps \\
+  --proxy "$PROXY_URL" \\
+  --input '{"enableSearch":true,"searchTasks":[{"query":"dentists","location":"Austin, TX"}],"fetchEmails":true,"placesPerQuery":50}' \\
+  --out leads.json
+
+# 2. Verify emails & keep only deliverable leads with OpenVerify
+openverify bulk leads.json --only-deliverable --out verified_leads.json
+\`\`\`
+
+Both **OpenScrape** and **OpenVerify** ship with built-in **MCP servers**, so AI agents can scrape leads and verify every email end-to-end.
+
+---
+
 ## Contributing
 
 Websites evolve constantly! If a target changes its layout or API, PRs are very welcome. See [\`CONTRIBUTING.md\`](CONTRIBUTING.md) for testing and submission instructions.

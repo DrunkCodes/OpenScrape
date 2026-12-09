@@ -57,6 +57,13 @@ Exposed MCP tools:
 - `healthcare-legal` — Avvo, FindLaw, Healthgrades, Psychology Today.
 - `real-estate` — Zillow, Redfin, Realtor.com.
 
+## Verifying Scraped Emails
+
+When scraping leads or contacts with email addresses, pair OpenScrape with **[OpenVerify](https://github.com/DrunkCodes/OpenVerify)** (CLI + MCP server) to filter out invalid, disposable, or undeliverable emails:
+```bash
+openverify bulk output.json --only-deliverable --out verified.json
+```
+
 ## Repo Hygiene Rules
 - Never commit `.env`, `local.input.json`, or any real proxy credentials.
 - After adding or modifying a scraper, run `npm run catalog:generate` and `npm run audit:secrets`.
